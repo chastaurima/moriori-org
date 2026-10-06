@@ -173,6 +173,26 @@ footer strong{color:var(--purple3)}
 .overlay h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--ink);margin-bottom:8px}
 .overlay p{font-size:14px;color:var(--mid);line-height:1.55;margin-bottom:16px}
 .overlay .btns{display:flex;gap:10px;justify-content:flex-end}
+.hist-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.hist-head h2{font-family:'Playfair Display',serif;font-size:24px;color:var(--ink);margin-right:auto}
+.hist{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:6px}
+.hist-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mid)}
+.hist-top img{width:22px;height:22px;border-radius:50%}
+.hist-top b{color:var(--ink);font-weight:600}
+.hist-top .when{margin-left:auto;color:var(--light);font-size:12px}
+.hist-msg{font-size:15px;color:var(--text);margin:6px 0 6px;font-family:'Playfair Display',serif}
+.hist-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hist-details{margin-top:10px;font-size:13px}
+.diff-entry{border-top:1px solid var(--mist);padding:10px 0}
+.diff-entry h4{font-family:'Playfair Display',serif;font-size:16px;color:var(--ink);margin-bottom:6px}
+.diff-entry h4 small{font-family:'Inter',sans-serif;font-size:11px;color:var(--light);font-weight:400}
+.diff-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);margin:8px 0 3px}
+.diff-old,.diff-new{white-space:pre-wrap;padding:5px 9px;border-radius:5px;line-height:1.5;margin-bottom:3px}
+.diff-old{background:#f7e9e9;color:#7a3232;text-decoration:line-through;text-decoration-color:rgba(122,50,50,.4)}
+.diff-new{background:#e7f0e8;color:#2f5a37}
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:10px;margin-left:6px;vertical-align:middle}
+.badge.add{background:#e7f0e8;color:var(--good)}
+.badge.del{background:#f5e6e6;color:var(--bad)}
 @media(max-width:600px){.hdr{padding:22px 18px 18px}.search-bar{padding:14px 18px}.main{padding:20px 14px 60px}.editor{padding:16px 14px 20px}}
 </style>
 </head>
@@ -205,9 +225,11 @@ footer strong{color:var(--purple3)}
     <div class="si">
       <div class="sw"><span class="sico">&#128269;</span><input id="search" type="text" placeholder="Search Moriori or English…" autocomplete="off"></div>
       <span class="rcount" id="rcount"></span>
+      <button class="btn on-dark" id="history-btn">History</button>
       <button class="btn gold" id="new-entry">+ New entry</button>
     </div>
   </div>
+  <div class="alpha-nav"><div class="ai" id="alpha"></div></div>
   <div class="main">
     <div id="notices"></div>
     <div id="editor-host"></div>
@@ -222,12 +244,15 @@ const DRAFT_KEY = 'moriori_admin_draft';
 const DATA_FILE = 'dictionary.json';
 const NEW_ID = -1;               // stands in for a new entry's id until it is saved
 const MAX_RESULTS = 60;
+const LETTER_STEP = 100;          // entries shown at a time when browsing by letter
 const CHARS = ['ā','ē','ī','ō','ū','Ā','Ē','Ī','Ō','Ū','ă','ĕ','ĭ','ŏ','ŭ','’'];
 const FIELD_ORDER = ['id','headword','forms','definition','short','cognate','notes','examples','source','see_also','tags'];
 
 const S = { key: null, user: null, repo: null, branch: null, blobSha: null,
             entries: [], byId: new Map(), index: [], tags: [],
-            edit: null, lastField: null };
+            edit: null, lastField: null,
+            view: 'dict', letter: null, limit: LETTER_STEP,
+            history: null, dictCache: new Map() };
 const $ = id => document.getElementById(id);
 const clone = o => JSON.parse(JSON.stringify(o));
 const same = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
@@ -274,6 +299,14 @@ function renderExamples(examples){
 }
 const mainWord = e => (e.headword || '').trim();
 const LINK_NAMES = { see_also: 'See also', forms: 'Other forms' };
+// Same letter grouping and alphabetical order as the public site.
+function getL(word) {
+  let w = (word || '').replace(/^[\-‘’ʼ'`]+/, '').trim();
+  if (!w) return '#';
+  const ch = w[0].toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return /[A-Z]/.test(ch) ? ch : '#';
+}
+const sortKey = w => (w || '').replace(/[^\x00-\x7f]/g, '').toLowerCase().replace(/^-+/, '');
 
 // The entry as editors see it: styled like the public site, one card per entry.
 function entryCard(e, opts) {
@@ -421,6 +454,7 @@ async function save(ops, message) {
     }
     const problems = checkEntries(result.list);
     if (problems.length) throw new Error(problems.join(' '));
+    message = message.replace('{id}', result.newId);
     try {
       const blobSha = await commitDictionary(result.list, message + '\n\nEdited by ' + S.user.login + ' in the moriori.org admin page.', latest.head);
       setData(result.list, blobSha);
@@ -445,7 +479,20 @@ function setData(entries, blobSha) {
   entries.forEach(e => (e.tags || []).forEach(t => { if (!tags.has(t.toLowerCase())) tags.set(t.toLowerCase(), t); }));
   S.tags = Array.from(tags.values()).sort((a, b) => a.localeCompare(b));
   $('rcount').textContent = entries.length.toLocaleString() + ' entries';
+  renderAlpha();
 }
+
+function renderAlpha() {
+  const letters = Array.from(new Set(S.entries.map(e => getL(e.headword)))).sort((a, b) => (a === '#') - (b === '#') || a.localeCompare(b));
+  $('alpha').innerHTML = letters.map(l => '<button class="abtn' + (S.view === 'dict' && S.letter === l ? ' active' : '') + '" data-l="' + l + '">' + l + '</button>').join('');
+}
+$('alpha').addEventListener('click', ev => {
+  const l = ev.target.dataset.l;
+  if (!l) return;
+  S.view = 'dict'; S.letter = l; S.limit = LETTER_STEP;
+  $('search').value = '';
+  renderAlpha(); renderResults();
+});
 
 function search(q, exclude) {
   const m = q.trim().match(/^#?(\d+)$/);
@@ -470,10 +517,19 @@ function search(q, exclude) {
 
 // ---------------------------------------------------------------- results list
 function renderResults(openId) {
+  if (S.view === 'history') return renderHistory();
   const q = $('search').value;
   const host = $('entries');
+  if (!q.trim() && S.letter) {
+    const list = S.entries.filter(e => getL(e.headword) === S.letter)
+      .sort((a, b) => { const x = sortKey(a.headword), y = sortKey(b.headword); return x < y ? -1 : x > y ? 1 : a.id - b.id; });
+    host.innerHTML = '<div class="letter-div">' + esc(S.letter) + '</div>' +
+      list.slice(0, S.limit).map(e => entryCard(e, { open: e.id === openId })).join('') +
+      (list.length > S.limit ? '<div class="more">Showing ' + S.limit + ' of ' + list.length + ' entries. <button class="btn light" id="show-more">Show more</button></div>' : '');
+    return;
+  }
   if (!q.trim()) {
-    host.innerHTML = '<div class="empty"><p style="color:var(--light);font-size:14px;">Search for a word to edit it, or add a new entry.<br>You can also search by entry number, for example #205.</p></div>';
+    host.innerHTML = '<div class="empty"><p style="color:var(--light);font-size:14px;">Search for a word or choose a letter to edit an entry, or add a new entry.<br>You can also search by entry number, for example #205.</p></div>';
     return;
   }
   const found = search(q);
@@ -485,6 +541,7 @@ function renderResults(openId) {
 function openEntry(id) {
   const e = S.byId.get(id);
   if (!e) return;
+  S.view = 'dict'; S.letter = null; renderAlpha();
   $('search').value = '#' + id;
   renderResults(id);
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -492,6 +549,10 @@ function openEntry(id) {
 
 $('entries').addEventListener('click', ev => {
   const t = ev.target;
+  if (t.id === 'show-more') { S.limit += LETTER_STEP; renderResults(); return; }
+  if (t.id === 'history-back') { S.view = 'dict'; renderAlpha(); renderResults(); return; }
+  if (t.id === 'history-more') return loadHistoryPage();
+  if (t.dataset.details) return showDetails(t.dataset.details, t);
   if (t.dataset.edit) return startEdit(Number(t.dataset.edit));
   if (t.dataset.delete) return confirmDelete(Number(t.dataset.delete));
   if (t.dataset.spelling) return startSpelling(Number(t.dataset.spelling));
@@ -501,7 +562,14 @@ $('entries').addEventListener('click', ev => {
   if (card && !t.closest('.entry-body')) card.classList.toggle('open');
 });
 let searchTimer;
-$('search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => renderResults(), 150); });
+$('search').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    S.view = 'dict';
+    if ($('search').value.trim()) S.letter = null;
+    renderAlpha(); renderResults();
+  }, 150);
+});
 
 // ---------------------------------------------------------------- notices and dialogs
 function notice(kind, html, keep) {
@@ -746,11 +814,11 @@ async function saveEdit() {
   let ops, message;
   if (!before) {
     ops = [{ type: 'new', entry }];
-    message = 'Add "' + entry.headword + '"';
+    message = 'Add "' + entry.headword + '" (#{id})';
   } else {
     if (same(before, entry)) { closeEditor(); return; }
     ops = [{ type: 'put', id: before.id, before, after: entry }];
-    message = 'Edit "' + before.headword + '"';
+    message = 'Edit "' + before.headword + '" (#' + before.id + ')';
   }
   // See also: two-way links between this entry and each linked entry.
   const saBefore = before ? before.see_also : [];
@@ -798,7 +866,7 @@ async function confirmDelete(id) {
   if (!ok) return;
   const n = notice('info', 'Deleting…', true);
   try {
-    await save([{ type: 'delete', id, before: e }], 'Delete "' + e.headword + '"');
+    await save([{ type: 'delete', id, before: e }], 'Delete "' + e.headword + '" (#' + id + ')');
     n.remove();
     if (S.edit && S.edit.original && S.edit.original.id === id) closeEditor();
     notice('good', 'Deleted <strong>' + esc(e.headword) + '</strong>. The live website will update in a minute or two.');
@@ -813,6 +881,142 @@ async function confirmDelete(id) {
 
 $('new-entry').onclick = () => startEdit(NEW_ID);
 window.addEventListener('beforeunload', ev => { if (S.edit && S.edit.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
+
+// ---------------------------------------------------------------- history
+// Every saved change is a "commit" on GitHub, recorded with who made it and
+// when. This lists the changes to the dictionary, newest first.
+const FIELD_LABELS = { headword: 'Headword', forms: 'Other forms', definition: 'Definition', short: 'Short meaning',
+  cognate: 'Polynesian equivalent(s)', notes: 'Notes', examples: 'Examples', source: 'Source', see_also: 'See also', tags: 'Tags' };
+
+function showHistory() {
+  S.view = 'history'; S.letter = null; $('search').value = '';
+  S.history = { items: [], page: 0, done: false, loading: false, error: null };
+  renderAlpha();
+  renderHistory();
+  loadHistoryPage();
+}
+
+async function loadHistoryPage() {
+  const h = S.history;
+  if (!h || h.loading || h.done) return;
+  h.loading = true; h.error = null; renderHistory();
+  try {
+    const page = h.page + 1;
+    const list = await gh('/repos/' + S.repo + '/commits?path=' + DATA_FILE + '&sha=' + encodeURIComponent(S.branch) + '&per_page=30&page=' + page);
+    h.items = h.items.concat(list); h.page = page;
+    if (list.length < 30) h.done = true;
+  } catch (e) {
+    h.error = e.status === 401 ? 'Your sign-in has expired. Sign out and sign in again.' : 'The history could not be loaded: ' + e.message;
+  }
+  h.loading = false;
+  if (S.view === 'history') renderHistory();
+}
+
+function when(iso) {
+  return new Date(iso).toLocaleString('en-NZ', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
+
+function renderHistory() {
+  const h = S.history;
+  const items = h.items.map(c => {
+    const msg = (c.commit.message || '').split('\n')[0];
+    const m = msg.match(/\(#(\d+)\)/);
+    const id = m ? Number(m[1]) : null;
+    const who = c.author ? c.author.login : '';
+    const name = c.commit.author ? c.commit.author.name : who;
+    return '<div class="hist"><div class="hist-top">' +
+      (c.author && c.author.avatar_url ? '<img src="' + esc(c.author.avatar_url) + '&s=44" alt="">' : '') +
+      '<b>' + esc(name || who || 'Unknown') + '</b>' + (who && who !== name ? '<span>(' + esc(who) + ')</span>' : '') +
+      '<span class="when">' + esc(when(c.commit.author.date)) + '</span></div>' +
+      '<div class="hist-msg">' + esc(msg) + '</div>' +
+      '<div class="hist-actions"><button class="link-btn" data-details="' + c.sha + '">Show what changed</button>' +
+      (id && S.byId.has(id) ? '<button class="link-btn" data-open="' + id + '">Open entry</button>' : '') + '</div>' +
+      '<div class="hist-details hidden" id="det-' + c.sha + '"></div></div>';
+  }).join('');
+  $('entries').innerHTML = '<div class="hist-head"><h2>Recent changes</h2><button class="btn light" id="history-back">Back to dictionary</button></div>' +
+    (h.error ? '<div class="notice bad">' + esc(h.error) + '</div>' : '') +
+    (items || (h.loading ? '' : '<div class="empty"><p>No changes found.</p></div>')) +
+    (h.loading ? '<div class="loading">Loading changes…</div>' : h.done ? '' : '<div class="more"><button class="btn light" id="history-more">Show older changes</button></div>');
+}
+
+// The dictionary as it was after a given change (kept for a few recent views).
+async function dictAt(sha) {
+  if (S.dictCache.has(sha)) return S.dictCache.get(sha);
+  let result;
+  try {
+    const meta = await gh('/repos/' + S.repo + '/contents/' + DATA_FILE + '?ref=' + sha);
+    const data = JSON.parse(await gh('/repos/' + S.repo + '/git/blobs/' + meta.sha, { raw: true }));
+    result = data && Array.isArray(data.entries) && data.entries.every(e => 'forms' in e) ? data.entries : 'old';
+  } catch (e) {
+    if (e.status !== 404) throw e;
+    result = null;   // the file did not exist yet
+  }
+  S.dictCache.set(sha, result);
+  if (S.dictCache.size > 4) S.dictCache.delete(S.dictCache.keys().next().value);
+  return result;
+}
+
+async function showDetails(sha, button) {
+  const box = $('det-' + sha);
+  if (!box) return;
+  if (!box.classList.contains('hidden')) { box.classList.add('hidden'); button.textContent = 'Show what changed'; return; }
+  box.classList.remove('hidden'); button.textContent = 'Hide details';
+  if (box.dataset.loaded) return;
+  box.innerHTML = '<div class="loading" style="padding:10px">Comparing versions…</div>';
+  try {
+    const c = S.history.items.find(x => x.sha === sha);
+    const parent = c.parents && c.parents[0] ? c.parents[0].sha : null;
+    const after = await dictAt(sha);
+    const before = parent ? await dictAt(parent) : null;
+    box.innerHTML = diffHTML(before, after);
+    box.dataset.loaded = '1';
+  } catch (e) {
+    box.innerHTML = '<div class="notice bad">The details could not be loaded: ' + esc(e.message) + '</div>';
+  }
+}
+
+function diffHTML(before, after) {
+  if (after === 'old' || before === 'old') return '<p style="color:var(--light)">This change was made before the dictionary moved to its current format, so a detailed comparison is not available.</p>';
+  if (!after) return '<p style="color:var(--light)">The dictionary file was removed in this change.</p>';
+  if (!before) return '<p style="color:var(--light)">The dictionary file was first added in this change (' + after.length.toLocaleString() + ' entries).</p>';
+  const bm = new Map(before.map(e => [e.id, e])), am = new Map(after.map(e => [e.id, e]));
+  const ids = Array.from(new Set(before.map(e => e.id).concat(after.map(e => e.id)))).sort((a, b) => a - b);
+  const name = id => { const e = am.get(id) || bm.get(id); return e ? e.headword : '#' + id; };
+  const changed = ids.filter(id => !same(bm.get(id), am.get(id)));
+  if (!changed.length) return '<p style="color:var(--light)">No entries changed (only formatting).</p>';
+  const LIMIT = 40;
+  const parts = changed.slice(0, LIMIT).map(id => {
+    const a = bm.get(id), b = am.get(id);
+    const link = S.byId.has(id) ? ' <button class="link-btn" data-open="' + id + '">open</button>' : '';
+    if (!a) return '<div class="diff-entry"><h4>' + esc(b.headword) + ' <small>#' + id + '</small><span class="badge add">Added</span>' + link + '</h4></div>';
+    if (!b) return '<div class="diff-entry"><h4>' + esc(a.headword) + ' <small>#' + id + '</small><span class="badge del">Deleted</span></h4></div>';
+    let html = '<div class="diff-entry"><h4>' + esc(b.headword) + ' <small>#' + id + '</small>' + link + '</h4>';
+    for (const f of Object.keys(FIELD_LABELS)) {
+      if (same(a[f], b[f])) continue;
+      html += '<div class="diff-label">' + FIELD_LABELS[f] + '</div>';
+      if (f === 'see_also' || f === 'forms' || f === 'tags') {
+        const show = f === 'tags' ? (x => x) : name;
+        const added = (b[f] || []).filter(x => !(a[f] || []).includes(x)), removed = (a[f] || []).filter(x => !(b[f] || []).includes(x));
+        if (added.length) html += '<div class="diff-new">Added: ' + esc(added.map(show).join(', ')) + '</div>';
+        if (removed.length) html += '<div class="diff-old">Removed: ' + esc(removed.map(show).join(', ')) + '</div>';
+        if (!added.length && !removed.length) html += '<div class="diff-new">Order changed</div>';
+      } else if (f === 'examples') {
+        const fmt = list => (list || []).map(x => [x.intro, x.moriori, x.english, x.maori, x.raw].filter(Boolean).join(' · ')).join('\n') || '(none)';
+        html += '<div class="diff-old">' + esc(fmt(a[f])) + '</div><div class="diff-new">' + esc(fmt(b[f])) + '</div>';
+      } else {
+        html += (a[f] ? '<div class="diff-old">' + esc(a[f]) + '</div>' : '') + (b[f] ? '<div class="diff-new">' + esc(b[f]) + '</div>' : '<div class="diff-new" style="font-style:italic">(cleared)</div>');
+      }
+    }
+    return html + '</div>';
+  });
+  return (changed.length > LIMIT ? '<p style="color:var(--mid);margin-bottom:6px">' + changed.length.toLocaleString() + ' entries changed. Showing the first ' + LIMIT + '.</p>' : '') + parts.join('');
+}
+
+$('history-btn').onclick = () => {
+  if (S.edit && S.edit.dirty && !confirm('Leave the editor without saving your changes?')) return;
+  if (S.edit) closeEditor();
+  showHistory();
+};
 
 // ---------------------------------------------------------------- start up
 function showMessage(title, text) {
