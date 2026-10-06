@@ -1,0 +1,5 @@
+# Tells Netlify how to build moriori.org. These settings take priority
+# over the build settings in the Netlify dashboard.
+[build]
+  command = "node build.js"
+  publish = "dist"
