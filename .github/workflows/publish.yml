@@ -1,0 +1,38 @@
+# Nightly publish for moriori.org
+# Dictionary edits saved in the admin page are not published one by one.
+# Once a day this checks whether the saved dictionary differs from the one
+# on the public website, and only if it does, asks Netlify to publish.
+# To publish straight away: Actions tab > "Publish dictionary changes" > Run workflow.
+
+name: Publish dictionary changes
+
+on:
+  schedule:
+    - cron: '0 14 * * *'   # 14:00 UTC every day: 3am NZ daylight time, 2am NZ standard time
+  workflow_dispatch: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish if the dictionary has changed
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          SITE: https://moriori.org
+        run: |
+          saved=$(git rev-parse HEAD:dictionary.json)
+          live=$(curl -fsS "$SITE/version.json?t=$(date +%s)" | python3 -c 'import sys, json; print(json.load(sys.stdin).get("dictionary", ""))' || true)
+          echo "Saved dictionary: $saved"
+          echo "Live dictionary:  ${live:-unknown}"
+          if [ "$saved" = "$live" ]; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          if [ -z "$HOOK" ]; then
+            echo "The NETLIFY_BUILD_HOOK secret is missing, so nothing was published."
+            exit 1
+          fi
+          curl -fsS -X POST -d '{}' "$HOOK"
+          echo "Changes found. Netlify has been asked to publish them."
