@@ -6,6 +6,7 @@
 // It uses only built-in Node features, so there is nothing to install.
 
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 
 const ROOT = __dirname;
@@ -159,6 +160,13 @@ for (const name of fs.readdirSync(ROOT)) {
   copied++;
 }
 fs.writeFileSync(path.join(OUT, 'index.html'), page);
+
+// Record which version of the dictionary this build contains, so the
+// nightly update and the admin page can tell whether saved changes are
+// waiting to be published. (This is the file's GitHub "blob" id.)
+const raw = fs.readFileSync(path.join(ROOT, 'dictionary.json'));
+const blob = crypto.createHash('sha1').update('blob ' + raw.length + '\0').update(raw).digest('hex');
+fs.writeFileSync(path.join(OUT, 'version.json'), JSON.stringify({ dictionary: blob, built: new Date().toISOString() }));
 
 console.log('Build complete: ' + entries.length + ' dictionary entries, ' + (copied + 1) + ' files published.' +
   (addedLinks ? ' Added ' + addedLinks + ' missing return link(s).' : ''));

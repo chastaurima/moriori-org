@@ -243,6 +243,7 @@ footer strong{color:var(--purple3)}
   </div>
   <div class="alpha-nav"><div class="ai" id="alpha"></div></div>
   <div class="main">
+    <div id="pending"></div>
     <div id="notices"></div>
     <div id="editor-host"></div>
     <div id="entries"></div>
@@ -257,6 +258,8 @@ const DATA_FILE = 'dictionary.json';
 const COMMENTS_FILE = 'comments.json';   // editors' discussion; never published on the website
 const NEW_ID = -1;               // stands in for a new entry's id until it is saved
 const MAX_RESULTS = 60;
+const SKIP = '[skip netlify] ';   // saves are published together by the nightly update, not one by one
+const PUBLISH_TIME = 'around 2 to 3am';
 const LETTER_STEP = 100;          // entries shown at a time when browsing by letter
 const CHARS = ['ā','ē','ī','ō','ū','Ā','Ē','Ī','Ō','Ū','ă','ĕ','ĭ','ŏ','ŭ','’'];
 const FIELD_ORDER = ['id','headword','forms','definition','short','cognate','notes','examples','source','see_also','tags'];
@@ -488,8 +491,9 @@ async function save(ops, message) {
     if (problems.length) throw new Error(problems.join(' '));
     message = message.replace('{id}', result.newId);
     try {
-      const blobSha = await commitDictionary(result.list, message + '\n\nEdited by ' + S.user.login + ' in the moriori.org admin page.', latest.head);
+      const blobSha = await commitDictionary(result.list, SKIP + message + '\n\nEdited by ' + S.user.login + ' in the moriori.org admin page.', latest.head);
       setData(result.list, blobSha);
+      checkPublished();
       return Object.assign(result, { othersChanged });
     } catch (e) {
       if (e.status === 422 && attempt < 3) continue;   // someone saved at the same moment: try again
@@ -609,6 +613,16 @@ $('search').addEventListener('input', () => {
     renderAlpha(); renderResults();
   }, 150);
 });
+
+// ---------------------------------------------------------------- publishing status
+// The public site records which version of the dictionary it shows
+// (version.json). If the saved dictionary is newer, say when it goes live.
+async function checkPublished() {
+  let live = null;
+  try { live = await (await fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })).json(); } catch (e) {}
+  const waiting = live && live.dictionary && live.dictionary !== S.blobSha;
+  $('pending').innerHTML = waiting ? '<div class="notice info">Saved changes are waiting to be published. They will go live on the public website in the nightly update (' + PUBLISH_TIME + ').</div>' : '';
+}
 
 // ---------------------------------------------------------------- notices and dialogs
 function notice(kind, html, keep) {
@@ -883,7 +897,7 @@ async function saveEdit() {
     const r = await save(ops, message);
     const id = ed.original ? ed.original.id : r.newId;
     closeEditor();
-    notice('good', 'Saved <strong>' + esc(entry.headword) + '</strong>. The live website will show the change in a minute or two.' +
+    notice('good', 'Saved <strong>' + esc(entry.headword) + '</strong>. It will appear on the public website after the nightly update (' + PUBLISH_TIME + ').' +
       (r.othersChanged ? ' Other editors\' recent changes are now showing too.' : ''));
     openEntry(id);
   } catch (e) {
@@ -908,7 +922,7 @@ async function confirmDelete(id) {
     await save([{ type: 'delete', id, before: e }], 'Delete "' + e.headword + '" (#' + id + ')');
     n.remove();
     if (S.edit && S.edit.original && S.edit.original.id === id) closeEditor();
-    notice('good', 'Deleted <strong>' + esc(e.headword) + '</strong>. The live website will update in a minute or two.');
+    notice('good', 'Deleted <strong>' + esc(e.headword) + '</strong>. It will disappear from the public website after the nightly update (' + PUBLISH_TIME + ').');
     renderResults();
   } catch (err) {
     n.remove();
@@ -968,7 +982,7 @@ async function saveComments(ops, message) {
       else if (op.type === 'delete') list.splice(i, 1);
     }
     try {
-      await commitFile(COMMENTS_FILE, JSON.stringify({ comments: list }, null, 1), message + ' [skip netlify]', head);
+      await commitFile(COMMENTS_FILE, JSON.stringify({ comments: list }, null, 1), SKIP + message, head);
       S.comments = list;
       return;
     } catch (e) {
@@ -1078,7 +1092,7 @@ function when(iso) {
 function renderHistory() {
   const h = S.history;
   const items = h.items.map(c => {
-    const msg = (c.commit.message || '').split('\n')[0];
+    const msg = (c.commit.message || '').split('\n')[0].replace(/\[skip netlify\]\s*/i, '').trim();
     const m = msg.match(/\(#(\d+)\)/);
     const id = m ? Number(m[1]) : null;
     const who = c.author ? c.author.login : '';
@@ -1206,6 +1220,7 @@ async function start() {
     $('message-card').classList.add('hidden');
     $('app').classList.remove('hidden');
     renderResults();
+    checkPublished();
     let draft = null;
     try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) {}
     if (draft && draft.entry) {

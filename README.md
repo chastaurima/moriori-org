@@ -14,6 +14,15 @@ a file in this repository changes.
   dictionary, prepares it for the website, and inserts it into index.html.
   If it finds a problem, it stops and the live site stays unchanged.
 - **netlify.toml** tells Netlify to run build.js.
+- **.github/workflows/publish.yml** publishes saved dictionary changes once a
+  day (14:00 UTC, about 2 to 3am in New Zealand), and only if there are any.
+  Saves from the admin page are marked "[skip netlify]" so they don't publish
+  one by one, which saves Netlify credits. To publish straight away, open the
+  Actions tab on GitHub, choose "Publish dictionary changes" and click
+  "Run workflow". It needs the NETLIFY_BUILD_HOOK repository secret.
+  Each build writes version.json so the check can tell what is live.
+  Files uploaded directly to GitHub still publish immediately unless the
+  change description starts with [skip netlify].
 - **comments.json** holds editors' private discussion about entries, written
   by the admin page. It is never copied to the public website (build.js only
   publishes web pages and images), and saving a comment does not rebuild the
