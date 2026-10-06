@@ -14,6 +14,10 @@ a file in this repository changes.
   dictionary, prepares it for the website, and inserts it into index.html.
   If it finds a problem, it stops and the live site stays unchanged.
 - **netlify.toml** tells Netlify to run build.js.
+- **comments.json** holds editors' private discussion about entries, written
+  by the admin page. It is never copied to the public website (build.js only
+  publishes web pages and images), and saving a comment does not rebuild the
+  site. It appears after the first comment is posted.
 - The other HTML pages and images are published exactly as they are.
 
 ## Dictionary entry format
