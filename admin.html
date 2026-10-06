@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Moriori Dictionary · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2d1f3d;--sand:#f4f0eb;--purple:#6b4f8a;--purple2:#8a6aaa;--gold:#b8956a;--white:#faf8f5;--text:#2a2035;--mid:#6b6278;--border:#ddd5e8;--bad:#9b3b3b;--good:#3d6b45}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--sand);color:var(--text)}
+header{background:var(--ink);color:var(--white);padding:1.2rem 1.5rem}
+header h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:1.4rem}
+header p{margin:.2rem 0 0;color:#cfc4dd;font-size:.85rem}
+main{max-width:40rem;margin:2rem auto;padding:0 1.2rem}
+.card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:1.5rem}
+.card h2{margin:0 0 .6rem;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:1.2rem}
+.card p{line-height:1.55;color:var(--mid)}
+button{font:inherit;font-weight:600;background:var(--purple);color:#fff;border:0;border-radius:8px;padding:.7rem 1.2rem;cursor:pointer}
+button:hover{background:var(--purple2)}
+button.secondary{background:transparent;color:var(--purple);border:1px solid var(--border)}
+.status{padding:.8rem 1rem;border-radius:8px;margin:1rem 0;font-weight:500}
+.status.good{background:#e7f0e8;color:var(--good)}
+.status.bad{background:#f5e6e6;color:var(--bad)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Moriori Dictionary · Admin</h1>
+  <p>For moriori.org editors</p>
+</header>
+<main>
+  <div class="card" id="signed-out">
+    <h2>Sign in</h2>
+    <p>Sign in with your GitHub account to edit the dictionary. Only invited editors can make changes.</p>
+    <button id="sign-in">Sign in with GitHub</button>
+  </div>
+
+  <div class="card hidden" id="signed-in">
+    <h2 id="welcome">Signed in</h2>
+    <div id="access" class="status"></div>
+    <p id="details"></p>
+    <button class="secondary" id="sign-out">Sign out</button>
+  </div>
+</main>
+<script>
+const TOKEN_KEY = 'moriori_admin_token';
+const $ = id => document.getElementById(id);
+
+function token() {
+  try { return sessionStorage.getItem(TOKEN_KEY); } catch (e) { return null; }
+}
+
+async function github(path, key) {
+  const res = await fetch('https://api.github.com' + path, {
+    headers: { Authorization: 'Bearer ' + key, Accept: 'application/vnd.github+json' }
+  });
+  if (!res.ok) throw Object.assign(new Error('GitHub replied ' + res.status), { status: res.status });
+  return res.json();
+}
+
+function showStatus(good, text, details) {
+  $('signed-out').classList.add('hidden');
+  $('signed-in').classList.remove('hidden');
+  $('access').className = 'status ' + (good ? 'good' : 'bad');
+  $('access').textContent = text;
+  $('details').textContent = details || '';
+}
+
+async function start() {
+  const key = token();
+  if (!key) return;
+  try {
+    const [user, config] = await Promise.all([
+      github('/user', key),
+      fetch('/.netlify/functions/auth?config').then(r => r.json())
+    ]);
+    $('welcome').textContent = 'Kia ora, ' + (user.name || user.login);
+    let repo;
+    try { repo = await github('/repos/' + config.repo, key); } catch (e) { repo = null; }
+    if (repo && repo.permissions && repo.permissions.push) {
+      showStatus(true, 'You can edit the dictionary.',
+        'Signed in as ' + user.login + '. The dictionary editor will appear here once it is ready.');
+    } else {
+      showStatus(false, 'This GitHub account does not have editing access.',
+        'Signed in as ' + user.login + '. Ask the site administrator to invite this account to the moriori.org repository, then sign out and sign in again.');
+    }
+  } catch (e) {
+    try { sessionStorage.removeItem(TOKEN_KEY); } catch (_) {}
+    if (e.status === 401) return; // sign-in expired: show the sign-in button again
+    showStatus(false, 'Something went wrong while checking your access.', e.message);
+  }
+}
+
+$('sign-in').onclick = () => { location.href = '/.netlify/functions/auth'; };
+$('sign-out').onclick = () => {
+  try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  location.reload();
+};
+start();
+</script>
+</body>
+</html>
