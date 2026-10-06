@@ -14,7 +14,7 @@ const PLACEHOLDER = '__DICTIONARY_DATA__';
 
 // Safety limit: the build stops if the dictionary suddenly has fewer
 // entries than this (for example after an accidental deletion).
-const MINIMUM_ENTRIES = 2400;
+const MINIMUM_ENTRIES = 3100;
 
 // Only these kinds of files are copied to the live website.
 const PUBLISH_EXTENSIONS = new Set([
@@ -24,7 +24,7 @@ const PUBLISH_EXTENSIONS = new Set([
 
 // Fields every entry must have, and the type of each.
 const REQUIRED = {
-  id: 'number', headword: 'string', definition: 'string', short: 'string',
+  id: 'number', headword: 'string', forms: 'array', definition: 'string', short: 'string',
   cognate: 'string', notes: 'string', examples: 'array', source: 'string',
   see_also: 'array', tags: 'array'
 };
@@ -63,40 +63,45 @@ for (const e of entries) {
   if (!Number.isInteger(e.id) || e.id < 1) problems.push(label(e) + ': id must be a whole number above 0');
   else if (byId.has(e.id)) problems.push(label(e) + ': id ' + e.id + ' is used more than once');
   else byId.set(e.id, e);
-  if (typeof e.headword === 'string' && !variantsOf(e).length) problems.push(label(e) + ': empty headword');
+  if (typeof e.headword === 'string') {
+    if (!e.headword.trim()) problems.push(label(e) + ': empty headword');
+    else if (e.headword.includes('/')) problems.push(label(e) + ': the headword should be one spelling only; other spellings are separate entries listed under "forms"');
+  }
 }
+const LINK_FIELDS = { see_also: 'See also', forms: 'Other forms' };
 for (const e of entries) {
-  if (!e || !Array.isArray(e.see_also)) continue;
-  for (const target of e.see_also) {
-    if (target === e.id) problems.push(label(e) + ': links to itself under See also');
-    else if (!byId.has(target)) problems.push(label(e) + ': See also links to id ' + target + ', which does not exist');
+  for (const [field, name] of Object.entries(LINK_FIELDS)) {
+    if (!e || !Array.isArray(e[field])) continue;
+    for (const target of e[field]) {
+      if (target === e.id) problems.push(label(e) + ': links to itself under ' + name);
+      else if (!byId.has(target)) problems.push(label(e) + ': ' + name + ' links to id ' + target + ', which does not exist');
+    }
   }
 }
 if (problems.length) fail(problems.length + ' problem(s) in the dictionary:\n  ' + problems.slice(0, 30).join('\n  '));
 
-// See also links are always two-way: if A links to B, B links to A.
+// See also and Other forms links are always two-way: if A links to B,
+// B links to A.
 let addedLinks = 0;
-for (const e of entries) {
-  for (const target of e.see_also) {
-    const other = byId.get(target);
-    if (!other.see_also.includes(e.id)) { other.see_also.push(e.id); addedLinks++; }
+for (const field of Object.keys(LINK_FIELDS)) {
+  for (const e of entries) {
+    for (const target of e[field]) {
+      const other = byId.get(target);
+      if (!other[field].includes(e.id)) { other[field].push(e.id); addedLinks++; }
+    }
   }
 }
 
 // ---------------------------------------------------------------------
 // 2. Turn entries into the form the website uses
-//    Each headword variant ("a / b") becomes its own searchable entry,
-//    and the whole list is sorted alphabetically.
+//    Each entry is one spelling. Its "Other forms" are the entries listed
+//    in forms, shown in the order they were added (by id).
 // ---------------------------------------------------------------------
-function variantsOf(e) {
-  return e.headword.split('/').map(v => v.trim()).filter(v => v);
-}
-
 function relatedOf(e) {
   const out = [];
   for (const target of e.see_also) {
     const other = byId.get(target);
-    const text = variantsOf(other)[0] + '|' + other.short;
+    const text = other.headword.trim() + '|' + other.short;
     if (!out.includes(text)) out.push(text);
   }
   return out;
@@ -104,23 +109,22 @@ function relatedOf(e) {
 
 const site = [];
 for (const e of entries) {
-  const variants = variantsOf(e);
-  const related = relatedOf(e);
-  variants.forEach((v, i) => {
-    site.push({
-      display_word: v,
-      headword: e.headword,
-      variants: variants,
-      variant_forms: variants.filter(x => x !== v),
-      is_primary: i === 0,
-      definition: e.definition,
-      short: e.short,
-      cognate: e.cognate,
-      notes: e.notes,
-      examples: e.examples,
-      source: e.source,
-      related: related
-    });
+  const group = [e].concat(e.forms.map(id => byId.get(id))).sort((a, b) => a.id - b.id);
+  const variants = group.map(x => x.headword.trim());
+  const word = e.headword.trim();
+  site.push({
+    display_word: word,
+    headword: variants.join(' / '),
+    variants: variants,
+    variant_forms: variants.filter(x => x !== word),
+    is_primary: group[0] === e,
+    definition: e.definition,
+    short: e.short,
+    cognate: e.cognate,
+    notes: e.notes,
+    examples: e.examples,
+    source: e.source,
+    related: relatedOf(e)
   });
 }
 
@@ -156,6 +160,5 @@ for (const name of fs.readdirSync(ROOT)) {
 }
 fs.writeFileSync(path.join(OUT, 'index.html'), page);
 
-console.log('Build complete: ' + entries.length + ' dictionary entries (' + site.length +
-  ' searchable forms), ' + (copied + 1) + ' files published.' +
-  (addedLinks ? ' Added ' + addedLinks + ' missing return link(s) under See also.' : ''));
+console.log('Build complete: ' + entries.length + ' dictionary entries, ' + (copied + 1) + ' files published.' +
+  (addedLinks ? ' Added ' + addedLinks + ' missing return link(s).' : ''));

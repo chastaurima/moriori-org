@@ -18,11 +18,13 @@ a file in this repository changes.
 
 ## Dictionary entry format
 
-Each entry in dictionary.json looks like this:
+Editors normally change the dictionary through the admin page at
+moriori.org/admin.html. Each entry in dictionary.json looks like this:
 
     {
      "id": 205,
-     "headword": "henu / whenu / whenū",
+     "headword": "henu",
+     "forms": [2654, 2655],
      "definition": "...",
      "short": "land",
      "cognate": "...",
@@ -35,13 +37,17 @@ Each entry in dictionary.json looks like this:
 
 - **id** is permanent and unique. Never reuse an id. New entries take the
   next number above the current highest.
-- **headword** lists variant spellings separated by " / ". Each variant
-  becomes its own searchable form; the first is the main form.
+- **headword** is one spelling only (no " / ").
+- **forms** lists the ids of other spellings of the same word. Each spelling
+  is its own entry, and every spelling in a group lists all the others.
+  The site shows them under "Other forms of this word", in id order.
 - **short** is the brief gloss shown next to the word in other entries'
   See also lists.
-- **see_also** lists the ids of related entries. Links are always two-way:
-  the build adds any missing return link automatically.
-- **tags** is a list of topic labels (not yet shown on the site).
+- **see_also** lists the ids of related entries.
+- **tags** is a list of topic labels (not yet used by the public search).
+- forms and see_also links are always two-way: the build adds any missing
+  return link automatically, and stops if a link points to an id that
+  does not exist.
 - Entries appear on the site in alphabetical order, ignoring macrons and
   other marked letters, capitals and a leading hyphen, so the order of
   entries in this file does not matter.
