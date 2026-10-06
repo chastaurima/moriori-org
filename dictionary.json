@@ -7436,36 +7436,7 @@
    "short": "what",
    "cognate": "Māori: he aha?\nTokelau: hea?\nRennellese: hea?\nNiue: haa?\nTonga: haa?\nRapanui: aha?",
    "notes": "Deighton uses 'hea'. Shand uses 'ha', ‘hhia’ or 'hi-a'. Greenhill uses 'hhia'. Baucke uses ‘ye’",
-   "examples": [
-    {
-     "intro": "",
-     "moriori": "Ngaro i ha ko'?",
-     "english": "What fly are you?",
-     "maori": "",
-     "raw": ""
-    },
-    {
-     "intro": "",
-     "moriori": "Hi-a’ te me’ i to ririma?",
-     "english": "What is the thing in your hand?",
-     "maori": "",
-     "raw": ""
-    },
-    {
-     "intro": "",
-     "moriori": "Koko hhia koa nei tenei?",
-     "english": "What kind of a koko is this?",
-     "maori": "",
-     "raw": ""
-    },
-    {
-     "intro": "",
-     "moriori": "I a, koi na, koi na ra kuha maui nou",
-     "english": "What is it? Truly see, truly see your left thigh",
-     "maori": "",
-     "raw": ""
-    }
-   ],
+   "examples": [],
    "source": "Deighton, S. Moriori material [manuscript]. White, John, 1826–1891: Papers (MS-Papers-0075-B27) [Series]. Alexander Turnbull Library.\n\nGreenhill S. J. & Clark R. (2011). POLLEX-Online: The Polynesian Lexicon Project Online. Oceanic Linguistics, 50(2), 551–559. https://pollex.eva.mpg.de/\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society\n\nSkinner, H. D. & Baucke, W. (1928). The Morioris. Memoirs of the Bernice Pauahi Bishop Museum Memoirs of Polynesian Ethnology and Natural History, 9(5). The Bishop Museum.",
    "see_also": [
     1465
