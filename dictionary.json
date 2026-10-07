@@ -3011,14 +3011,14 @@
    "definition": "1. (particle) (determiner) a, an, some. \n2. (particle) often used at the beginning of describing sentences.",
    "short": "a / an",
    "cognate": "he",
-   "notes": "Shand uses “e” as a Moriori equivalent to the Māori particle “he”",
+   "notes": "Shand uses “e” as a Moriori equivalent to the Māori determiner “he”",
    "examples": [
     {
      "intro": "",
-     "moriori": "",
-     "english": "",
+     "moriori": "E tō tau E Rei?",
+     "english": "You have a warrior, O Rei?",
      "maori": "",
-     "raw": "E tō tau E Rei? (You have a warrior, O Rei?)"
+     "raw": ""
     },
     {
      "intro": "",
