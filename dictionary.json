@@ -17291,29 +17291,29 @@
    "forms": [],
    "definition": "1. (particle) Used before verbs and statives to indicate past time.",
    "short": "past tense particle",
-   "cognate": "",
+   "cognate": "i",
    "notes": "",
    "examples": [
     {
      "intro": "",
-     "moriori": "I noho a Manaii i tona kaing’",
-     "english": "Manaii stayed at his home",
+     "moriori": "I NOHO a Manaii i tona kaing’ i Hawaiki",
+     "english": "MANAII dwelt in his home in Hawaiki",
+     "maori": "I NOHO a Manaia i tona kainga i Hawaiki",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "e toru ka waka i hara mai",
+     "english": "Three canoes came here",
      "maori": "",
      "raw": ""
     },
     {
      "intro": "",
-     "moriori": "",
-     "english": "",
+     "moriori": "i ye ko?",
+     "english": "what has happened to you?",
      "maori": "",
-     "raw": "Example from the Grey manuscript: \"e toru ka waka i hara mai\" = Three canoes came here"
-    },
-    {
-     "intro": "",
-     "moriori": "",
-     "english": "",
-     "maori": "",
-     "raw": "Example from Baucke: “i ye ko?” = what has happened to you?"
+     "raw": ""
     }
    ],
    "source": "Grey, G. (1887). Sir G. Grey’s Collection. Free Public Library, 6.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
