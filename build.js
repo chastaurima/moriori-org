@@ -25,7 +25,7 @@ const PUBLISH_EXTENSIONS = new Set([
 
 // Fields every entry must have, and the type of each.
 const REQUIRED = {
-  id: 'number', headword: 'string', forms: 'array', definition: 'string', short: 'string',
+  id: 'number', headword: 'string', definition: 'string', short: 'string',
   cognate: 'string', notes: 'string', examples: 'array', source: 'string',
   see_also: 'array', tags: 'array'
 };
@@ -53,6 +53,15 @@ if (entries.length < MINIMUM_ENTRIES) {
        MINIMUM_ENTRIES + '. If this is intentional, lower MINIMUM_ENTRIES in build.js.');
 }
 
+// Older data listed other spellings separately under "forms". They are now
+// See also links: any that remain are moved to the start of See also.
+for (const e of entries) {
+  if (e && Array.isArray(e.forms)) {
+    e.see_also = e.forms.filter(id => !(e.see_also || []).includes(id)).concat(e.see_also || []);
+  }
+  if (e) delete e.forms;
+}
+
 const problems = [];
 const byId = new Map();
 for (const e of entries) {
@@ -66,10 +75,10 @@ for (const e of entries) {
   else byId.set(e.id, e);
   if (typeof e.headword === 'string') {
     if (!e.headword.trim()) problems.push(label(e) + ': empty headword');
-    else if (e.headword.includes('/')) problems.push(label(e) + ': the headword should be one spelling only; other spellings are separate entries listed under "forms"');
+    else if (e.headword.includes('/')) problems.push(label(e) + ': the headword should be one spelling only; other spellings are separate entries linked under See also');
   }
 }
-const LINK_FIELDS = { see_also: 'See also', forms: 'Other forms' };
+const LINK_FIELDS = { see_also: 'See also' };
 for (const e of entries) {
   for (const [field, name] of Object.entries(LINK_FIELDS)) {
     if (!e || !Array.isArray(e[field])) continue;
@@ -81,8 +90,7 @@ for (const e of entries) {
 }
 if (problems.length) fail(problems.length + ' problem(s) in the dictionary:\n  ' + problems.slice(0, 30).join('\n  '));
 
-// See also and Other forms links are always two-way: if A links to B,
-// B links to A.
+// See also links are always two-way: if A links to B, B links to A.
 let addedLinks = 0;
 for (const field of Object.keys(LINK_FIELDS)) {
   for (const e of entries) {
@@ -95,8 +103,7 @@ for (const field of Object.keys(LINK_FIELDS)) {
 
 // ---------------------------------------------------------------------
 // 2. Turn entries into the form the website uses
-//    Each entry is one spelling. Its "Other forms" are the entries listed
-//    in forms, shown in the order they were added (by id).
+//    Each entry is one spelling; related spellings are See also links.
 // ---------------------------------------------------------------------
 function relatedOf(e) {
   const out = [];
@@ -110,15 +117,13 @@ function relatedOf(e) {
 
 const site = [];
 for (const e of entries) {
-  const group = [e].concat(e.forms.map(id => byId.get(id))).sort((a, b) => a.id - b.id);
-  const variants = group.map(x => x.headword.trim());
   const word = e.headword.trim();
   site.push({
     display_word: word,
-    headword: variants.join(' / '),
-    variants: variants,
-    variant_forms: variants.filter(x => x !== word),
-    is_primary: group[0] === e,
+    headword: word,
+    variants: [word],
+    variant_forms: [],
+    is_primary: true,
     definition: e.definition,
     short: e.short,
     cognate: e.cognate,

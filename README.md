@@ -37,7 +37,6 @@ moriori.org/admin.html. Each entry in dictionary.json looks like this:
     {
      "id": 205,
      "headword": "henu",
-     "forms": [2654, 2655],
      "definition": "...",
      "short": "land",
      "cognate": "...",
@@ -50,15 +49,14 @@ moriori.org/admin.html. Each entry in dictionary.json looks like this:
 
 - **id** is permanent and unique. Never reuse an id. New entries take the
   next number above the current highest.
-- **headword** is one spelling only (no " / ").
-- **forms** lists the ids of other spellings of the same word. Each spelling
-  is its own entry, and every spelling in a group lists all the others.
-  The site shows them under "Other forms of this word", in id order.
+- **headword** is one spelling only (no " / "). Other spellings are separate
+  entries linked under See also. (Older versions kept them in a separate
+  "forms" list; build.js still moves any it finds into See also.)
 - **short** is the brief gloss shown next to the word in other entries'
   See also lists.
 - **see_also** lists the ids of related entries.
 - **tags** is a list of topic labels (not yet used by the public search).
-- forms and see_also links are always two-way: the build adds any missing
+- see_also links are always two-way: the build adds any missing
   return link automatically, and stops if a link points to an id that
   does not exist.
 - Entries appear on the site in alphabetical order, ignoring macrons and

@@ -262,7 +262,7 @@ const SKIP = '[skip netlify] ';   // saves are published together by the nightly
 const PUBLISH_TIME = 'around 2 to 3am';
 const LETTER_STEP = 100;          // entries shown at a time when browsing by letter
 const CHARS = ['ā','ē','ī','ō','ū','Ā','Ē','Ī','Ō','Ū','ă','ĕ','ĭ','ŏ','ŭ','’'];
-const FIELD_ORDER = ['id','headword','forms','definition','short','cognate','notes','examples','source','see_also','tags'];
+const FIELD_ORDER = ['id','headword','definition','short','cognate','notes','examples','source','see_also','tags'];
 
 const S = { key: null, user: null, repo: null, branch: null, blobSha: null,
             entries: [], byId: new Map(), index: [], tags: [],
@@ -315,7 +315,9 @@ function renderExamples(examples){
   return html+"</div>";
 }
 const mainWord = e => (e.headword || '').trim();
-const LINK_NAMES = { see_also: 'See also', forms: 'Other forms' };
+const LINK_NAMES = { see_also: 'See also' };
+// Older data kept other spellings in a separate "forms" list; they now belong in See also.
+const linksOf = e => (e.forms || []).filter(id => !(e.see_also || []).includes(id)).concat(e.see_also || []);
 // Same letter grouping and alphabetical order as the public site.
 function getL(word) {
   let w = (word || '').replace(/^[\-‘’ʼ'`]+/, '').trim();
@@ -329,14 +331,9 @@ const sortKey = w => (w || '').replace(/[^\x00-\x7f]/g, '').toLowerCase().replac
 function entryCard(e, opts) {
   opts = opts || {};
   let d = '';
-  const forms = (e.forms || []).map(id => S.byId.get(id)).filter(Boolean);
-  if (forms.length) {
-    d += '<div class="variants-block"><div class="vlabel">Other forms of this word</div><div class="vlinks">' +
-         forms.map(o => '<span class="vlink" data-open="' + o.id + '">' + esc(mainWord(o)) + '</span>').join('') + '</div></div>';
-  }
   if (e.notes) d += '<div class="notes-block"><div class="notes-label">Notes</div><div class="notes-val">' + esc(e.notes) + '</div></div>';
   d += renderExamples(e.examples || []);
-  const links = (e.see_also || []).map(id => S.byId.get(id) || (opts.extra && opts.extra.get(id))).filter(Boolean);
+  const links = linksOf(e).map(id => S.byId.get(id) || (opts.extra && opts.extra.get(id))).filter(Boolean);
   if (links.length) {
     d += '<div class="related-block"><div class="rel-label">See also</div><div class="rel-links">' +
       links.map(o => '<span class="rel-link" data-open="' + o.id + '">' + esc(mainWord(o)) +
@@ -437,10 +434,19 @@ function applyOps(list, ops) {
       const e = clone(op.entry); e.id = newId; map.set(newId, e);
     } else if (op.type === 'put') {
       if (!same(map.get(op.id), op.before)) conflicts.push(op.before.headword);
-      else map.set(op.id, clone(op.after));
+      else {
+        map.set(op.id, clone(op.after));
+        // Its other spellings drop their old forms link back to it; See also takes over.
+        (op.before.forms || []).forEach(f => { const o = map.get(f); if (o && o.forms) { o.forms = o.forms.filter(x => x !== op.id); if (!o.see_also.includes(op.id)) o.see_also.push(op.id); } });
+      }
     } else if (op.type === 'delete') {
       if (!same(map.get(op.id), op.before)) conflicts.push(op.before.headword);
       else map.delete(op.id);
+    } else if (op.type === 'mergeForms') {
+      for (const e of map.values()) {
+        if (!('forms' in e)) continue;
+        e.see_also = linksOf(e); delete e.forms;
+      }
     } else if (op.type === 'link') {
       const field = op.field || 'see_also';
       const t = map.get(real(op.id)), target = real(op.target);
@@ -453,9 +459,11 @@ function applyOps(list, ops) {
   }
   // Tidy link lists: no links to deleted entries, to itself, or twice.
   for (const e of map.values()) {
+    if (Array.isArray(e.forms)) e.forms = e.forms.filter(id => map.has(id) && id !== e.id);
     for (const field of Object.keys(LINK_NAMES)) {
       const seen = new Set();
-      e[field] = (e[field] || []).map(real).filter(id => {
+      if (!(field in e)) continue;
+      e[field] = e[field].map(real).filter(id => {
         if (id === e.id || !map.has(id) || seen.has(id)) return false;
         seen.add(id); return true;
       });
@@ -624,6 +632,33 @@ async function checkPublished() {
   $('pending').innerHTML = waiting ? '<div class="notice info">Saved changes are waiting to be published. They will go live on the public website in the nightly update (' + PUBLISH_TIME + ').</div>' : '';
 }
 
+// ---------------------------------------------------------------- one-time change: Other forms into See also
+function offerFormsMerge() {
+  const n = S.entries.filter(e => 'forms' in e).length;
+  const box = $('merge-forms');
+  if (!n) { if (box) box.remove(); return; }
+  if (box) return;
+  const div = document.createElement('div');
+  div.id = 'merge-forms'; div.className = 'notice info';
+  div.innerHTML = 'Other spellings are still listed separately on ' + n.toLocaleString() + ' entries. ' +
+    '<button class="btn" id="merge-forms-btn">Move Other forms to See also</button>';
+  $('pending').after(div);
+  $('merge-forms-btn').onclick = async ev => {
+    if (!await dialog('Move Other forms to See also?', 'Every entry\'s other spellings will be added to the start of its See also list, and the separate Other forms lists removed. Comments and all other changes are kept. This is done once, as a single change that appears in History.', 'Move them')) return;
+    ev.target.disabled = true; ev.target.textContent = 'Moving…';
+    try {
+      await save([{ type: 'mergeForms' }], 'Move Other forms into See also');
+      div.remove();
+      notice('good', 'Done. Other spellings are now listed under See also. The public site will update in the nightly update (' + PUBLISH_TIME + ').');
+      renderResults();
+    } catch (e) {
+      ev.target.disabled = false; ev.target.textContent = 'Move Other forms to See also';
+      if (e.status === 401) return signInAgain(null);
+      notice('bad', explainError(e), true);
+    }
+  };
+}
+
 // ---------------------------------------------------------------- notices and dialogs
 function notice(kind, html, keep) {
   const div = document.createElement('div');
@@ -662,7 +697,7 @@ function signInAgain(draft) {
 
 // ---------------------------------------------------------------- editor
 function blankEntry() {
-  return { id: NEW_ID, headword: '', forms: [], definition: '', short: '', cognate: '', notes: '', examples: [], source: '', see_also: [], tags: [] };
+  return { id: NEW_ID, headword: '', definition: '', short: '', cognate: '', notes: '', examples: [], source: '', see_also: [], tags: [] };
 }
 function ordered(e) { const o = {}; FIELD_ORDER.forEach(k => { o[k] = e[k]; }); return o; }
 
@@ -670,19 +705,21 @@ function startEdit(id, draft) {
   if (S.edit && S.edit.dirty && !confirm('Discard the changes you have not saved?')) return;
   const original = id === NEW_ID ? null : S.byId.get(id);
   if (id !== NEW_ID && !original) return;
-  S.edit = { original, entry: draft ? clone(draft) : (original ? clone(original) : blankEntry()), dirty: !!draft, saving: false };
+  const working = draft ? clone(draft) : (original ? clone(original) : blankEntry());
+  working.see_also = linksOf(working); delete working.forms;
+  S.edit = { original, entry: working, dirty: !!draft, saving: false };
   renderEditor();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   setTimeout(() => { const h = $('f-headword'); if (h && !original) h.focus(); }, 50);
 }
 
 // A new entry for another spelling of an existing word: starts as a copy,
-// already linked as an Other form of that word and its other spellings.
+// already linked to that word under See also.
 function startSpelling(id) {
   const e = S.byId.get(id);
   if (!e) return;
   const copy = clone(e);
-  copy.id = NEW_ID; copy.headword = ''; copy.forms = [e.id].concat(e.forms);
+  copy.id = NEW_ID; copy.headword = ''; copy.see_also = [e.id].concat(linksOf(e)); delete copy.forms;
   startEdit(NEW_ID, copy);
   S.edit.dirty = false;
   setTimeout(() => { const h = $('f-headword'); if (h) h.focus(); }, 60);
@@ -710,14 +747,11 @@ function renderEditor() {
   const isNew = !ed.original;
   $('editor-host').innerHTML =
     '<div class="editor">' +
-    '<h2>' + (isNew ? (e.forms.length ? 'New spelling' : 'New entry') : 'Editing ' + esc(mainWord(ed.original))) + '</h2>' +
+    '<h2>' + (isNew ? 'New entry' : 'Editing ' + esc(mainWord(ed.original))) + '</h2>' +
     '<div class="sub">' + (isNew ? 'It will get its entry number when saved.' : 'Entry #' + ed.original.id) + '</div>' +
     '<div class="chars"><span>Insert:</span>' + CHARS.map(c => '<button type="button" data-char="' + c + '">' + c + '</button>').join('') + '</div>' +
-    '<div class="field"><label for="f-headword">Headword</label><div class="help">One spelling only. Other spellings are separate entries, linked under Other forms below.</div>' +
+    '<div class="field"><label for="f-headword">Headword</label><div class="help">One spelling only. Other spellings are separate entries, linked under See also.</div>' +
       '<input type="text" class="big" id="f-headword" data-f="headword" value="' + esc(e.headword) + '"><div class="warn" id="hw-warn"></div></div>' +
-    '<div class="field"><label>Other forms of this word</label><div class="help">Other spellings of the same word. Each is its own entry. Linking works both ways and joins all the spellings together.</div>' +
-      '<div class="chips" id="fm-chips"></div>' +
-      '<div class="picker"><input type="text" id="fm-input" placeholder="Search for a spelling to link…" autocomplete="off"><div class="suggest hidden" id="fm-suggest"></div></div></div>' +
     '<div class="field"><label for="f-definition">Definition</label><div class="help">Put each meaning on its own line, numbered, with the word type in brackets. For example: 1. (noun) sail (of a canoe).</div>' +
       '<textarea id="f-definition" data-f="definition" rows="4">' + esc(e.definition) + '</textarea></div>' +
     '<div class="field"><label for="f-short">Short meaning</label><div class="help">A word or two, shown beside this word in other entries\' See also lists.</div>' +
@@ -751,7 +785,6 @@ function linkChips(field) {
 function renderChips() {
   const e = S.edit.entry;
   $('sa-chips').innerHTML = linkChips('see_also');
-  $('fm-chips').innerHTML = linkChips('forms');
   $('tag-chips').innerHTML = e.tags.map((t, i) => '<span class="chip tag">' + esc(t) +
     '<button type="button" title="Remove tag" data-untag="' + i + '">&times;</button></span>').join('') ||
     '<span style="font-size:13px;color:var(--light)">No tags yet</span>';
@@ -762,8 +795,8 @@ function updatePreview() {
   $('preview').innerHTML = entryCard(e, { open: true, preview: true });
   const warn = $('hw-warn');
   const word = norm(e.headword);
-  const dup = word ? S.entries.find(o => o.id !== e.id && !e.forms.includes(o.id) && norm(o.headword) === word) : null;
-  warn.textContent = (e.headword || '').includes('/') ? 'Please enter one spelling only. Add other spellings as separate entries under Other forms.' :
+  const dup = word ? S.entries.find(o => o.id !== e.id && !e.see_also.includes(o.id) && norm(o.headword) === word) : null;
+  warn.textContent = (e.headword || '').includes('/') ? 'Please enter one spelling only. Add other spellings as separate entries, linked under See also.' :
     dup ? 'Note: entry #' + dup.id + ' has the same spelling. That is fine for words with more than one meaning.' : '';
 }
 
@@ -817,7 +850,7 @@ function insertChar(c) {
   f.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
-const KIND_FIELD = { sa: 'see_also', fm: 'forms' };
+const KIND_FIELD = { sa: 'see_also' };
 function showSuggestions(kind) {
   const e = S.edit.entry, box = $(kind + '-suggest');
   const q = $(kind + '-input').value;
@@ -830,7 +863,7 @@ function showSuggestions(kind) {
 function addLink(kind, id) {
   const e = S.edit.entry, field = KIND_FIELD[kind];
   // Linking one spelling brings in the rest of its group too.
-  const add = field === 'forms' && S.byId.get(id) ? [id].concat(S.byId.get(id).forms) : [id];
+  const add = [id];
   add.forEach(x => { if (x !== e.id && !e[field].includes(x)) e[field].push(x); });
   $(kind + '-input').value = ''; $(kind + '-suggest').classList.add('hidden');
   renderChips(); markDirty(); $(kind + '-input').focus();
@@ -869,27 +902,14 @@ async function saveEdit() {
     ops = [{ type: 'new', entry }];
     message = 'Add "' + entry.headword + '" (#{id})';
   } else {
-    if (same(before, entry)) { closeEditor(); return; }
+    if (same(before, entry)) { closeEditor(); return; }   // (an entry still holding an old forms list counts as changed)
     ops = [{ type: 'put', id: before.id, before, after: entry }];
     message = 'Edit "' + before.headword + '" (#' + before.id + ')';
   }
   // See also: two-way links between this entry and each linked entry.
-  const saBefore = before ? before.see_also : [];
+  const saBefore = before ? linksOf(before) : [];
   entry.see_also.filter(t => !saBefore.includes(t)).forEach(t => ops.push({ type: 'link', id: t, target: self }));
   saBefore.filter(t => !entry.see_also.includes(t)).forEach(t => ops.push({ type: 'unlink', id: t, target: self }));
-  // Other forms: every spelling in the group is linked to every other one.
-  const groupBefore = [self].concat(before ? before.forms : []);
-  const groupAfter = [self].concat(entry.forms);
-  groupAfter.filter(x => !groupBefore.includes(x)).forEach(x => groupAfter.forEach(m => {
-    if (m === x) return;
-    ops.push({ type: 'link', field: 'forms', id: m, target: x });
-    ops.push({ type: 'link', field: 'forms', id: x, target: m });
-  }));
-  groupBefore.filter(x => !groupAfter.includes(x)).forEach(x => groupBefore.forEach(m => {
-    if (m === x) return;
-    ops.push({ type: 'unlink', field: 'forms', id: m, target: x });
-    ops.push({ type: 'unlink', field: 'forms', id: x, target: m });
-  }));
   ed.saving = true;
   $('save-btn').disabled = true;
   $('save-status').textContent = 'Saving…';
@@ -912,7 +932,7 @@ async function saveEdit() {
 async function confirmDelete(id) {
   const e = S.byId.get(id);
   if (!e) return;
-  const linked = S.entries.filter(o => o.see_also.includes(id) || o.forms.includes(id)).length;
+  const linked = S.entries.filter(o => linksOf(o).includes(id)).length;
   const ok = await dialog('Delete ' + mainWord(e) + '?', 'This removes <strong>' + esc(e.headword) + '</strong> from the dictionary' +
     (linked ? ' and from ' + linked + ' other ' + (linked === 1 ? 'entry that links' : 'entries that link') + ' to it' : '') +
     '. It can be restored from GitHub\'s history if needed.', 'Delete', true);
@@ -1119,7 +1139,7 @@ async function dictAt(sha) {
   try {
     const meta = await gh('/repos/' + S.repo + '/contents/' + DATA_FILE + '?ref=' + sha);
     const data = JSON.parse(await gh('/repos/' + S.repo + '/git/blobs/' + meta.sha, { raw: true }));
-    result = data && Array.isArray(data.entries) && data.entries.every(e => 'forms' in e) ? data.entries : 'old';
+    result = data && Array.isArray(data.entries) && data.entries.every(e => 'id' in e && 'see_also' in e) ? data.entries : 'old';
   } catch (e) {
     if (e.status !== 404) throw e;
     result = null;   // the file did not exist yet
@@ -1221,6 +1241,7 @@ async function start() {
     $('app').classList.remove('hidden');
     renderResults();
     checkPublished();
+    offerFormsMerge();
     let draft = null;
     try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) {}
     if (draft && draft.entry) {
