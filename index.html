@@ -148,12 +148,6 @@ footer strong{color:var(--purple3)}
 <select id="filter"><option value="all">All entries</option><option value="noun">Nouns</option><option value="verb">Verbs</option><option value="particle">Particles</option><option value="pronoun">Pronouns</option><option value="adjective">Adjectives</option><option value="location">Locations</option><option value="idiom">Idioms</option><option value="place">Place names</option></select>
 <div class="rcount" id="rcount"></div>
 </div></div>
-<div class="upload-bar" id="upload-bar" style="display:none"><div class="ui">
-<label for="file-upload">&#x1F4C2; Update dictionary:</label>
-<input type="file" id="file-upload" accept=".xlsx,.csv">
-<span class="ustatus" id="ustatus"></span>
-<span class="uhint">To upload: visit <strong>?admin=rEkohu</strong> added to the end of the site URL, then choose your .xlsx or .csv export from Glide</span>
-</div></div>
 <div class="alpha-nav"><div class="ai" id="alpha-nav"></div></div>
 <main class="main"><div id="entries"><div class="loading">Loading&hellip;</div></div></main>
 <footer><strong>Ta Re Moriori</strong> &mdash; A dictionary of the Moriori language of R&#x113;kohu (Chatham Islands).<br>Open access under Creative Commons Attribution 4.0 (CC BY 4.0). Please attribute when citing.<br><br><span style="color:rgba(244,240,235,.65);font-size:11px;line-height:1.8;">The authority over Moriori knowledge, history and research sits with Moriori, including the <a href="https://www.moriori.co.nz/" target="_blank" style="color:var(--purple3);text-decoration:underline;text-underline-offset:2px;">Hokotehi Moriori Trust</a> and the <a href="https://www.moriori-imi-trust.nz/" target="_blank" style="color:var(--purple3);text-decoration:underline;text-underline-offset:2px;">Moriori Imi Settlement Trust</a>.</span></footer>
@@ -835,21 +829,6 @@ function renderEntries(){
     if(entry) entry.classList.toggle("open");
   };
 }
-document.getElementById("file-upload").addEventListener("change",function(e){
-  var file=e.target.files[0];if(!file)return;
-  var status=document.getElementById("ustatus");status.textContent="Reading file…";
-  var reader=new FileReader();
-  function onData(wb){
-    try{
-      var rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-      allEntries=parseRows(rows);renderAlpha();renderEntries();
-      document.getElementById("total-stat").innerHTML="<strong>"+allEntries.length.toLocaleString()+"</strong> entries";
-      status.textContent="✓ Loaded "+allEntries.length.toLocaleString()+" entries from "+file.name;
-    }catch(err){status.textContent="⚠ Could not read file.";console.error(err);}
-  }
-  if(file.name.endsWith(".csv")){reader.onload=function(ev){onData(XLSX.read(ev.target.result,{type:"binary"}));};reader.readAsBinaryString(file);}
-  else{reader.onload=function(ev){onData(XLSX.read(new Uint8Array(ev.target.result),{type:"array"}));};reader.readAsArrayBuffer(file);}
-});
 var st;
 document.getElementById("search").addEventListener("input",function(){
   clearTimeout(st);st=setTimeout(function(){curSearch=document.getElementById("search").value;if(curSearch.trim())userBrowsing=true;renderEntries();},180);
@@ -858,13 +837,6 @@ document.getElementById("filter").addEventListener("change",function(){curFilter
 var seedEl=document.getElementById("seed-data");
 allEntries=JSON.parse(seedEl.textContent);
 renderAlpha();renderEntries();
-// Show upload bar only when accessed with ?admin=rEkohu in the URL
-(function(){
-  var params=new URLSearchParams(window.location.search);
-  if(params.get("admin")==="rEkohu"){
-    document.getElementById("upload-bar").style.display="block";
-  }
-})();
 </script>
 <script>
 (function(){var nav=document.querySelector('.site-nav');var active=nav&&nav.querySelector('a.active');if(active){var offset=active.offsetLeft-(nav.offsetWidth/2)+(active.offsetWidth/2);nav.scrollLeft=offset;}})();
