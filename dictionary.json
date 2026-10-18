@@ -22947,7 +22947,8 @@
    "see_also": [
     2798,
     561,
-    2761
+    2761,
+    3312
    ],
    "tags": []
   },
@@ -22978,7 +22979,8 @@
    "see_also": [
     725,
     561,
-    2761
+    2761,
+    3312
    ],
    "tags": []
   },
@@ -78401,6 +78403,29 @@
    "see_also": [
     2678,
     224
+   ],
+   "tags": []
+  },
+  {
+   "id": 3312,
+   "headword": "k' hhia",
+   "definition": "1. (particle) A verbal particle placed before a verb to introduce an action or event. Commonly used in accounts of past events, but also occurs with future or intended actions. Its grammatical function resembles that of Māori ka.",
+   "short": "particle",
+   "cognate": "ka / kua",
+   "notes": "",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "K’ whawha atu ka tama a Rei ki ta uru o to ratau hunau-tongihiti k’ hhia hoki ratau i rung’ i to ratau waka ki to ratau kaing’",
+     "english": "The children of Rei took the head of their eldest brother and returned in their canoe to their home",
+     "maori": "Ka whawhai atu ngā tama a Rei ki te uru o tō rātou tuakana, ka hoki rātou i runga i tō rātou waka ki tō rātou kāinga",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "see_also": [
+    725,
+    2798
    ],
    "tags": []
   }
