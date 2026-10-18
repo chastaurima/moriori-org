@@ -8539,7 +8539,8 @@
     1907,
     2144,
     3190,
-    2310
+    2310,
+    3311
    ],
    "tags": []
   },
@@ -8562,7 +8563,8 @@
     1907,
     2144,
     3190,
-    2310
+    2310,
+    3311
    ],
    "tags": []
   },
@@ -78362,6 +78364,29 @@
     3170,
     2426,
     2441
+   ],
+   "tags": []
+  },
+  {
+   "id": 3311,
+   "headword": "hhia kei",
+   "definition": "1. (stative) be hungry.\n2. (noun) hunger.",
+   "short": "hungry",
+   "cognate": "hiakai",
+   "notes": "",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Mokopu’ Hangarū ka whano ka kaw’ i tonă hhia kei tangat’",
+     "english": "Grandson of Hangarua, who goes to bear forward his hunger for men",
+     "maori": "",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "see_also": [
+    2678,
+    224
    ],
    "tags": []
   }
