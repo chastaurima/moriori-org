@@ -18326,13 +18326,6 @@
    "examples": [
     {
      "intro": "",
-     "moriori": "K' here ka tamiriki",
-     "english": "The children went",
-     "maori": "",
-     "raw": ""
-    },
-    {
-     "intro": "",
      "moriori": "Ka whai ko Tama-te-kohuruhuru ki tona ipo",
      "english": "TAMA-TE-KOHURUHURU followed after his sweetheart",
      "maori": "",
@@ -18343,7 +18336,8 @@
    "see_also": [
     2761,
     725,
-    2798
+    2798,
+    3312
    ],
    "tags": []
   },
@@ -78418,7 +78412,8 @@
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     725,
-    2798
+    2798,
+    561
    ],
    "tags": []
   }
