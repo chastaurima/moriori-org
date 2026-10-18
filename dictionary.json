@@ -22909,9 +22909,9 @@
   {
    "id": 725,
    "headword": "khia",
-   "definition": "1. (particle) has, had, have, will have - a particle used before ordinary verbs and statives denoting that an action was in the past.",
-   "short": "past tense particle",
-   "cognate": "i / kua",
+   "definition": "1. (particle) A verbal particle placed before a verb to introduce an action or event. Commonly used in accounts of past events, but also occurs with future or intended actions. Its grammatical function resembles that of Māori ka.",
+   "short": "particle",
+   "cognate": "i / kua / ka",
    "notes": "",
    "examples": [
     {
@@ -22923,9 +22923,23 @@
     },
     {
      "intro": "",
-     "moriori": "k’khia roro ki tauu ki a Porotehiti",
-     "english": "went to fight Porotehiti",
+     "moriori": "Khia tchiro ratau ki a ratau hunaunga",
+     "english": "They looked at their relatives",
      "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "Ka mat’ ta umu khia roro ta imi o Tutake-iti ma ",
+     "english": "When it became calm, Tutake-iti’s people went out",
+     "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "Ka rō, ka rangat’ khia uiui ana",
+     "english": "The people went about asking",
+     "maori": "Ka haere nga tangata ka uiui",
      "raw": ""
     }
    ],
