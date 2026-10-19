@@ -8257,7 +8257,9 @@
     }
    ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
-   "see_also": [],
+   "see_also": [
+    3312
+   ],
    "tags": []
   },
   {
@@ -78415,7 +78417,8 @@
     725,
     2798,
     561,
-    2761
+    2761,
+    214
    ],
    "tags": []
   }
