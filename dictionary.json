@@ -8208,7 +8208,7 @@
   {
    "id": 214,
    "headword": "hhia",
-   "definition": "1. (particle) used before a verb to name an event as occurring or a state existing.",
+   "definition": "1. (particle) hhia is used before a verb to introduce an action, event or state. Its precise grammatical function remains uncertain.\n2. (particle) Prefix indicating desire or wish.",
    "short": "particle",
    "cognate": "ka",
    "notes": "",
@@ -8222,43 +8222,18 @@
     },
     {
      "intro": "",
-     "moriori": "",
-     "english": "",
+     "moriori": "hhia tu ana ka imi o ka rangat’, me ka angaanga",
+     "english": "the skeletons and heads lying",
      "maori": "",
-     "raw": "hhia tu ana ka imi o ka rangat’, me ka angaanga (the skeletons and heads lying)"
-    },
-    {
-     "intro": "",
-     "moriori": "",
-     "english": "",
-     "maori": "",
-     "raw": "K’ hhia tchiro ki a Tira, pari tuku, e kore e tau ki a Tira (To look at Tira, a steep ascent did not suit Tira)"
-    },
-    {
-     "intro": "",
-     "moriori": "",
-     "english": "",
-     "maori": "",
-     "raw": "Na, apo kotau ko o koru hunau tongihiti k’ hhia roro (Tomorrow you and your younger brethren will go)"
-    },
-    {
-     "intro": "",
-     "moriori": "",
-     "english": "",
-     "maori": "",
-     "raw": "koi na tc hung’ k’ hhia ma k’ hhia huna i a ratau; k’ haro mai ki tohū’ k’ hhia riri kanei ra mŏna ka koia ai ki ta “Umu a ro Mohewao\" (and these were they who concealed themselves. When they came to the open to fight then they were dug with the oven of the stranger, used for the very strange people)"
-    },
-    {
-     "intro": "",
-     "moriori": "",
-     "english": "",
-     "maori": "",
-     "raw": "k’ hhia kapo rō atŭ i a Hangaru’ (They snatched at Hangaru')"
+     "raw": ""
     }
    ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
-    3312
+    3312,
+    725,
+    3311,
+    2678
    ],
    "tags": []
   },
@@ -8566,7 +8541,8 @@
     2144,
     3190,
     2310,
-    3311
+    3311,
+    214
    ],
    "tags": []
   },
@@ -22945,7 +22921,8 @@
     2798,
     561,
     2761,
-    3312
+    3312,
+    214
    ],
    "tags": []
   },
@@ -78392,7 +78369,8 @@
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     2678,
-    224
+    224,
+    214
    ],
    "tags": []
   },
