@@ -8210,7 +8210,7 @@
    "headword": "hhia",
    "definition": "1. (particle) hhia is used before a verb to introduce an action, event or state. Its precise grammatical function remains uncertain.\n2. (particle) Prefix indicating desire or wish.",
    "short": "particle",
-   "cognate": "ka",
+   "cognate": "ka / kia / hiahia",
    "notes": "",
    "examples": [
     {
@@ -8224,6 +8224,13 @@
      "intro": "",
      "moriori": "hhia tu ana ka imi o ka rangat’, me ka angaanga",
      "english": "the skeletons and heads lying",
+     "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "Mokopu’ Hangarū ka whano ka kaw’ i tonă hhia kei tangat’",
+     "english": "Grandson of Hangarua, who goes to bear forward his hunger for men",
      "maori": "",
      "raw": ""
     }
