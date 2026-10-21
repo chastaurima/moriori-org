@@ -61814,31 +61814,6 @@
    "examples": [],
    "source": "Skinner, H. D. & Baucke, W. (1928). The Morioris. Memoirs of the Bernice Pauahi Bishop Museum Memoirs of Polynesian Ethnology and Natural History, 9(5). The Bishop Museum.",
    "see_also": [
-    3149,
-    3150,
-    2302
-   ],
-   "tags": []
-  },
-  {
-   "id": 3149,
-   "headword": "tohuk raw’",
-   "definition": "1. thoroughly, robustly, expertly.\n2. (verb) to be thorough, unsparing, undiminished, sturdy, robust.\n3. (verb) to be expert, proficient, adept.",
-   "short": "thorough",
-   "cognate": "Tino matau rawa",
-   "notes": "",
-   "examples": [
-    {
-     "intro": "",
-     "moriori": "Tohunga rawa a Kahukaka ki te ako a ton' metehine.",
-     "english": "Kahukākā thoroughly followed out the teaching of his mother",
-     "maori": "",
-     "raw": ""
-    }
-   ],
-   "source": "Skinner, H. D. & Baucke, W. (1928). The Morioris. Memoirs of the Bernice Pauahi Bishop Museum Memoirs of Polynesian Ethnology and Natural History, 9(5). The Bishop Museum.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
-   "see_also": [
-    2048,
     3150,
     2302
    ],
@@ -61863,7 +61838,6 @@
    "source": "Skinner, H. D. & Baucke, W. (1928). The Morioris. Memoirs of the Bernice Pauahi Bishop Museum Memoirs of Polynesian Ethnology and Natural History, 9(5). The Bishop Museum.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     2048,
-    3149,
     2302
    ],
    "tags": []
@@ -70157,7 +70131,6 @@
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     2048,
-    3149,
     3150
    ],
    "tags": []
