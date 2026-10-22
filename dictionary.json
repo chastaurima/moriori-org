@@ -78397,7 +78397,15 @@
    "short": "because",
    "cognate": "Na te mea",
    "notes": "",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "I ‘ha koa na ra me hokohewiritii e korū potiki?",
+     "english": "For what cause did you two kill Potiki?",
+     "maori": "",
+     "raw": ""
+    }
+   ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     2926,
