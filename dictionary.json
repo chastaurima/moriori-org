@@ -33709,7 +33709,9 @@
     }
    ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
-   "see_also": [],
+   "see_also": [
+    1132
+   ],
    "tags": []
   },
   {
@@ -34160,7 +34162,10 @@
    "notes": "",
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [],
+   "see_also": [
+    1114,
+    1625
+   ],
    "tags": []
   },
   {
@@ -48206,7 +48211,8 @@
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     1250,
-    1753
+    1753,
+    1132
    ],
    "tags": []
   },
