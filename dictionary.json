@@ -18722,7 +18722,8 @@
     1289,
     2925,
     2926,
-    1290
+    1290,
+    3313
    ],
    "tags": []
   },
@@ -18816,7 +18817,8 @@
     1289,
     2925,
     2926,
-    1290
+    1290,
+    3313
    ],
    "tags": []
   },
@@ -18837,7 +18839,8 @@
     1289,
     2925,
     2926,
-    1290
+    1290,
+    3313
    ],
    "tags": []
   },
@@ -38906,7 +38909,8 @@
     2764,
     707,
     1231,
-    1290
+    1290,
+    3313
    ],
    "tags": []
   },
@@ -38956,7 +38960,8 @@
     2764,
     707,
     1231,
-    1290
+    1290,
+    3313
    ],
    "tags": []
   },
@@ -78388,14 +78393,19 @@
   {
    "id": 3313,
    "headword": "na ra me",
-   "definition": "",
+   "definition": "1. because, in order that.",
    "short": "because",
-   "cognate": "",
+   "cognate": "Na te mea",
    "notes": "",
    "examples": [],
-   "source": "",
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
-    2926
+    2926,
+    577,
+    2764,
+    1289,
+    2925,
+    574
    ],
    "tags": []
   }
