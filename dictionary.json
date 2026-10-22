@@ -52607,7 +52607,8 @@
     3052,
     1791,
     1906,
-    3100
+    3100,
+    3309
    ],
    "tags": []
   },
@@ -78298,7 +78299,9 @@
    "notes": "",
    "examples": [],
    "source": "Deighton, S. Moriori material [manuscript]. White, John, 1826–1891: Papers (MS-Papers-0075-B27) [Series]. Alexander Turnbull Library.",
-   "see_also": [],
+   "see_also": [
+    1767
+   ],
    "tags": []
   },
   {
