@@ -39006,7 +39006,8 @@
     2764,
     707,
     1231,
-    1290
+    1290,
+    3313
    ],
    "tags": []
   },
@@ -78381,6 +78382,20 @@
     561,
     2761,
     214
+   ],
+   "tags": []
+  },
+  {
+   "id": 3313,
+   "headword": "na ra me",
+   "definition": "",
+   "short": "because",
+   "cognate": "",
+   "notes": "",
+   "examples": [],
+   "source": "",
+   "see_also": [
+    2926
    ],
    "tags": []
   }
