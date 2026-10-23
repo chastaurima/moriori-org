@@ -6563,7 +6563,6 @@
     301,
     378,
     747,
-    1803,
     3069,
     2062
    ],
@@ -10770,7 +10769,6 @@
     301,
     378,
     747,
-    1803,
     3069,
     2062
    ],
@@ -10825,7 +10823,6 @@
     301,
     378,
     747,
-    1803,
     3069,
     2062
    ],
@@ -11239,7 +11236,6 @@
     290,
     378,
     747,
-    1803,
     3069,
     2062
    ],
@@ -13169,7 +13165,6 @@
     290,
     301,
     747,
-    1803,
     3069,
     2062
    ],
@@ -23333,7 +23328,6 @@
     290,
     301,
     378,
-    1803,
     3069,
     2062
    ],
@@ -54014,27 +54008,6 @@
    "tags": []
   },
   {
-   "id": 1803,
-   "headword": "tae",
-   "definition": "1. (verb) to detest.\n2. (noun) disgusting, loathsome, abominable.",
-   "short": "detest",
-   "cognate": "Whakakino",
-   "notes": "",
-   "examples": [],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [
-    3069,
-    168,
-    287,
-    290,
-    301,
-    378,
-    747,
-    2062
-   ],
-   "tags": []
-  },
-  {
    "id": 3069,
    "headword": "hokotae",
    "definition": "1. (verb) to detest.\n2. (noun) disgusting, loathsome, abominable.",
@@ -54044,7 +54017,6 @@
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
-    1803,
     168,
     287,
     290,
@@ -63045,7 +63017,6 @@
     301,
     378,
     747,
-    1803,
     3069
    ],
    "tags": []
