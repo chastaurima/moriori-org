@@ -36002,12 +36002,20 @@
   },
   {
    "id": 1208,
-   "headword": "muriēeti i tēa",
+   "headword": "murieneti i tena",
    "definition": "1. after, in the future, next.",
    "short": "after",
-   "cognate": "Muri iho i tēna",
+   "cognate": "muri iho i tēna",
    "notes": "",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "murieneti i tena",
+     "english": "",
+     "maori": "muri iho i tēna",
+     "raw": ""
+    }
+   ],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     206,
