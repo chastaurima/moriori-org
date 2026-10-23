@@ -50188,7 +50188,8 @@
     2888,
     2297,
     3242,
-    3243
+    3243,
+    3316
    ],
    "tags": []
   },
@@ -50223,7 +50224,8 @@
     2888,
     2297,
     3242,
-    3243
+    3243,
+    3316
    ],
    "tags": []
   },
@@ -78281,6 +78283,21 @@
     2210,
     1395,
     2221
+   ],
+   "tags": []
+  },
+  {
+   "id": 3316,
+   "headword": "kia nu te re",
+   "definition": "1. to speak aloud.",
+   "short": "speak aloud",
+   "cognate": "kia nui te reo",
+   "notes": "",
+   "examples": [],
+   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
+   "see_also": [
+    3025,
+    1692
    ],
    "tags": []
   }
