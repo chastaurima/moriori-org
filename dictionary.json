@@ -32267,11 +32267,19 @@
   {
    "id": 2876,
    "headword": "mātē",
-   "definition": "1. (stative) be dead, deceased, killed.\n2. (noun) adversity.\n3. (noun) accident.",
-   "short": "death / adversity",
+   "definition": "1. (stative) be dead, deceased, killed.",
+   "short": "killed",
    "cognate": "Mate",
    "notes": "Shand uses the longer vowels 'mātē', whereas Deighton uses short vowels 'mate'",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Ka mātē, ka mātē, no reira, no reira a, no ngonei, no ngonei",
+     "english": "Killed! killed! from there, from there. Ah! from here, from here!",
+     "maori": "Ka mate, ka mate, no reira, no reira, a, no konei, no konei",
+     "raw": ""
+    }
+   ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     1072,
