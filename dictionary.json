@@ -25571,19 +25571,26 @@
    "definition": "1. (verb) to tell, say, speak, read, talk, address.\n2. (noun) speech, narrative, story, news, account, discussion, conversation, discourse, statement, information.",
    "short": "account, narration",
    "cognate": "kōrero",
-   "notes": "“Korero” appears 22 times in Shand’s work, but does not appear to use the macron for a long vowel as recorded by Deighton.",
+   "notes": "",
    "examples": [
     {
      "intro": "",
-     "moriori": "k’ hokotikă ki ri korero o ka tamiriki ra",
-     "english": "they assented to the story of the young people",
+     "moriori": "Ta umu i a ko’, ka titito korer’ kō e to whai- tipangi e me toke to ure e kore makona",
+     "english": "The shame to you, your sweetheart has spoken (evilly) of you",
      "maori": "",
      "raw": ""
     },
     {
      "intro": "",
-     "moriori": "Nunei e tena eneti i tumu o tchia korero nei.",
-     "english": "This is all, although there is much more of this story",
+     "moriori": "Pena ‘no koa ko’, na koi ra ko titito korer’ e to ipo",
+     "english": "Let me see; now indeed there is reason for the story of your sweetheart",
+     "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "Ka hure ka korer’ a Horopapa raua ko Tira",
+     "english": "This ended the conversation of Horopapa and Tira",
      "maori": "",
      "raw": ""
     }
