@@ -32238,7 +32238,29 @@
    "short": "death / adversity",
    "cognate": "Mate",
    "notes": "Shand uses the longer vowels 'mātē', whereas Deighton uses short vowels 'mate'",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Karanga ko Rei ki a Whakatau, pera hoki me re karangatanga ki era tchupapaku ka matĕ i aii, penei hoki nei na ka mate hoki i aii.",
+     "english": "Rei cried out to Whakatau in the same manner as for the other slain, whom he killed in the same manner; these were killed by him.",
+     "maori": "Ka karanga a Rei ki a Whakatau, pera hoki me te karangatanga ki era tupapaku kua mate i a ia. Penei hoki enei na ka mate hoki i a ia.",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "Ka mate au nei ko ro te wai",
+     "english": "I have got wet with water",
+     "maori": "Ka mate au nei ki roto i te wai",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "Ka kā t’ whare ka kā hoki, ka kā hoki—ka mā enak’ ka whare o Monono ko ro tch ĕhĭ, ka te īki, īki, me ka rangat’ hoki ka mate enak’",
+     "english": "The house burned; others with others also burned. All the houses of Monono were burned in the fire; they were swept clear and the people also all were killed.",
+     "maori": "Ka ka te whare, ka ka hoki, ka ka hoki. Ka pou katoa nga whare o Monono ki roto i te ahi, moremore ana, me nga tangata hoki, ka mate katoa.",
+     "raw": ""
+    }
+   ],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     2876,
