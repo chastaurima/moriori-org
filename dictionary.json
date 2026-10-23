@@ -16548,9 +16548,17 @@
    "headword": "i tena wahi",
    "definition": "1. (particle) always.",
    "short": "always",
-   "cognate": "I ngā wāhi katoa",
+   "cognate": "I ngā waha katoa",
    "notes": "",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "i tena wahi",
+     "english": "",
+     "maori": "i ngā waha katoa",
+     "raw": ""
+    }
+   ],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     2397
