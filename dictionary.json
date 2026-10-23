@@ -78292,6 +78292,40 @@
     1692
    ],
    "tags": []
+  },
+  {
+   "id": 3317,
+   "headword": "ka ahu ka tangă",
+   "definition": "1. to ambush.",
+   "short": "to ambush",
+   "cognate": "",
+   "notes": "",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Kaare e metangă a t’ whanau a Hopu, ka ahu ka tangă",
+     "english": "Hopu's children did nought (lost no time), but made an ambush (or circled round).",
+     "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "A, ka whano i tauu a Rauru, ka tae ki Morerō’; ka ahu ka tanga o ro kainga o Nunuku ma.",
+     "english": "And the war-party of the Rauru went, and reached Morero. They set the ambush round the dwelling of Nunuku and people.",
+     "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "Ka po, ka ahu ka tanga o t’ whare o Nunuku ma",
+     "english": "When it was night the ambush drew in to Nunuku's house",
+     "maori": "",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "see_also": [],
+   "tags": []
   }
  ]
 }
