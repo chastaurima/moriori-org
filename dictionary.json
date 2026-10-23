@@ -34808,7 +34808,22 @@
    "short": "bed",
    "cognate": "moenga",
    "notes": "",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Toterang’ ana tchi angaanga o Tama-te’ i ri pou o ro wahī. Tchiei e hiti i tohu i a Ungina; ka tohu eneti no Tama-te’ tchi angaanga, ko tona moenga ene koa tera. Totarang’ ana to wa o ro moenga o Tu-moana",
+     "english": "Tama-te's head lay by the central post. Ungina did not fail to recognise it; he knew it was Tama-te's head, that being his sleeping-place. Tu-moana's place of sleeping lay (was) vacant",
+     "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "Me hanga e kotau itche moenga mo tatau ko waho",
+     "english": "You must make a sleeping-place for us outside",
+     "maori": "",
+     "raw": ""
+    }
+   ],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     1158,
