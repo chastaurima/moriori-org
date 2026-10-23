@@ -49011,7 +49011,8 @@
     1892,
     1995,
     2080,
-    3176
+    3176,
+    1893
    ],
    "tags": []
   },
@@ -49030,7 +49031,8 @@
     1892,
     1995,
     2080,
-    3176
+    3176,
+    1893
    ],
    "tags": []
   },
@@ -56534,15 +56536,17 @@
   },
   {
    "id": 1893,
-   "headword": "tangata mātua",
+   "headword": "tangata matua",
    "definition": "1. (noun) adult.",
    "short": "adult",
-   "cognate": "Kaumātua (Tuamotu – kaumātua)",
+   "cognate": "kaumātua (Tuamotu – kaumātua)",
    "notes": "",
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
-    2347
+    2347,
+    3013,
+    1654
    ],
    "tags": []
   },
