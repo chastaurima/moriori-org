@@ -42110,7 +42110,8 @@
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     2210,
-    2221
+    2221,
+    3315
    ],
    "tags": []
   },
@@ -67358,7 +67359,8 @@
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     1395,
-    2221
+    2221,
+    3315
    ],
    "tags": []
   },
@@ -67572,7 +67574,8 @@
    "source": "Deighton, S. Moriori material [manuscript]. White, John, 1826–1891: Papers (MS-Papers-0075-B27) [Series]. Alexander Turnbull Library.",
    "see_also": [
     1395,
-    2210
+    2210,
+    3315
    ],
    "tags": []
   },
@@ -78324,6 +78327,22 @@
    "see_also": [
     1738,
     860
+   ],
+   "tags": []
+  },
+  {
+   "id": 3315,
+   "headword": "komanga",
+   "definition": "1. (noun) adze.\n2. (noun) axe, hatchet.",
+   "short": "adze",
+   "cognate": "toki",
+   "notes": "",
+   "examples": [],
+   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
+   "see_also": [
+    2210,
+    1395,
+    2221
    ],
    "tags": []
   }
