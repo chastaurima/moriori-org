@@ -52939,7 +52939,7 @@
    "definition": "1. (location) aloft, the top, upper part, on, on top of, the top surface (of something) - a location word, or locative.\n2. (location) above, over, up, upwards, up above.",
    "short": "aloft or the top",
    "cognate": "Ki runga",
-   "notes": "Often preceded by the particle \"ku\" when used to describe the direction of movement.",
+   "notes": "Often preceded by the particle \"ku\" when used to describe the direction of movement. \n\nDeighton records this as \"ku runga\" (aloft) with the Māori translation provided as \"ki runga\"",
    "examples": [
     {
      "intro": "",
@@ -52953,6 +52953,13 @@
      "moriori": "u, e oro ra ku rungi pohatu tataramē",
      "english": "Yes, grind them on a rough stone",
      "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "ku runga ",
+     "english": "aloft",
+     "maori": "ki runga",
      "raw": ""
     }
    ],
