@@ -22345,7 +22345,6 @@
    ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
-    2195,
     3208
    ],
    "tags": []
@@ -66863,21 +66862,6 @@
    "tags": []
   },
   {
-   "id": 2195,
-   "headword": "toho",
-   "definition": "1. (verb) to be cautious, careful, wary.\n2. (noun) caution.",
-   "short": "careful",
-   "cognate": "tūpato",
-   "notes": "",
-   "examples": [],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [
-    3208,
-    706
-   ],
-   "tags": []
-  },
-  {
    "id": 3208,
    "headword": "kiatoho",
    "definition": "1. (verb) to be cautious, careful, wary.\n2. (noun) caution.",
@@ -66887,7 +66871,6 @@
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
-    2195,
     706
    ],
    "tags": []
