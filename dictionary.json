@@ -56406,7 +56406,9 @@
    "notes": "There is a concern that Deighton has incorrectly included “tangata” in his list of Moriori words. Shand uses \"tangata\" in the Māori section, and deliberately translates this to \"rangat’\" in the Moriori section. This indicates that \"tangata\" was not seen by Shand as Moriori, but rather something that was adopted later on from Māori.",
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [],
+   "see_also": [
+    3317
+   ],
    "tags": []
   },
   {
@@ -78324,7 +78326,9 @@
     }
    ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
-   "see_also": [],
+   "see_also": [
+    1889
+   ],
    "tags": []
   }
  ]
