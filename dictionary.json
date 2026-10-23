@@ -34470,10 +34470,10 @@
   {
    "id": 1145,
    "headword": "miti",
-   "definition": "1. (verb) to lick, swallow or exhaust \n\nAccording to Shand, the word miti (lick), scarcely embodies the full meaning of the original which in the karakii “Kahu’s Tides”, implies swallowing up, exhausting the tide.",
-   "short": "lick",
+   "definition": "1. (verb) to lick, swallow or exhaust \n2. (verb) to be absorbed.",
+   "short": "absorbed, to be",
    "cognate": "",
-   "notes": "",
+   "notes": "According to Shand, the word miti (lick), scarcely embodies the full meaning of the original which in the karakii “Kahu’s Tides”, implies swallowing up, exhausting the tide.",
    "examples": [
     {
      "intro": "",
@@ -34483,7 +34483,7 @@
      "raw": ""
     }
    ],
-   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     1148
    ],
