@@ -51842,7 +51842,8 @@
     3095,
     3096,
     3097,
-    2010
+    2010,
+    3314
    ],
    "tags": []
   },
@@ -78367,6 +78368,28 @@
     1289,
     2925,
     574
+   ],
+   "tags": []
+  },
+  {
+   "id": 3314,
+   "headword": "riri",
+   "definition": "1. (verb) to be gone, departed, set out.\n2. (stative) be taken, awarded, won.\n3. (stative) be got, acquired, obtained, earned.",
+   "short": "acquired",
+   "cognate": "riro",
+   "notes": "",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "ku ai ka miheke ka riri ia i",
+     "english": "",
+     "maori": "He nui nga taonga ka riro ia ia",
+     "raw": ""
+    }
+   ],
+   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
+   "see_also": [
+    1738
    ],
    "tags": []
   }
