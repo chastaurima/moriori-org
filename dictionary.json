@@ -9827,41 +9827,27 @@
   {
    "id": 2693,
    "headword": "hoke",
-   "definition": "1. (particle) also, and, again, too, as well.",
+   "definition": "1. (particle) also, and, again, too, likewise, as well.",
    "short": "also",
    "cognate": "hoki",
    "notes": "",
    "examples": [
     {
      "intro": "",
-     "moriori": "koru ro hoko ra e kimi mei ki ka rakau i a’ tika",
-     "english": "go you two again and seek for really straight ones",
-     "maori": "",
+     "moriori": "E ora hoke te kai a ra kaukau rau ko ro mapere?",
+     "english": "Can the food of the spear (that killed) and the flint (knife) live again?",
+     "maori": "E ora hoki te kai a te kaukau raua ko te mapere?",
      "raw": ""
     },
     {
      "intro": "",
-     "moriori": "ka tutaki ko ro kiri; me ko ka tchiro ĕtŭ hoki",
-     "english": "The skin closed, and again they looked also",
-     "maori": "",
-     "raw": ""
-    },
-    {
-     "intro": "",
-     "moriori": "Tokotoru tatau, etoru hok’ ka ara",
-     "english": "There are 3 of us and 3 roads",
-     "maori": "",
-     "raw": ""
-    },
-    {
-     "intro": "",
-     "moriori": "ka tchiro ĕtŭ hoki",
-     "english": "They looked again",
+     "moriori": "E poi mai hoke ra kotau",
+     "english": "You jump likewise",
      "maori": "",
      "raw": ""
     }
    ],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     272,
     2691,
