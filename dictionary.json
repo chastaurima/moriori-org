@@ -34134,7 +34134,15 @@
    "short": "goods, possessions",
    "cognate": "Taonga",
    "notes": "",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Ku ai ka miheke ka riri ia i",
+     "english": "",
+     "maori": "He nui nga taonga ka riro ia ia",
+     "raw": ""
+    }
+   ],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     1114,
