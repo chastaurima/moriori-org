@@ -26478,8 +26478,16 @@
    "definition": "1. (verb) to acquire, obtain, procure.\n2. (modifier) acquired, procured, purchased.\n3. (noun) acquisition, procurement, purchase.",
    "short": "acquired",
    "cognate": "He nui ngā taonga ka riri ia ia",
-   "notes": "",
-   "examples": [],
+   "notes": "Deighton has provided this full phrase and glossed it only as \"acquired\" in English, however, he has also provided the te reo Māori translation which helps to give a more fuller understanding. Refer to the example. ",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "ku ai ka miheke ka riri ia i",
+     "english": "",
+     "maori": "he nui nga taonga ka riro ia ia",
+     "raw": ""
+    }
+   ],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     644,
@@ -26493,7 +26501,8 @@
     3095,
     3096,
     3097,
-    2010
+    2010,
+    3314
    ],
    "tags": []
   },
@@ -78389,7 +78398,8 @@
    ],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
-    1738
+    1738,
+    860
    ],
    "tags": []
   }
