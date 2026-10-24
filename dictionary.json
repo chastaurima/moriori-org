@@ -9467,26 +9467,6 @@
    "tags": []
   },
   {
-   "id": 268,
-   "headword": "hohotara",
-   "definition": "1. (verb) to sharpen, point.\n2. (noun) sharpener.",
-   "short": "sharpen",
-   "cognate": "whakakoi",
-   "notes": "",
-   "examples": [],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [
-    2689,
-    2690,
-    309,
-    2706,
-    792,
-    1350,
-    1352
-   ],
-   "tags": []
-  },
-  {
    "id": 2689,
    "headword": "hokotara",
    "definition": "1. (verb) to sharpen, point.\n2. (noun) sharpener.",
@@ -9496,7 +9476,6 @@
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
-    268,
     2690,
     309,
     2706,
@@ -9516,7 +9495,6 @@
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
-    268,
     2689,
     309,
     2706,
@@ -11132,7 +11110,6 @@
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     2706,
-    268,
     2689,
     2690,
     792,
@@ -11152,7 +11129,6 @@
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     309,
-    268,
     2689,
     2690,
     792,
@@ -24375,7 +24351,6 @@
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
-    268,
     2689,
     2690,
     309,
@@ -40809,7 +40784,6 @@
    "examples": [],
    "source": "Deighton, S. Moriori material [manuscript]. White, John, 1826–1891: Papers (MS-Papers-0075-B27) [Series]. Alexander Turnbull Library.",
    "see_also": [
-    268,
     2689,
     2690,
     309,
@@ -40876,7 +40850,6 @@
    ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
-    268,
     2689,
     2690,
     309,
