@@ -363,7 +363,6 @@
    "examples": [],
    "source": "Deighton, S. Moriori material [manuscript]. White, John, 1826–1891: Papers (MS-Papers-0075-B27) [Series]. Alexander Turnbull Library.",
    "see_also": [
-    152,
     2649,
     553,
     929,
@@ -5480,38 +5479,6 @@
    "tags": []
   },
   {
-   "id": 152,
-   "headword": "hāpai",
-   "definition": "1. (verb) to lift up, lift, elevate, raise.\n2. (verb) to set out, set off, start out, get under way.",
-   "short": "lift up",
-   "cognate": "hāpai",
-   "notes": "",
-   "examples": [
-    {
-     "intro": "",
-     "moriori": "Ao ake ta ra apo, k' hapai i tauu e hiku i te hara o Tama-te'",
-     "english": "The next day the war-party started to get revenge for the death of Tama-te'",
-     "maori": "",
-     "raw": ""
-    }
-   ],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
-   "see_also": [
-    2649,
-    8,
-    553,
-    929,
-    2840,
-    2841,
-    941,
-    2842,
-    1935,
-    3103,
-    1940
-   ],
-   "tags": []
-  },
-  {
    "id": 2649,
    "headword": "hapai",
    "definition": "1. (verb) to lift up, lift, elevate, raise.\n2. (verb) to set out, set off, start out, get under way.",
@@ -5529,7 +5496,6 @@
    ],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
-    152,
     8,
     553,
     929,
@@ -17981,7 +17947,6 @@
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     8,
-    152,
     2649,
     929,
     2840,
@@ -27998,7 +27963,6 @@
     2840,
     2841,
     8,
-    152,
     2649,
     553,
     941,
@@ -28030,7 +27994,6 @@
     929,
     2841,
     8,
-    152,
     2649,
     553,
     941,
@@ -28062,7 +28025,6 @@
     929,
     2840,
     8,
-    152,
     2649,
     553,
     941,
@@ -28269,7 +28231,6 @@
    "see_also": [
     2842,
     8,
-    152,
     2649,
     553,
     929,
@@ -28293,7 +28254,6 @@
    "see_also": [
     941,
     8,
-    152,
     2649,
     553,
     929,
@@ -57312,7 +57272,6 @@
    "see_also": [
     3103,
     8,
-    152,
     2649,
     553,
     929,
@@ -57336,7 +57295,6 @@
    "see_also": [
     1935,
     8,
-    152,
     2649,
     553,
     929,
@@ -57506,7 +57464,6 @@
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     8,
-    152,
     2649,
     553,
     929,
