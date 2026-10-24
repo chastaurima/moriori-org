@@ -8753,18 +8753,11 @@
   {
    "id": 2684,
    "headword": "hinganga",
-   "definition": "1. (verb) to fall, fall over, lose, knock down.\n2. (stative) be defeated, killed, outdone, beaten, fallen over, overcome, smitten.\n3. (noun) loss, fall, defeat, death.",
+   "definition": "1. (noun) loss, fall, defeat, death.",
    "short": "fall",
    "cognate": "hinga",
    "notes": "Middleton uses hinganga in the cover of Shand's Moriori tale: Ko Tahopuni rauu Ko Paonga",
    "examples": [
-    {
-     "intro": "",
-     "moriori": "Ka ro kotau ko ro ta ngaherehere ki tapahi i ta rakau, tona ingo i Akepiri, ka hing’ i a kotau, ko wawahi kia okowha ka taha, ka tarei ei e tao.",
-     "english": "Go you into the forest to cut down a tree, an Akepiri by name; when you have felled it, split it into eighty pieces and fashion (or chip) it as (into) spears.",
-     "maori": "",
-     "raw": ""
-    },
     {
      "intro": "",
      "moriori": "Ko tc hinganga o tch au o tchĭ ĕhĭ ka ngaro ko Tchurawhateitei i tch au kupukupu mai i a Paonga ma ka mē",
@@ -8773,7 +8766,7 @@
      "raw": ""
     }
    ],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nMiddleton, J. (2024). A Moriori tale: Ko Tahopuni rauu Ko Paonga. Waka Kuaka, 133(2), 217-238.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "source": "Middleton, J. (2024). A Moriori tale: Ko Tahopuni rauu Ko Paonga. Waka Kuaka, 133(2), 217-238.",
    "see_also": [
     240,
     2683,
