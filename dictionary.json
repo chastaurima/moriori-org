@@ -39772,7 +39772,8 @@
    "see_also": [
     2937,
     405,
-    406
+    406,
+    3320
    ],
    "tags": []
   },
@@ -39796,7 +39797,8 @@
    "see_also": [
     1314,
     405,
-    406
+    406,
+    3320
    ],
    "tags": []
   },
@@ -39811,7 +39813,8 @@
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     302,
-    2705
+    2705,
+    3320
    ],
    "tags": []
   },
@@ -78096,6 +78099,22 @@
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [],
+   "tags": []
+  },
+  {
+   "id": 3320,
+   "headword": "hoatu e neti",
+   "definition": "1. (verb) to gift or give (away from the speaker), contribute, grant, provide, pass.",
+   "short": "gift, give",
+   "cognate": "hoatu, koha",
+   "notes": "",
+   "examples": [],
+   "source": "",
+   "see_also": [
+    1314,
+    1315,
+    2937
+   ],
    "tags": []
   }
  ]
