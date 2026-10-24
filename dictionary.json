@@ -33192,7 +33192,15 @@
    "short": "little thing",
    "cognate": "nohinohi, pepi, pepe",
    "notes": "",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Ka kapi waih’ inganā ko ro mē toke e tchiriwhanga mo o rauu konehi. A ka tchiro rauu ki a Heauparua e kimi ana i a rauu, e mē ana, “Ka ngaro inginei ak(u) kei nei.”",
+     "english": "It closed, leaving a small orifice for them to look out of, and they saw Heauparua looking for them and saying, “My food disappeared here.”",
+     "maori": "",
+     "raw": ""
+    }
+   ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     1105,
