@@ -26795,11 +26795,19 @@
   {
    "id": 880,
    "headword": "kumuru",
-   "definition": "1. (noun) back (body part).",
+   "definition": "1. towards the back, backwards, or ago (in time expressions).",
    "short": "back",
    "cognate": "ki muri",
    "notes": "",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "In this example from Shand, \"ku muru\" is paired with \"hoki mai\" to highlight how Koti is returning back.",
+     "moriori": "I ang’ atu i tchura o Koti ka hoki mai ko Koti ku muru",
+     "english": "Koti turned his back and Koti returned",
+     "maori": "",
+     "raw": ""
+    }
+   ],
    "source": "",
    "see_also": [
     206,
