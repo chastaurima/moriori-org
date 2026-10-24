@@ -36135,19 +36135,11 @@
   {
    "id": 2905,
    "headword": "hokomuri",
-   "definition": "1. (location) the rear, behind, at the back of.\n2. (location) the future, after, afterwards.\n3. backwards.",
+   "definition": "1. backwards.",
    "short": "backwards",
-   "cognate": "Whakamuri",
-   "notes": "Shand uses “murŭ” and “muri”, whereas Deighton only uses “muri”. \n\nWilliams uses mari as the Moriori equivalent of the Māori muri.",
-   "examples": [
-    {
-     "intro": "",
-     "moriori": "Ka hok’ a Rakei ku murŭ",
-     "english": "Rakei then returned back",
-     "maori": "",
-     "raw": ""
-    }
-   ],
+   "cognate": "whakamuri",
+   "notes": "",
+   "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society\n\nWilliams, H. W. (1919). Article XXXVI: Some Notes on the Language of the Chatham Islands. Transactions and Proceedings of the Royal Society of New Zealand, 51, 415.",
    "see_also": [
     1211,
