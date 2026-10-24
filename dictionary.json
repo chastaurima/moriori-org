@@ -8678,20 +8678,6 @@
    "tags": []
   },
   {
-   "id": 239,
-   "headword": "hinamko",
-   "definition": "1. (verb) to squeak, cackle, make an inarticulate sound.\n2. (noun) rat.",
-   "short": "squeak (a rat)",
-   "cognate": "kotokoto, hinamoki (a kind of rat)",
-   "notes": "",
-   "examples": [],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [
-    2682
-   ],
-   "tags": []
-  },
-  {
    "id": 2682,
    "headword": "hinamoko",
    "definition": "1. (verb) to squeak, cackle, make an inarticulate sound.\n2. (noun) rat.",
@@ -8700,9 +8686,7 @@
    "notes": "",
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [
-    239
-   ],
+   "see_also": [],
    "tags": []
   },
   {
