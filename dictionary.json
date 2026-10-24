@@ -8490,7 +8490,6 @@
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     2681,
-    228,
     229
    ],
    "tags": []
@@ -8506,23 +8505,6 @@
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     227,
-    228,
-    229
-   ],
-   "tags": []
-  },
-  {
-   "id": 228,
-   "headword": "hiki timiriki",
-   "definition": "1. (verb) to lift up, raise, carry in the arms, nurse (a baby/child)",
-   "short": "to carry as a child",
-   "cognate": "",
-   "notes": "\"...the letter \"t\" being pronounced \"tch,\" as tamaiti (Māori), timiti tchimitchi (Moriori).”​\n- Samuel Deighton (1887) ​",
-   "examples": [],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [
-    227,
-    2681,
     229
    ],
    "tags": []
@@ -8538,8 +8520,7 @@
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     227,
-    2681,
-    228
+    2681
    ],
    "tags": []
   },
