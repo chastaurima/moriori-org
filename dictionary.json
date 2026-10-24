@@ -22164,7 +22164,8 @@
    "see_also": [
     572,
     1963,
-    3111
+    3111,
+    3318
    ],
    "tags": []
   },
@@ -43941,7 +43942,8 @@
     2972,
     1472,
     1474,
-    1478
+    1478,
+    3318
    ],
    "tags": []
   },
@@ -43980,7 +43982,8 @@
     1470,
     1472,
     1474,
-    1478
+    1478,
+    3318
    ],
    "tags": []
   },
@@ -44038,7 +44041,8 @@
     1470,
     2972,
     1472,
-    1478
+    1478,
+    3318
    ],
    "tags": []
   },
@@ -44142,7 +44146,8 @@
     1470,
     2972,
     1472,
-    1474
+    1474,
+    3318
    ],
    "tags": []
   },
@@ -58225,7 +58230,8 @@
    "see_also": [
     3111,
     572,
-    705
+    705,
+    3318
    ],
    "tags": []
   },
@@ -58256,7 +58262,8 @@
    "see_also": [
     1963,
     572,
-    705
+    705,
+    3318
    ],
    "tags": []
   },
@@ -78227,6 +78234,26 @@
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     1889
+   ],
+   "tags": []
+  },
+  {
+   "id": 3318,
+   "headword": "hokorite",
+   "definition": "1. (verb) to assimilate.\n2. (verb) to compare, liken.\n3. (verb) to decide.",
+   "short": "assimilate or compare",
+   "cognate": "whakarite",
+   "notes": "",
+   "examples": [],
+   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
+   "see_also": [
+    3111,
+    1963,
+    705,
+    1474,
+    1470,
+    2972,
+    1478
    ],
    "tags": []
   }
