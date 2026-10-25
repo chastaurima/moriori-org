@@ -25802,7 +25802,8 @@
     1908,
     1933,
     2037,
-    2173
+    2173,
+    853
    ],
    "tags": []
   },
@@ -25900,14 +25901,16 @@
   },
   {
    "id": 853,
-   "headword": "kototi",
+   "headword": "kokoti",
    "definition": "1. (noun) notch.",
    "short": "notch",
-   "cognate": "Whakakarikari",
+   "cognate": "whakakarikari",
    "notes": "",
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [],
+   "see_also": [
+    2821
+   ],
    "tags": []
   },
   {
