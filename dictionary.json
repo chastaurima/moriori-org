@@ -11424,7 +11424,6 @@
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nTaiuru, K. N. (2016). Word List and Analysis of Te Reo Moriori. http://www.taiuru.maori.nz/wp-content/uploads/Dictionary-of-Moriori.pdf",
    "see_also": [
-    1085,
     1198,
     2197,
     3210,
@@ -32125,24 +32124,6 @@
    "tags": []
   },
   {
-   "id": 1085,
-   "headword": "mau",
-   "definition": "1. (verb) to waste.",
-   "short": "waste",
-   "cognate": "Maumau",
-   "notes": "",
-   "examples": [],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [
-    324,
-    1198,
-    2197,
-    3210,
-    3211
-   ],
-   "tags": []
-  },
-  {
    "id": 1086,
    "headword": "mau",
    "definition": "1. for you.\n2. you (1) will.",
@@ -35359,7 +35340,6 @@
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     324,
-    1085,
     2197,
     3210,
     3211
@@ -66333,7 +66313,6 @@
     3210,
     3211,
     324,
-    1085,
     1198
    ],
    "tags": []
@@ -66373,7 +66352,6 @@
     2197,
     3211,
     324,
-    1085,
     1198
    ],
    "tags": []
@@ -66413,7 +66391,6 @@
     2197,
     3210,
     324,
-    1085,
     1198
    ],
    "tags": []
