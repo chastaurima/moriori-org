@@ -12691,12 +12691,13 @@
    "headword": "hokotaupiki",
    "definition": "1. (noun) a relation between things or events (as in the case of one causing the other or sharing features with it).",
    "short": "relation between things",
-   "cognate": "",
+   "cognate": "whakatarunatanga",
    "notes": "",
    "examples": [],
-   "source": "Taiuru, K. N. (2016). Word List and Analysis of Te Reo Moriori. http://www.taiuru.maori.nz/wp-content/uploads/Dictionary-of-Moriori.pdf",
+   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nTaiuru, K. N. (2016). Word List and Analysis of Te Reo Moriori. http://www.taiuru.maori.nz/wp-content/uploads/Dictionary-of-Moriori.pdf",
    "see_also": [
-    1984
+    1984,
+    467
    ],
    "tags": []
   },
@@ -15138,7 +15139,8 @@
     1377,
     1584,
     1638,
-    2541
+    2541,
+    374
    ],
    "tags": []
   },
