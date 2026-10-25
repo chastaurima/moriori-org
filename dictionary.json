@@ -34368,22 +34368,6 @@
    "tags": []
   },
   {
-   "id": 1159,
-   "headword": "mohemo",
-   "definition": "1. (verb) to die, to be faint, to swoon.",
-   "short": "swoon",
-   "cognate": "Hemo",
-   "notes": "",
-   "examples": [],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [
-    2896,
-    1273,
-    1317
-   ],
-   "tags": []
-  },
-  {
    "id": 2896,
    "headword": "hokomohemo",
    "definition": "1. (verb) to die, to be faint, to swoon.",
@@ -34393,7 +34377,6 @@
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
-    1159,
     1273,
     1317
    ],
@@ -38044,7 +38027,6 @@
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
-    1159,
     2896,
     1317
    ],
@@ -39638,7 +39620,6 @@
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
-    1159,
     2896,
     1273
    ],
