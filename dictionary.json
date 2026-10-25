@@ -22782,14 +22782,16 @@
   },
   {
    "id": 740,
-   "headword": "kiki kore",
+   "headword": "tangata kikŏ kore",
    "definition": "1. (verb) to be thin, lean, skinny, emaciated, in poor condition.\n2. (adjective) be thin, lean, skinny, emaciated, in poor condition.\n3. (modifier) lean, emaciated, thin, skinny, slim.\n4. (noun) leanness, thinness, slimness, poor condition.",
    "short": "emaciated",
-   "cognate": "Kiko kore",
-   "notes": "Can also be said as \"tangata kiko kore\". place",
+   "cognate": "kiko kore",
+   "notes": "",
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [],
+   "see_also": [
+    1109
+   ],
    "tags": []
   },
   {
@@ -33118,7 +33120,9 @@
    "notes": "",
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [],
+   "see_also": [
+    740
+   ],
    "tags": []
   },
   {
