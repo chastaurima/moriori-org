@@ -14641,7 +14641,6 @@
     2735,
     458,
     1546,
-    1549,
     2991
    ],
    "tags": []
@@ -14676,7 +14675,6 @@
     2735,
     458,
     1546,
-    1549,
     2991
    ],
    "tags": []
@@ -14711,7 +14709,6 @@
     2735,
     458,
     1546,
-    1549,
     2991
    ],
    "tags": []
@@ -14746,7 +14743,6 @@
     2734,
     458,
     1546,
-    1549,
     2991
    ],
    "tags": []
@@ -14766,7 +14762,6 @@
     2734,
     2735,
     1546,
-    1549,
     2991
    ],
    "tags": []
@@ -45824,7 +45819,6 @@
     2734,
     2735,
     458,
-    1549,
     2991
    ],
    "tags": []
@@ -45856,26 +45850,6 @@
    "tags": []
   },
   {
-   "id": 1549,
-   "headword": "porutū",
-   "definition": "1. (stative) be beautiful, handsome, pleasant, pretty, good-looking, gorgeous, lovely.\n2. (modifier) beautiful, handsome, pleasant, pretty, good-looking, gorgeous, lovely.\n3. (noun) beauty.\n4. (noun) best.",
-   "short": "beauty",
-   "cognate": "Ātāhua",
-   "notes": "",
-   "examples": [],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [
-    2991,
-    457,
-    2733,
-    2734,
-    2735,
-    458,
-    1546
-   ],
-   "tags": []
-  },
-  {
    "id": 2991,
    "headword": "porutu",
    "definition": "1. (stative) be beautiful, handsome, pleasant, pretty, good-looking, gorgeous, lovely.\n2. (modifier) beautiful, handsome, pleasant, pretty, good-looking, gorgeous, lovely.\n3. (noun) beauty.\n4. (noun) best.",
@@ -45885,7 +45859,6 @@
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
-    1549,
     457,
     2733,
     2734,
