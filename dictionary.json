@@ -22344,13 +22344,13 @@
    "definition": "1. (verb) to dig, dig up, scratch out of the ground.",
    "short": "dig",
    "cognate": "keri / kari",
-   "notes": "Deighton uses keri, Shand uses kari",
+   "notes": "Deighton uses keri, Shand uses kari and keri",
    "examples": [
     {
      "intro": "",
-     "moriori": "ka mate ēhē ei, e kari i ta umu, e tao ei",
-     "english": "cut it up, dug an oven, roasted it",
-     "maori": "",
+     "moriori": "Ka tae i kaing’, ka keri ta umu",
+     "english": "When they reached the house an oven was dug",
+     "maori": "Ka tae ki te kainga, ka keria te umu",
      "raw": ""
     }
    ],
