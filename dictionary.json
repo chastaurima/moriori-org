@@ -31970,10 +31970,18 @@
    "headword": "matingi",
    "definition": "1. (noun) wind, breeze.",
    "short": "wind",
-   "cognate": "Hau, matangi",
+   "cognate": "hau, matangi",
    "notes": "",
-   "examples": [],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Matingi tonga, matingi tonga, e kaw’ i a koe ku rung’ o Ta Uru-manuka",
+     "english": "Breeze of the south, breeze of the south, waft thyself over Ta Uru-manuka",
+     "maori": "",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     2877,
     44,
