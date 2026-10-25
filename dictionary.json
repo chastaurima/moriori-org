@@ -35738,18 +35738,39 @@
    "headword": "muri",
    "definition": "1. (location) the rear, behind, at the back of.\n2. (location) the future, after, afterwards.\n3. backwards.",
    "short": "backwards",
-   "cognate": "Whakamuri",
+   "cognate": "whakamuri",
    "notes": "Shand uses “murŭ” and “muri”, whereas Deighton only uses “muri”. \n\nWilliams uses mari as the Moriori equivalent of the Māori muri.",
    "examples": [
     {
      "intro": "",
-     "moriori": "Ka hok’ a Rakei ku murŭ",
-     "english": "Rakei then returned back",
+     "moriori": "ko Rupou ta ratau kaumua, muri mai ko Kotare, muri mai ko Morongo-tawhio, muri mai ko to ratau tchuahine, muri mai ko Tă Rao.",
+     "english": "Rupou was their (the) eldest born, next to him was Kotare, the next Morongo-tawhio, the next was their sister, the next was Tă Rao.",
+     "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "Ka hiti tenei o ka waewae o t’ whanau o Popoto waiho ake ei hiti waewae mo ka uri o muri nei.",
+     "english": "These were the Hitis of Popoto's children, which were left (handed down) for the succeeding descendants.",
+     "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "No muri i tc hunga khia roro ko roto moana k’ here ko Tutake-iti rauu ko Tutake-matua ki t’ hokotu i o rauu mehanga.",
+     "english": "After the people had gone to fish, Tutake-iti and Tutake-matua went to set up their snares.",
+     "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "Ka whano ko Apukura ratau ko ka tamiriki; imuri nei ko Whakatau k’ hunatu hoki",
+     "english": "Apukura departed with her children; afterwards Whakatau went also.",
      "maori": "",
      "raw": ""
     }
    ],
-   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society\n\nWilliams, H. W. (1919). Article XXXVI: Some Notes on the Language of the Chatham Islands. Transactions and Proceedings of the Royal Society of New Zealand, 51, 415.",
+   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     1211,
     2903,
