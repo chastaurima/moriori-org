@@ -22235,7 +22235,15 @@
    "short": "messenger",
    "cognate": "karere / pānui",
    "notes": "",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Ka tchuku te kererĕ a Tama-tc-hokopa, ka ki ĕtŭ a Tama-tc-hokopa: “Koi ko ka tae ko ke reira ki a ratau, ka oră te me, hokohemetī e ratau.”",
+     "english": "Tama-te-hokopa sent his messenger and said, “When you reach there, to those people (say) the thing which they killed lives again.",
+     "maori": "Ka tukua te karere a Tama-te-hokopa, ka ki atu a Tama-te-hokopa, \"Ina tae atu koe ki reira ki a ratou, kua ora te mea i patua e ratou.\"",
+     "raw": ""
+    }
+   ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
     719,
