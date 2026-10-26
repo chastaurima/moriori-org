@@ -18266,8 +18266,23 @@
    "short": "because",
    "cognate": "no te mea",
    "notes": "",
-   "examples": [],
-   "source": "Williams, H. W. (1919). Article XXXVI: Some Notes on the Language of the Chatham Islands. Transactions and Proceedings of the Royal Society of New Zealand, 51, 415.",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Ka hinga mai ene ti kora; ngawha mai enet’ i kora erū taha ki pehak’ ngawha atu ki tena hunu, ki tena hunū, ka taheke o ta hinu o Tira, ka ra wa mē, e nuku hoki tchia mē.",
+     "english": "He fell there; bursting abroad into two pieces, and here and there ran the lines of fat of Tira, because he was such a huge thing (person).",
+     "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "Kokiri i tao o Kahu-kura ku rung’ i a Hapa-kiore. Na, whai ta imi ku rung’ i kakaponga, ka ra wa me kakaponga ta kakahu o Hapa-kiore.",
+     "english": "Kahu-kura thrust the spear at Hapa-kiore, but it glanced off the kakaponga, because Hapa-kiore had a garment (mat) of kakaponga.",
+     "maori": "",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society\n\nWilliams, H. W. (1919). Article XXXVI: Some Notes on the Language of the Chatham Islands. Transactions and Proceedings of the Royal Society of New Zealand, 51, 415.",
    "see_also": [
     577,
     2764,
