@@ -18378,9 +18378,24 @@
    "headword": "ka ro-a-me",
    "definition": "1. after all, because, the reason for this, especially because.",
    "short": "because",
-   "cognate": "no te mea",
+   "cognate": "no te mea  / na te mea",
    "notes": "",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Tchiei pou tohu ka ro-a-me hokowiri-wiri ta iho",
+     "english": "They could not manage it because the heart was crooked",
+     "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "Ka tohu ene ko Tchu i roto i aii e kore tē i aii te hoki ki tona wahine marī ki a Reiapanga ka ro a me ka rir’ ii i wahine tchipū.",
+     "english": "Tchu knew within himself that he would not be able to return to his own wife, to Reiapanga, because he was taken by the monster-woman.",
+     "maori": "",
+     "raw": ""
+    }
+   ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society\n\nWilliams, H. W. (1919). Article XXXVI: Some Notes on the Language of the Chatham Islands. Transactions and Proceedings of the Royal Society of New Zealand, 51, 415.",
    "see_also": [
     577,
