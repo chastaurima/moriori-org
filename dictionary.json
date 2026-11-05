@@ -25672,7 +25672,8 @@
    "see_also": [
     770,
     846,
-    2820
+    2820,
+    3321
    ],
    "tags": []
   },
@@ -77661,6 +77662,20 @@
     1314,
     1315,
     2937
+   ],
+   "tags": []
+  },
+  {
+   "id": 3321,
+   "headword": "na katau",
+   "definition": "1. Yours; belonging to you (three or more people). A Moriori possessive phrase used to indicate that something belongs to, originates from, or is associated with a group of three or more people. It may also indicate responsibility for an action.",
+   "short": "yours",
+   "cognate": "nā koutou",
+   "notes": "The pronoun katau appears to be a phonetic variation of kotau (‘you’, plural), reflecting a shift in the vowel sound from o to a. Both forms refer to a group of three or more people. This variation may reflect differences in pronunciation, dialect or historical transcription",
+   "examples": [],
+   "source": "Deighton, S. (1889). A Moriori Vocabulary.",
+   "see_also": [
+    850
    ],
    "tags": []
   }
