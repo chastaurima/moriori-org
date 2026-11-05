@@ -48409,7 +48409,8 @@
     3052,
     1791,
     1906,
-    3100
+    3100,
+    3322
    ],
    "tags": []
   },
@@ -51863,7 +51864,8 @@
     1768,
     1791,
     1906,
-    3100
+    3100,
+    3322
    ],
    "tags": []
   },
@@ -51884,7 +51886,8 @@
     1768,
     1791,
     1906,
-    3100
+    3100,
+    3322
    ],
    "tags": []
   },
@@ -77676,6 +77679,22 @@
    "source": "Deighton, S. (1889). A Moriori Vocabulary.",
    "see_also": [
     850
+   ],
+   "tags": []
+  },
+  {
+   "id": 3322,
+   "headword": "ropa koropourangi",
+   "definition": "1. (verb) to be young.\n2. (modifier) young.\n3. (noun) youth, teenagers, young person, adolescent.",
+   "short": "youth",
+   "cognate": "taitamariki",
+   "notes": "",
+   "examples": [],
+   "source": "Deighton, S. (1889). A Moriori Vocabulary.",
+   "see_also": [
+    1656,
+    1769,
+    3052
    ],
    "tags": []
   }
