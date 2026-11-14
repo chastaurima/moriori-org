@@ -17801,7 +17801,8 @@
    "examples": [],
    "source": "Deighton, S. Moriori material [manuscript]. White, John, 1826–1891: Papers (MS-Papers-0075-B27) [Series]. Alexander Turnbull Library.\n\nShand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
-    2390
+    2390,
+    3323
    ],
    "tags": []
   },
@@ -71483,7 +71484,8 @@
    "examples": [],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [
-    559
+    559,
+    3323
    ],
    "tags": []
   },
@@ -77617,6 +77619,29 @@
     1656,
     1769,
     3052
+   ],
+   "tags": []
+  },
+  {
+   "id": 3323,
+   "headword": "wha",
+   "definition": "(particle)(determiner) the - plural.",
+   "short": "",
+   "cognate": "ngā",
+   "notes": "",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "E Tu, ka mate wha kei!",
+     "english": "O Tu, these people for food are slain!",
+     "maori": "E Tu, ka mate nga kai!",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "see_also": [
+    2390,
+    559
    ],
    "tags": []
   }
