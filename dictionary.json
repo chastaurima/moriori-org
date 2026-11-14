@@ -62117,7 +62117,8 @@
     3168,
     2076,
     2450,
-    2451
+    2451,
+    3326
    ],
    "tags": []
   },
@@ -69316,7 +69317,8 @@
     2308,
     2309,
     2490,
-    3289
+    3289,
+    3326
    ],
    "tags": []
   },
@@ -69347,7 +69349,8 @@
     2308,
     2309,
     2490,
-    3289
+    3289,
+    3326
    ],
    "tags": []
   },
@@ -77689,6 +77692,30 @@
    "source": "Skinner, H. D. & Baucke, W. (1928). The Morioris. Memoirs of the Bernice Pauahi Bishop Museum Memoirs of Polynesian Ethnology and Natural History, 9(5). The Bishop Museum.",
    "see_also": [
     1016
+   ],
+   "tags": []
+  },
+  {
+   "id": 3326,
+   "headword": "ina",
+   "definition": "1.(verb)to heat at a fire.\n2.(verb)to cook at fire, to roast.",
+   "short": "roast",
+   "cognate": "pāina",
+   "notes": "",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Ka ta ina ka hara pepe, ka ta ina ra",
+     "english": "The flax is roasted, it is roasted (heated until soft)",
+     "maori": "",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "see_also": [
+    2307,
+    3166,
+    3246
    ],
    "tags": []
   }
