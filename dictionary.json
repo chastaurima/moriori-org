@@ -77718,6 +77718,33 @@
     3246
    ],
    "tags": []
+  },
+  {
+   "id": 3327,
+   "headword": "pou",
+   "definition": "1.(stative) burnt, burn\n",
+   "short": "burn",
+   "cognate": "",
+   "notes": "It's likely that \"po\" is a variant spelling per the below example:\nka po tcho me dye - Your thing is burning. \n[Skinner, H. D., & Baucke, W. (1923). The Morioris (Vol. 9, No. 5). The Museum.]",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Ka ta ina ka hara pepe, ka ta ina ra. Ka pou, ka pou ra.",
+     "english": "The flax is roasted, it is roasted (heated until soft). It is burnt, it is burnt.",
+     "maori": "",
+     "raw": ""
+    },
+    {
+     "intro": "",
+     "moriori": "ka pou i tch ehi",
+     "english": "see the [men] burnt by fire",
+     "maori": "",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "see_also": [],
+   "tags": []
   }
  ]
 }
