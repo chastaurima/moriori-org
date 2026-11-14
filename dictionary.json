@@ -53136,7 +53136,8 @@
     3116,
     3117,
     3118,
-    3119
+    3119,
+    3324
    ],
    "tags": []
   },
@@ -55796,7 +55797,8 @@
     43,
     985,
     1232,
-    1343
+    1343,
+    3324
    ],
    "tags": []
   },
@@ -58584,7 +58586,8 @@
     20,
     730,
     1802,
-    1962
+    1962,
+    3324
    ],
    "tags": []
   },
@@ -58670,7 +58673,8 @@
     20,
     730,
     1802,
-    1962
+    1962,
+    3324
    ],
    "tags": []
   },
@@ -58713,7 +58717,8 @@
     20,
     730,
     1802,
-    1962
+    1962,
+    3324
    ],
    "tags": []
   },
@@ -77642,6 +77647,32 @@
    "see_also": [
     2390,
     559
+   ],
+   "tags": []
+  },
+  {
+   "id": 3324,
+   "headword": "tanganei",
+   "definition": "1.(determiner)my.\n2.(determiner)mine.\n3.(determiner)I have, I own.",
+   "short": "my/mine",
+   "cognate": "",
+   "notes": "It's likely that \"tangenei\" in the below context is the same word with a variation in spelling:\nKa mate i au tangenei whaīnga - I have killed my sweetheart\nE kore kanei ongonei tātā homai i ri Koko uha mangenei, tena tangenei na ko Koko tō. - My brothers will (would) not indeed give me the female kokos; those are mine -- the male kokos.\n",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Ka pakaru tanganei upoko",
+     "english": "My head is broken",
+     "maori": "",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "see_also": [
+    2004,
+    3118,
+    3117,
+    1802,
+    1895
    ],
    "tags": []
   }
