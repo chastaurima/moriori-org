@@ -66185,7 +66185,8 @@
     394,
     758,
     2253,
-    3225
+    3225,
+    3329
    ],
    "tags": []
   },
@@ -66211,7 +66212,8 @@
     394,
     758,
     2253,
-    3225
+    3225,
+    3329
    ],
    "tags": []
   },
@@ -77767,6 +77769,29 @@
    "source": "Skinner, H. D., & Baucke, W. (1923). The Morioris (Vol. 9, No. 5). The Museum.",
    "see_also": [
     3327
+   ],
+   "tags": []
+  },
+  {
+   "id": 3329,
+   "headword": "to",
+   "definition": "1.(verb)to be aware, to know, comprehend, acquainted with, understand\n2.(noun)awareness, knowledge, understanding.\n3.(noun)thought.",
+   "short": "thought",
+   "cognate": "Maori: tohu - to think: Ko wai hoki koa ka tohu ko ia tenei? [Herbert W. Williams, H.W. (1917) A Dictionary of the Maori Language]",
+   "notes": "",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Ka to mai ki to rauu metehine, \"Kaare ki au ka roro korū ka tchiro no, i t' whenu o to korū matchu tane, koi korū kia tohu, kia tohu.",
+     "english": "The thought came to their mother, \"I think (or it seems to me) you two must go and see the land of your father; yes, you two be careful, be careful.",
+     "maori": "",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "see_also": [
+    3212,
+    2200
    ],
    "tags": []
   }
