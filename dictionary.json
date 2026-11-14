@@ -29983,7 +29983,9 @@
    "notes": "",
    "examples": [],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [],
+   "see_also": [
+    3325
+   ],
    "tags": []
   },
   {
@@ -77673,6 +77675,20 @@
     3117,
     1802,
     1895
+   ],
+   "tags": []
+  },
+  {
+   "id": 3325,
+   "headword": "maremare",
+   "definition": "1.(verb)to cough.\n2.(noun)cough, phlegm.\n3.(noun) pulmonary disease.",
+   "short": "cough",
+   "cognate": "",
+   "notes": "",
+   "examples": [],
+   "source": "Skinner, H. D. & Baucke, W. (1928). The Morioris. Memoirs of the Bernice Pauahi Bishop Museum Memoirs of Polynesian Ethnology and Natural History, 9(5). The Bishop Museum.",
+   "see_also": [
+    1016
    ],
    "tags": []
   }
