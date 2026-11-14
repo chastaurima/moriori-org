@@ -77736,7 +77736,31 @@
     }
    ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
-   "see_also": [],
+   "see_also": [
+    3328
+   ],
+   "tags": []
+  },
+  {
+   "id": 3328,
+   "headword": "po",
+   "definition": "1.(stative)consumed. ",
+   "short": "consumed",
+   "cognate": "Maori - pou / pau",
+   "notes": "Often used in relation to fire - \"consumed by fire\", i.e burnt.\n",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "ka po tcho me dye.",
+     "english": "Your thing is burning.",
+     "maori": "",
+     "raw": ""
+    }
+   ],
+   "source": "Skinner, H. D., & Baucke, W. (1923). The Morioris (Vol. 9, No. 5). The Museum.",
+   "see_also": [
+    3327
+   ],
    "tags": []
   }
  ]
