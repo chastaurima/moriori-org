@@ -18731,7 +18731,8 @@
     1240,
     1689,
     3022,
-    3023
+    3023,
+    3333
    ],
    "tags": []
   },
@@ -18830,7 +18831,9 @@
     }
    ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
-   "see_also": [],
+   "see_also": [
+    3333
+   ],
    "tags": []
   },
   {
@@ -59512,7 +59515,9 @@
    "notes": "",
    "examples": [],
    "source": "Deighton, S. Moriori material [manuscript]. White, John, 1826–1891: Papers (MS-Papers-0075-B27) [Series]. Alexander Turnbull Library.",
-   "see_also": [],
+   "see_also": [
+    3333
+   ],
    "tags": []
   },
   {
@@ -59554,7 +59559,8 @@
     3296,
     3297,
     3298,
-    3299
+    3299,
+    3333
    ],
    "tags": []
   },
@@ -77908,6 +77914,31 @@
    ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
    "see_also": [],
+   "tags": []
+  },
+  {
+   "id": 3333,
+   "headword": "Koii ka' e tchi a ko'",
+   "definition": "1. (idiom) you're on it! / you're smart! / good on you! / you're right!",
+   "short": "",
+   "cognate": "Maori: Koia kei a koe!",
+   "notes": "",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Ka me a Utu ki tchukana, \"Koii ka' e tchi a ko', mo tauu nei ka e ka rakau nei\"",
+     "english": "Utu said to his elder brother, \"You are right, these poles are intended for us, your thought about our present state is quite correct\"",
+     "maori": "Ka mea a Utu(a) ki te tuakana, \"Koia ano kei a koe, mo taua nei koa nge nga rakau nei\"",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "see_also": [
+    587,
+    590,
+    2021,
+    2020
+   ],
    "tags": []
   }
  ]
