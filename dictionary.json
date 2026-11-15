@@ -7327,7 +7327,15 @@
    "short": "tear",
    "cognate": "haehae",
    "notes": "",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Heihei te kupenga a Rua-maikutu, au ka pāia.",
+     "english": "Clear off the net of Rua-maikutu, I have been obstructed.",
+     "maori": "",
+     "raw": ""
+    }
+   ],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     111,
