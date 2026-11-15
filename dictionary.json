@@ -45691,12 +45691,20 @@
   },
   {
    "id": 1550,
-   "headword": "potaietu",
+   "headword": "potai",
    "definition": "1. (verb) to be overtaken, be found, come upon.",
    "short": "overtaken",
    "cognate": "Rokohanga",
-   "notes": "",
-   "examples": [],
+   "notes": "Shand gives \"potehi etu\", while Deighton gives \"potaietu\". We can surmise that if we follow Shand's orthographic conventions Deighton's would be read as \"potai etu\".",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "potaietu",
+     "english": "overtaken",
+     "maori": "rokohanga",
+     "raw": ""
+    }
+   ],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
    "see_also": [
     1554,
