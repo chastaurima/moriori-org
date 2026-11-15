@@ -5696,7 +5696,8 @@
     2475,
     3285,
     3286,
-    3287
+    3287,
+    708
    ],
    "tags": []
   },
@@ -5756,7 +5757,8 @@
     2475,
     3285,
     3286,
-    3287
+    3287,
+    708
    ],
    "tags": []
   },
@@ -5816,7 +5818,8 @@
     2475,
     3285,
     3286,
-    3287
+    3287,
+    708
    ],
    "tags": []
   },
@@ -5876,7 +5879,8 @@
     2475,
     3285,
     3286,
-    3287
+    3287,
+    708
    ],
    "tags": []
   },
@@ -5936,7 +5940,8 @@
     2475,
     3285,
     3286,
-    3287
+    3287,
+    708
    ],
    "tags": []
   },
@@ -6131,7 +6136,8 @@
     2475,
     3285,
     3286,
-    3287
+    3287,
+    708
    ],
    "tags": []
   },
@@ -6184,7 +6190,8 @@
     2475,
     3285,
     3286,
-    3287
+    3287,
+    708
    ],
    "tags": []
   },
@@ -6237,7 +6244,8 @@
     2475,
     3285,
     3286,
-    3287
+    3287,
+    708
    ],
    "tags": []
   },
@@ -14985,7 +14993,8 @@
     2475,
     3285,
     3286,
-    3287
+    3287,
+    708
    ],
    "tags": []
   },
@@ -21871,14 +21880,32 @@
   },
   {
    "id": 708,
-   "headword": "kehere tahe taua",
+   "headword": "here tahe",
    "definition": "1. (verb) to accompany.",
    "short": "accompany",
-   "cognate": "Me haere taua",
-   "notes": "",
-   "examples": [],
+   "cognate": "haere tahi",
+   "notes": "The example given by Deighton is specifically for two people, with a modern interpretation being \"Let us two go together\".\nIt's also highly probably that \"kehere\" is \"ke here\" where \"ke\" is the particle.",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "kehere tahe taua",
+     "english": "",
+     "maori": "Me haere tahi taua",
+     "raw": ""
+    }
+   ],
    "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
-   "see_also": [],
+   "see_also": [
+    2656,
+    2657,
+    2658,
+    463,
+    2653,
+    2652,
+    2651,
+    2650,
+    2654
+   ],
    "tags": []
   },
   {
