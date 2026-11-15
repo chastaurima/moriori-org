@@ -6914,12 +6914,20 @@
   },
   {
    "id": 190,
-   "headword": "he tcho’o tcharik",
+   "headword": "tcho",
    "definition": "1. (noun) sign, mark, symbol, emblem, token.",
    "short": "sign, mark",
    "cognate": "tohu",
    "notes": "",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "He tcho'o tche'arik mo tchon' tchimit' tchane mat' amu'",
+     "english": "A chief's token for afterbirth -- or caul -- lies buried there",
+     "maori": "",
+     "raw": ""
+    }
+   ],
    "source": "Skinner, H. D. & Baucke, W. (1928). The Morioris. Memoirs of the Bernice Pauahi Bishop Museum Memoirs of Polynesian Ethnology and Natural History, 9(5). The Bishop Museum.",
    "see_also": [
     580,
