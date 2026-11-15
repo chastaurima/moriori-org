@@ -77855,7 +77855,31 @@
     }
    ],
    "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
-   "see_also": [],
+   "see_also": [
+    3331
+   ],
+   "tags": []
+  },
+  {
+   "id": 3331,
+   "headword": "Kupenga a Rua-maikutu",
+   "definition": "1.(noun) spider's web.\n2.(idiom) Enveloped as by a spider's web, caught and obstructed.",
+   "short": "spider's web",
+   "cognate": "",
+   "notes": "This variation in spelling is based on Shand's footnote, where he says \"Kupenga a Rua-maikutu, symbolical for a spider's web.\"",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Heihei te kupenga o Rua-maikutu, au ka pāia.",
+     "english": "Clear off the net of Rua-maikutu, I have been obstructed.",
+     "maori": "",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "see_also": [
+    3330
+   ],
    "tags": []
   }
  ]
