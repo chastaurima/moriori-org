@@ -77889,6 +77889,26 @@
     3330
    ],
    "tags": []
+  },
+  {
+   "id": 3332,
+   "headword": "a'",
+   "definition": "1. (emphatic particle) really, quite, very, actual.",
+   "short": "really",
+   "cognate": "Maori: āta",
+   "notes": "",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Ehara ka rakau nei, koru ro hoko ra e kimi mei ki ka rakau i a' tika.",
+     "english": "This timber is useless, go you two again and seek for really straight ones.",
+     "maori": "Ehara nga rakau nei, haere hoki ra korua kimihia mai i nga rakau ata tika.",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "see_also": [],
+   "tags": []
   }
  ]
 }
