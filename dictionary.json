@@ -77978,7 +77978,30 @@
     2652,
     2651,
     2650,
-    2654
+    2654,
+    3335
+   ],
+   "tags": []
+  },
+  {
+   "id": 3335,
+   "headword": "eneti ena",
+   "definition": "1. (particle) also, too, in addition\n2. (modifier) together, as one, both, all, including\n3. (modifier) actually",
+   "short": "together / as well",
+   "cognate": "Maori: tahi, ano hoki",
+   "notes": "This Moriori example was taken from the handwritten manuscript [Grey, G. (1887)]. \"ko tau\" here would be \"kotau\".\n",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "ko tau eneti ena",
+     "english": "",
+     "maori": "koutou tahi",
+     "raw": ""
+    }
+   ],
+   "source": "Grey, G. (1887). Sir G. Grey’s Collection. Free Public Library, 14",
+   "see_also": [
+    3334
    ],
    "tags": []
   }
