@@ -5697,7 +5697,8 @@
     3285,
     3286,
     3287,
-    708
+    708,
+    3334
    ],
    "tags": []
   },
@@ -5758,7 +5759,8 @@
     3285,
     3286,
     3287,
-    708
+    708,
+    3334
    ],
    "tags": []
   },
@@ -5819,7 +5821,8 @@
     3285,
     3286,
     3287,
-    708
+    708,
+    3334
    ],
    "tags": []
   },
@@ -5880,7 +5883,8 @@
     3285,
     3286,
     3287,
-    708
+    708,
+    3334
    ],
    "tags": []
   },
@@ -5941,7 +5945,8 @@
     3285,
     3286,
     3287,
-    708
+    708,
+    3334
    ],
    "tags": []
   },
@@ -6137,7 +6142,8 @@
     3285,
     3286,
     3287,
-    708
+    708,
+    3334
    ],
    "tags": []
   },
@@ -6191,7 +6197,8 @@
     3285,
     3286,
     3287,
-    708
+    708,
+    3334
    ],
    "tags": []
   },
@@ -6245,7 +6252,8 @@
     3285,
     3286,
     3287,
-    708
+    708,
+    3334
    ],
    "tags": []
   },
@@ -15002,7 +15010,8 @@
     3285,
     3286,
     3287,
-    708
+    708,
+    3334
    ],
    "tags": []
   },
@@ -21915,7 +21924,8 @@
     2652,
     2651,
     2650,
-    2654
+    2654,
+    3334
    ],
    "tags": []
   },
@@ -77938,6 +77948,37 @@
     590,
     2021,
     2020
+   ],
+   "tags": []
+  },
+  {
+   "id": 3334,
+   "headword": "tahe",
+   "definition": "1. (modifier) together, simultaneously, as one, in unison, at the same time, concurrently, both, all - indicates that two or more things are happening or being affected by something at the same time. ",
+   "short": "together",
+   "cognate": "tahi",
+   "notes": "The example given by Deighton is specifically for two people, with a modern interpretation being \"Let us two go together\".\nIt's also highly probably that \"kehere\" is \"ke here\" where \"ke\" is the particle.",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "kehere tahe taua",
+     "english": "",
+     "maori": "Me haere tahi taua",
+     "raw": ""
+    }
+   ],
+   "source": "Deighton, S. (1889). A Moriori Vocabulary. Appendices to the Journal of the House of Representatives, 2(G-5), 1–7.",
+   "see_also": [
+    708,
+    2656,
+    2657,
+    2658,
+    463,
+    2653,
+    2652,
+    2651,
+    2650,
+    2654
    ],
    "tags": []
   }
