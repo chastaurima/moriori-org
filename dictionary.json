@@ -40226,10 +40226,10 @@
   {
    "id": 1343,
    "headword": "ongonei",
-   "definition": "Ongonei functions as a demonstrative pronoun meaning “these (of mine / near me)” or “those here belonging to …”.",
-   "short": "these",
-   "cognate": "Hawaii: ogonei (this is possible)\nSamoa: ogonei (possible)",
-   "notes": "These forms are part of a related set of Moriori demonstratives and emphatic pronouns built on -nei (“this, here, near me”). Different prefixes create distinct shades of meaning:\n\nnangenei – myself, I (personal emphasis)\nangenei – this one here (neutral or affirmative)\ntangenei – this one here (contrastive or emphatic)\nongonei – these ones here (relational or belonging)\nmangenei – these ones of mine (possessive emphasis)",
+   "definition": "1.(demonstrative determiner) of mine, my own, in relation to me, belonging to me.",
+   "short": "of mine / my own (plural)",
+   "cognate": "Hawaii: oʻu\nSamoa: ogonei (possible)",
+   "notes": "These forms are part of a related set of Moriori demonstrative determiners, where \"nei\" acts as a distal marker indicating the relation / distance (either mentally or physically) of one's own self to a situation, person, thing, or action.\n\nnangenei – myself, I did, belonging to me, mine, due to me, because of me.\nmangenei – for me, for myself, to be mine, to be possessed by me.\nangenei – in my possession, of mine, belonging to me (mainly used in negative constructions \"I haven't any __. / I have no ___.\")\ntangenei / tanganei / tongonei – my, my own (singular)\nongonei – my, my own (plural)",
    "examples": [
     {
      "intro": "",
@@ -40240,8 +40240,8 @@
     },
     {
      "intro": "",
-     "moriori": "E kore kanei ongonei tātā homai i ri Koko uha mangenei",
-     "english": "My brothers will not indeed give me the female kokos",
+     "moriori": "E kore kanei ongonei tātā homai i ri Koko uha mangenei, tena tangenei na ko Koko tō.",
+     "english": "My brothers will (would) not indeed give me the female kokos; those are mine—the male kokos.",
      "maori": "",
      "raw": ""
     }
@@ -40251,7 +40251,9 @@
     43,
     985,
     1232,
-    1895
+    1895,
+    2234,
+    3324
    ],
    "tags": []
   },
@@ -67243,7 +67245,8 @@
     3271,
     43,
     985,
-    1895
+    1895,
+    1343
    ],
    "tags": []
   },
@@ -77771,7 +77774,8 @@
     1802,
     1895,
     985,
-    1232
+    1232,
+    1343
    ],
    "tags": []
   },
