@@ -39697,9 +39697,17 @@
    "headword": "oko",
    "definition": "1. causative prefix, usual form \"hoko\".\n2. many.",
    "short": "many",
-   "cognate": "",
+   "cognate": "Maori: tokomaha",
    "notes": "",
-   "examples": [],
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "Koi e puta ai t' hokotauki a Horopapa, \"Ka po Tapuika ka ao Tauranga.\" No tch oko tangata o Tu-moana ma, koi metii ai tchia mea.",
+     "english": "Hence arose the proveb of Horopapa, \"Tapuika is dark, Tauranga is light\" (or clear). Because of the multitude of Tu-moana's people this was said.",
+     "maori": "",
+     "raw": ""
+    }
+   ],
    "source": "Williams, H. W. (1919). Article XXXVI: Some Notes on the Language of the Chatham Islands. Transactions and Proceedings of the Royal Society of New Zealand, 51, 415.",
    "see_also": [
     263,
