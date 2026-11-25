@@ -12225,7 +12225,8 @@
     2716,
     482,
     1759,
-    1766
+    1766,
+    3336
    ],
    "tags": []
   },
@@ -12243,7 +12244,8 @@
     2716,
     482,
     1759,
-    1766
+    1766,
+    3336
    ],
    "tags": []
   },
@@ -12261,7 +12263,8 @@
     2715,
     482,
     1759,
-    1766
+    1766,
+    3336
    ],
    "tags": []
   },
@@ -15662,7 +15665,8 @@
     2485,
     2496,
     2497,
-    3292
+    3292,
+    3336
    ],
    "tags": []
   },
@@ -15809,7 +15813,8 @@
     2715,
     2716,
     1759,
-    1766
+    1766,
+    3336
    ],
    "tags": []
   },
@@ -51688,7 +51693,8 @@
     2715,
     2716,
     482,
-    1766
+    1766,
+    3336
    ],
    "tags": []
   },
@@ -51812,7 +51818,8 @@
     2715,
     2716,
     482,
-    1759
+    1759,
+    3336
    ],
    "tags": []
   },
@@ -78039,6 +78046,34 @@
    "source": "Grey, G. (1887). Sir G. Grey’s Collection. Free Public Library, 14",
    "see_also": [
     3334
+   ],
+   "tags": []
+  },
+  {
+   "id": 3336,
+   "headword": "huri",
+   "definition": "1. (verb) to hear (active form).",
+   "short": "hear",
+   "cognate": "rangona",
+   "notes": "It's likely that \"huri\" in this context is related to \"turn\". A possible modern English interpretation would be \"Turn [your attention] towards my word [I say] to you\"",
+   "examples": [
+    {
+     "intro": "",
+     "moriori": "I a huri mai ra i tak' kupu ki a kotau.",
+     "english": "Listen to my word to you.",
+     "maori": "",
+     "raw": ""
+    }
+   ],
+   "source": "Shand, A. (1894, June). The Moriori People of the Chatham Islands: Their Traditions and History. The Journal of the Polynesian Society",
+   "see_also": [
+    482,
+    357,
+    2715,
+    2716,
+    1759,
+    1766,
+    2746
    ],
    "tags": []
   }
