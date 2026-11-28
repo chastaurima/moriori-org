@@ -29,12 +29,7 @@ header{background:var(--ink)}
 select#filter{padding:10px 11px;font-family:'Inter',sans-serif;font-size:13px;border:none;border-radius:6px;background:rgba(255,255,255,.15);color:var(--sand);cursor:pointer;outline:none}
 select#filter option{background:var(--ink);color:var(--sand)}
 .rcount{font-size:12px;color:rgba(244,240,235,.55);white-space:nowrap}
-.upload-bar{background:var(--mist);border-bottom:1px solid var(--border);padding:9px 32px}
 .ui{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.ui label{font-size:13px;color:var(--mid);font-weight:500}
-#file-upload{font-size:13px;color:var(--mid);cursor:pointer}
-.ustatus{font-size:12px;color:var(--purple);font-weight:500}
-.uhint{font-size:11px;color:var(--light);margin-left:auto}
 .alpha-nav{background:var(--white);border-bottom:1px solid var(--border);padding:9px 32px;overflow-x:auto}
 .ai{max-width:1100px;margin:0 auto;display:flex;gap:3px;flex-wrap:wrap}
 .abtn{padding:4px 8px;font-size:13px;font-weight:600;font-family:'Playfair Display',serif;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--mid);cursor:pointer;transition:all .15s;line-height:1.4}
@@ -59,6 +54,13 @@ select#filter option{background:var(--ink);color:var(--sand)}
 .def-num{font-family:'Playfair Display',serif;font-weight:700;color:var(--purple);flex-shrink:0;font-size:13px;padding-top:2px;min-width:18px}
 .def-type{font-style:italic;color:var(--mid);margin-right:3px;font-size:13px}
 .def-text{flex:1}
+.def-item.has-sense{cursor:pointer;border-radius:6px;margin:0 -6px;padding:2px 6px;transition:background .15s}
+.def-item.has-sense:hover{background:var(--mist)}
+.sense-tog{color:var(--light);font-size:12px;margin-left:6px;display:inline-block;transition:transform .2s}
+.def-item.open .sense-tog{transform:rotate(180deg)}
+.sense-detail{display:none;cursor:auto;padding:2px 0 10px}
+.def-item.open .sense-detail{display:block}
+.sense-detail .ex-block:first-child,.sense-detail .notes-block:first-child{margin-top:8px}
 .notes-block{margin-top:12px;background:var(--mist);border-radius:6px;padding:11px 13px}
 .notes-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);margin-bottom:4px}
 .notes-val{font-size:13px;line-height:1.55;color:var(--text);white-space:pre-wrap}
@@ -148,16 +150,9 @@ footer strong{color:var(--purple3)}
 <select id="filter"><option value="all">All entries</option><option value="noun">Nouns</option><option value="verb">Verbs</option><option value="particle">Particles</option><option value="pronoun">Pronouns</option><option value="adjective">Adjectives</option><option value="location">Locations</option><option value="idiom">Idioms</option><option value="place">Place names</option></select>
 <div class="rcount" id="rcount"></div>
 </div></div>
-<div class="upload-bar" id="upload-bar" style="display:none"><div class="ui">
-<label for="file-upload">&#x1F4C2; Update dictionary:</label>
-<input type="file" id="file-upload" accept=".xlsx,.csv">
-<span class="ustatus" id="ustatus"></span>
-<span class="uhint">To upload: visit <strong>?admin=rEkohu</strong> added to the end of the site URL, then choose your .xlsx or .csv export from Glide</span>
-</div></div>
 <div class="alpha-nav"><div class="ai" id="alpha-nav"></div></div>
 <main class="main"><div id="entries"><div class="loading">Loading&hellip;</div></div></main>
 <footer><strong>Ta Re Moriori</strong> &mdash; A dictionary of the Moriori language of R&#x113;kohu (Chatham Islands).<br>Open access under Creative Commons Attribution 4.0 (CC BY 4.0). Please attribute when citing.<br><br><span style="color:rgba(244,240,235,.65);font-size:11px;line-height:1.8;">The authority over Moriori knowledge, history and research sits with Moriori, including the <a href="https://www.moriori.co.nz/" target="_blank" style="color:var(--purple3);text-decoration:underline;text-underline-offset:2px;">Hokotehi Moriori Trust</a> and the <a href="https://www.moriori-imi-trust.nz/" target="_blank" style="color:var(--purple3);text-decoration:underline;text-underline-offset:2px;">Moriori Imi Settlement Trust</a>.</span></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="application/json" id="seed-data">__DICTIONARY_DATA__</script>
 <script>
 var allEntries=[],curFilter="all",curSearch="",curLetter=null,userBrowsing=false;
@@ -364,11 +359,13 @@ function scrollToWord(target){
       var raw=all[i].getAttribute("data-word-raw");
       var decoded=raw?decodeURIComponent(raw):"";
       if(decoded===word||(all[i].getAttribute("data-word")||"")===word){
+        var sense=null;
         if(short){
-          var entryShort=(all[i].getAttribute("data-short")||"").toLowerCase();
-          if(entryShort!==short.toLowerCase()) continue;
+          sense=all[i].querySelector('.def-item[data-short="'+short.toLowerCase().replace(/"/g,'&quot;')+'"]');
+          if(!sense) continue;
         }
-        all[i].classList.add("open");
+        if(sense&&sense.classList.contains("has-sense")) sense.classList.add("open");
+        else all[i].classList.add("open");
         var rect=all[i].getBoundingClientRect();
         var scrollTop=window.pageYOffset+rect.top-120;
         window.scrollTo({top:scrollTop,behavior:"smooth"});
@@ -415,40 +412,47 @@ function scrollToWord(target){
     }
   });
 }
+function sourcesHTML(list){
+  if(!list||!list.length)return "";
+  return "<div class=\"src-line\"><div class=\"src-label\">Source"+(list.length>1?"s":"")+"</div><div class=\"src-val\">"+
+    list.map(function(i){return esc(CITATIONS[i]||"");}).join("\n\n")+"</div></div>";
+}
+function relatedHTML(list){
+  if(!list||!list.length)return "";
+  var h="<div class=\"related-block\"><div class=\"rel-label\">See also</div><div class=\"rel-links\">";
+  list.forEach(function(r){
+    var rparts=r.split("|");
+    var rword=rparts[0].trim();
+    var rshort=rparts.length>1?rparts[1]:null;
+    var label=esc(rword)+(rshort?" <span style='font-size:11px;color:var(--light);font-style:italic;'>("+esc(rshort)+")</span>":"");
+    h+="<span class=\"rel-link\" data-target=\""+encodeURIComponent(r)+"\">"+label+"</span>";
+  });
+  return h+"</div></div>";
+}
+// Each definition is numbered automatically. Clicking a definition shows
+// its notes, examples, See also links and sources.
+function senseHTML(s,i){
+  var d="";
+  if(s.notes)d+="<div class=\"notes-block\"><div class=\"notes-label\">Notes</div><div class=\"notes-val\">"+esc(s.notes)+"</div></div>";
+  d+=renderExamples(s.examples||[]);
+  d+=relatedHTML(s.related);
+  d+=sourcesHTML(s.sources);
+  var has=d.length>0;
+  return "<li class=\"def-item"+(has?" has-sense":"")+"\" data-short=\""+esc((s.short||"").toLowerCase())+"\">"+
+    "<span class=\"def-num\">"+(i+1)+".</span><span class=\"def-text\">"+
+    (s.type?"<span class=\"def-type\">("+esc(s.type)+")</span>":"")+esc(s.meaning||"")+
+    (has?"<span class=\"sense-tog\">&#9662;</span><div class=\"sense-detail\">"+d+"</div>":"")+
+    "</span></li>";
+}
 function entryHTML(e){
-  // Detail section: variants, notes, examples, see also, source, cognates
-  var detail="";
-  if(e.variant_forms&&e.variant_forms.length){
-    var allv=(e.variants||[]).length?(e.variants):[e.display_word].concat(e.variant_forms);
-    var prim=pickPrimary(allv);
-    detail+="<div class=\"variants-block\"><div class=\"vlabel\">Other forms of this word</div><div class=\"vlinks\">";
-    e.variant_forms.forEach(function(v){
-      var isPrim=(v===prim);
-      var vtarget=e.short?v+"|"+e.short:v;
-      detail+="<span class=\"vlink"+(isPrim?" primary":"")+"\" data-target=\""+encodeURIComponent(vtarget)+"\">"+esc(v)+"</span>";
-    });
-    detail+="</div></div>";
-  }
-  if(e.notes)detail+="<div class=\"notes-block\"><div class=\"notes-label\">Notes</div><div class=\"notes-val\">"+esc(e.notes)+"</div></div>";
-  detail+=renderExamples(e.examples||[]);
-  if(e.related&&e.related.length){
-    detail+="<div class=\"related-block\"><div class=\"rel-label\">See also</div><div class=\"rel-links\">";
-    e.related.forEach(function(r){
-      var rparts=r.split("|");
-      var rword=rparts[0].split("/")[0].trim();
-      var rshort=rparts.length>1?rparts[1]:null;
-      var label=esc(rword)+(rshort?" <span style='font-size:11px;color:var(--light);font-style:italic;'>("+esc(rshort)+")</span>":"");
-      detail+="<span class=\"rel-link\" data-target=\""+encodeURIComponent(r)+"\">"+label+"</span>";
-    });
-    detail+="</div></div>";
-  }
-  if(e.source)detail+="<div class=\"src-line\"><div class=\"src-label\">Source</div><div class=\"src-val\">"+esc(e.source)+"</div></div>";
+  // Word-level details, shown when the entry heading is clicked
+  var detail=sourcesHTML(e.sources);
   if(e.cognate)detail+="<div class=\"cognate-block\"><div class=\"cognate-label\">Polynesian Equivalent(s)</div><div class=\"cognate-val\">"+esc(e.cognate)+"</div></div>";
   var hasDetail=detail.length>0;
   var togHTML=hasDetail?"<span class=\"entry-tog\">&#9662;</span>":"";
-  return "<div class=\"entry"+(hasDetail?" has-detail":"")+"\" data-word=\""+esc(e.display_word)+"\" data-word-raw=\""+encodeURIComponent(e.display_word)+"\" data-short=\""+esc(e.short)+"\">"+
+  return "<div class=\"entry"+(hasDetail?" has-detail":"")+"\" data-word=\""+esc(e.display_word)+"\" data-word-raw=\""+encodeURIComponent(e.display_word)+"\">"+
     "<div class=\"entry-hdr\"><span class=\"entry-word\">"+esc(e.display_word)+"</span>"+togHTML+"</div>"+
-    "<div class=\"entry-def\">"+renderDef(e.definition)+"</div>"+
+    "<div class=\"entry-def\"><div class=\"def-block\"><ul class=\"def-list\">"+e.senses.map(senseHTML).join("")+"</ul></div></div>"+
     (hasDetail?"<div class=\"entry-body\">"+detail+"</div>":"")+"</div>";
 }
 function renderAlpha(){
@@ -830,41 +834,35 @@ function renderEntries(){
       scrollToWord(decodeURIComponent(link.getAttribute("data-target")));
       return;
     }
-    // Click anywhere on a has-detail entry toggles it
+    // Clicks inside an open definition's details (e.g. selecting text) do nothing
+    if(ev.target.closest(".sense-detail"))return;
+    // Clicking a definition shows or hides its details
+    var sense=ev.target.closest(".def-item.has-sense");
+    if(sense){ sense.classList.toggle("open"); return; }
+    // Clicking elsewhere on an entry shows or hides the word-level details
     var entry=ev.target.closest(".entry.has-detail");
     if(entry) entry.classList.toggle("open");
   };
 }
-document.getElementById("file-upload").addEventListener("change",function(e){
-  var file=e.target.files[0];if(!file)return;
-  var status=document.getElementById("ustatus");status.textContent="Reading file…";
-  var reader=new FileReader();
-  function onData(wb){
-    try{
-      var rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-      allEntries=parseRows(rows);renderAlpha();renderEntries();
-      document.getElementById("total-stat").innerHTML="<strong>"+allEntries.length.toLocaleString()+"</strong> entries";
-      status.textContent="✓ Loaded "+allEntries.length.toLocaleString()+" entries from "+file.name;
-    }catch(err){status.textContent="⚠ Could not read file.";console.error(err);}
-  }
-  if(file.name.endsWith(".csv")){reader.onload=function(ev){onData(XLSX.read(ev.target.result,{type:"binary"}));};reader.readAsBinaryString(file);}
-  else{reader.onload=function(ev){onData(XLSX.read(new Uint8Array(ev.target.result),{type:"array"}));};reader.readAsArrayBuffer(file);}
-});
 var st;
 document.getElementById("search").addEventListener("input",function(){
   clearTimeout(st);st=setTimeout(function(){curSearch=document.getElementById("search").value;if(curSearch.trim())userBrowsing=true;renderEntries();},180);
 });
 document.getElementById("filter").addEventListener("change",function(){curFilter=this.value;userBrowsing=true;renderEntries();});
 var seedEl=document.getElementById("seed-data");
-allEntries=JSON.parse(seedEl.textContent);
+var seed=JSON.parse(seedEl.textContent);
+var CITATIONS=seed.citations||[];
+// Each entry arrives with a list of definitions; fill in the text fields search uses.
+allEntries=(seed.entries||[]).map(function(e){
+  e.senses=e.senses||[];
+  e.headword=e.display_word;
+  e.cognate=e.cognate||"";
+  e.short=e.senses.map(function(s){return s.short||"";}).filter(Boolean).join(" / ");
+  e.definition=e.senses.map(function(s,i){return (i+1)+". "+(s.type?"("+s.type+") ":"")+(s.meaning||"");}).join("\n");
+  e.notes=e.senses.map(function(s){return s.notes||"";}).filter(Boolean).join("\n\n");
+  return e;
+});
 renderAlpha();renderEntries();
-// Show upload bar only when accessed with ?admin=rEkohu in the URL
-(function(){
-  var params=new URLSearchParams(window.location.search);
-  if(params.get("admin")==="rEkohu"){
-    document.getElementById("upload-bar").style.display="block";
-  }
-})();
 </script>
 <script>
 (function(){var nav=document.querySelector('.site-nav');var active=nav&&nav.querySelector('a.active');if(active){var offset=active.offsetLeft-(nav.offsetWidth/2)+(active.offsetWidth/2);nav.scrollLeft=offset;}})();

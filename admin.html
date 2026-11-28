@@ -204,6 +204,31 @@ footer strong{color:var(--purple3)}
 .discuss textarea{width:100%;font-family:'Inter',sans-serif;font-size:14px;border:1px solid var(--border);border-radius:6px;padding:8px 10px;min-height:60px;resize:vertical;margin:4px 0 8px;background:#fff}
 .cm-count{font-size:12px;color:var(--purple);background:#f3eef8;border-radius:10px;padding:1px 8px;font-family:'Inter',sans-serif}
 .cm-feed .hist-msg button{font-family:'Playfair Display',serif;font-size:15px}
+.entry .sense-body{display:none}
+.entry.open .sense-body{display:block}
+.sense-short{font-size:12px;color:var(--purple);font-style:italic;margin-top:2px}
+.sense-body .src-line,.sense-body .related-block{margin-top:8px;padding-top:8px}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;background:var(--mist);border:1px solid var(--border);font-size:12px;color:var(--purple);margin:0 6px 6px 0}
+.quick-mark{margin-left:8px;background:rgba(184,149,106,.12);border-color:rgba(184,149,106,.35);color:#7d6243}
+.flag{background:#fdf3e2;border:1px solid #f0dcb4;color:#7a5a1f;border-radius:8px;padding:10px 13px;margin:10px 0;font-size:13px;line-height:1.5}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);margin-top:8px;cursor:pointer}
+.sense-edit{border:1px solid var(--border);border-left:4px solid var(--purple2);border-radius:8px;padding:12px 14px 6px;margin-bottom:14px;background:#fdfcfa}
+.sense-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-family:'Playfair Display',serif;font-weight:700;color:var(--purple);font-size:17px;margin-bottom:10px}
+.sense-tools{display:flex;gap:14px;font-family:'Inter',sans-serif}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+.quick{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 8px}
+.qbtn{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;border:1px dashed var(--purple3);background:#fff;color:var(--purple);cursor:pointer}
+.qbtn:hover{background:var(--purple);color:#fff;border-style:solid}
+.src-chip{font-family:'Inter',sans-serif}
+.none{font-size:13px;color:var(--light)}
+.unassigned{background:#fdf3e2;border:1px solid #f0dcb4;border-radius:8px;padding:12px}
+.ua-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ua-move{font-size:12px;color:var(--mid);display:flex;gap:4px;align-items:center}
+.view-intro{font-size:14px;color:var(--mid);line-height:1.55;margin-bottom:14px}
+.rel-src{font-size:13px;margin:4px 0}.rel-src b{font-family:'Playfair Display',serif;margin-right:6px}
+.suggest .src-sug{font-size:13px;line-height:1.4}
+.suggest .src-sug small{display:block;margin-top:2px}
 @media(max-width:600px){.hdr{padding:22px 18px 18px}.search-bar{padding:14px 18px}.main{padding:20px 14px 60px}.editor{padding:16px 14px 20px}}
 </style>
 </head>
@@ -236,6 +261,8 @@ footer strong{color:var(--purple3)}
     <div class="si">
       <div class="sw"><span class="sico">&#128269;</span><input id="search" type="text" placeholder="Search Moriori or English…" autocomplete="off"></div>
       <span class="rcount" id="rcount"></span>
+      <button class="btn on-dark" id="check-btn">To check</button>
+      <button class="btn on-dark" id="sources-btn">Sources</button>
       <button class="btn on-dark" id="comments-btn">Comments</button>
       <button class="btn on-dark" id="history-btn">History</button>
       <button class="btn gold" id="new-entry">+ New entry</button>
@@ -259,13 +286,14 @@ const COMMENTS_FILE = 'comments.json';   // editors' discussion; never published
 const NEW_ID = -1;               // stands in for a new entry's id until it is saved
 const MAX_RESULTS = 60;
 const SKIP = '[skip netlify] ';   // saves are published together by the nightly update, not one by one
-const PUBLISH_TIME = 'around 2 to 3am';
+const PUBLISH_TIME = 'usually overnight, occasionally later the next day';
 const LETTER_STEP = 100;          // entries shown at a time when browsing by letter
 const CHARS = ['ā','ē','ī','ō','ū','Ā','Ē','Ī','Ō','Ū','ă','ĕ','ĭ','ŏ','ŭ','’'];
-const FIELD_ORDER = ['id','headword','definition','short','cognate','notes','examples','source','see_also','tags'];
+const ENTRY_ORDER = ['id','headword','senses','cognate','tags','unassigned_sources','check_sources'];
+const SENSE_ORDER = ['id','type','meaning','short','notes','examples','sources','see_also'];
 
 const S = { key: null, user: null, repo: null, branch: null, blobSha: null,
-            entries: [], byId: new Map(), index: [], tags: [],
+            entries: [], sources: [], byId: new Map(), sourceById: new Map(), index: [], tags: [], types: [],
             edit: null, lastField: null,
             view: 'dict', letter: null, limit: LETTER_STEP,
             history: null, dictCache: new Map(),
@@ -276,28 +304,6 @@ const same = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.strin
 
 // ---------------------------------------------------------------- display helpers (same as the public site)
 function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function renderDef(def){
-  if(!def)return "";
-  var lines=def.split("\n"),items=[],cur=null;
-  lines.forEach(function(line){
-    var m=line.match(/^(\d+)\.\s*(.*)$/);
-    if(m){if(cur)items.push(cur);cur={num:m[1],text:m[2].trim()};}
-    else if(cur)cur.text+=" "+line.trim();
-    else if(line.trim())items.push({num:"",text:line.trim()});
-  });
-  if(cur)items.push(cur);
-  if(!items.length)return "";
-  var html="<div class=\"def-block\"><ul class=\"def-list\">";
-  items.forEach(function(item){
-    if(!item.text)return;
-    var tm=item.text.match(/^\(([a-z][a-z\s\-]+)\)\s*/i);
-    var typeTag="",text=item.text;
-    if(tm){typeTag="<span class=\"def-type\">("+esc(tm[1])+")</span>";text=item.text.slice(tm[0].length);}
-    var numTag=item.num?"<span class=\"def-num\">"+item.num+".</span>":"";
-    html+="<li class=\"def-item\">"+numTag+"<span class=\"def-text\">"+typeTag+esc(text)+"</span></li>";
-  });
-  return html+"</ul></div>";
-}
 function renderExamples(examples){
   if(!examples||!examples.length)return "";
   var html="<div class=\"ex-block\">";
@@ -315,10 +321,7 @@ function renderExamples(examples){
   return html+"</div>";
 }
 const mainWord = e => (e.headword || '').trim();
-const LINK_NAMES = { see_also: 'See also' };
-// Older data kept other spellings in a separate "forms" list; they now belong in See also.
-const linksOf = e => (e.forms || []).filter(id => !(e.see_also || []).includes(id)).concat(e.see_also || []);
-// Same letter grouping and alphabetical order as the public site.
+const shortsOf = e => (e.senses || []).map(s => s.short).filter(Boolean).join(' / ');
 function getL(word) {
   let w = (word || '').replace(/^[\-‘’ʼ'`]+/, '').trim();
   if (!w) return '#';
@@ -327,21 +330,41 @@ function getL(word) {
 }
 const sortKey = w => (w || '').replace(/[^\x00-\x7f]/g, '').toLowerCase().replace(/^-+/, '');
 
-// The entry as editors see it: styled like the public site, one card per entry.
+// See also links point at one definition of another entry, written "entry:definition".
+const refOf = (eid, sid) => eid + ':' + sid;
+const parseRef = r => { const m = /^(-?\d+):(\d+)$/.exec(r || ''); return m ? { id: Number(m[1]), sense: Number(m[2]) } : null; };
+function senseByRef(r, extra) {
+  const p = parseRef(r); if (!p) return null;
+  const e = S.byId.get(p.id) || (extra && extra.id === p.id ? extra : null);
+  const s = e && e.senses.find(x => x.id === p.sense);
+  return s ? { entry: e, sense: s, index: e.senses.indexOf(s) } : null;
+}
+const sourceLabel = id => { const s = S.sourceById.get(id); return s ? s.short : id; };
+function sourcePills(ids) {
+  return ids.map(id => '<span class="pill" title="' + esc((S.sourceById.get(id) || {}).citation || '') + '">' + esc(sourceLabel(id)) + '</span>').join('');
+}
+
+// The entry as editors see it: styled like the public site.
+function senseBlock(e, s, i, extra) {
+  let d = '';
+  if (s.short) d += '<div class="sense-short">' + esc(s.short) + '</div>';
+  if (s.notes) d += '<div class="notes-block"><div class="notes-label">Notes</div><div class="notes-val">' + esc(s.notes) + '</div></div>';
+  d += renderExamples(s.examples || []);
+  const links = s.see_also.map(r => senseByRef(r, extra)).filter(Boolean);
+  if (links.length) d += '<div class="related-block"><div class="rel-label">See also</div><div class="rel-links">' +
+    links.map(l => '<span class="rel-link" data-open="' + l.entry.id + '">' + esc(mainWord(l.entry)) +
+      (l.sense.short ? " <span style='font-size:11px;color:var(--light);font-style:italic;'>(" + esc(l.sense.short) + ")</span>" : '') + '</span>').join('') + '</div></div>';
+  if (s.sources.length) d += '<div class="src-line"><div class="src-label">Sources</div>' + sourcePills(s.sources) + '</div>';
+  return '<li class="def-item"><span class="def-num">' + (i + 1) + '.</span><span class="def-text">' +
+    (s.type ? '<span class="def-type">(' + esc(s.type) + ')</span>' : '') + esc(s.meaning) +
+    '<div class="sense-body">' + d + '</div></span></li>';
+}
 function entryCard(e, opts) {
   opts = opts || {};
   let d = '';
-  if (e.notes) d += '<div class="notes-block"><div class="notes-label">Notes</div><div class="notes-val">' + esc(e.notes) + '</div></div>';
-  d += renderExamples(e.examples || []);
-  const links = linksOf(e).map(id => S.byId.get(id) || (opts.extra && opts.extra.get(id))).filter(Boolean);
-  if (links.length) {
-    d += '<div class="related-block"><div class="rel-label">See also</div><div class="rel-links">' +
-      links.map(o => '<span class="rel-link" data-open="' + o.id + '">' + esc(mainWord(o)) +
-        (o.short ? " <span style='font-size:11px;color:var(--light);font-style:italic;'>(" + esc(o.short) + ")</span>" : '') + '</span>').join('') +
-      '</div></div>';
-  }
+  if (e.check_sources) d += '<div class="flag">Sources to check: these may have been copied from a related spelling.</div>';
+  if (e.unassigned_sources.length) d += '<div class="src-line"><div class="src-label">Sources not yet assigned to a definition</div>' + sourcePills(e.unassigned_sources) + '</div>';
   if (e.tags && e.tags.length) d += '<div class="related-block"><div class="rel-label">Tags</div>' + e.tags.map(t => '<span class="tag-chip">' + esc(t) + '</span>').join('') + '</div>';
-  if (e.source) d += '<div class="src-line"><div class="src-label">Source</div><div class="src-val">' + esc(e.source) + '</div></div>';
   if (e.cognate) d += '<div class="cognate-block"><div class="cognate-label">Polynesian Equivalent(s)</div><div class="cognate-val">' + esc(e.cognate) + '</div></div>';
   const ncm = opts.preview ? 0 : commentsFor(e.id).length;
   if (!opts.preview) d += discussionHTML(e);
@@ -352,13 +375,667 @@ function entryCard(e, opts) {
   }
   return '<div class="entry has-detail' + (opts.open ? ' open' : '') + '" data-id="' + e.id + '">' +
     '<div class="entry-hdr"><span class="entry-word">' + esc(mainWord(e) || '(no headword)') + '</span>' +
-    (e.short ? '<span class="entry-short">' + esc(e.short) + '</span>' : '<span class="entry-short"></span>') +
+    '<span class="entry-short">' + esc(shortsOf(e)) + '</span>' +
+    (e.check_sources || e.unassigned_sources.length ? '<span class="cm-count" title="Sources to check">&#9873;</span>' : '') +
     (ncm ? '<span class="cm-count" title="Editor comments">&#128172; ' + ncm + '</span>' : '') +
     (e.id > 0 ? '<span class="entry-id">#' + e.id + '</span>' : '') +
     '<span class="entry-tog">&#9662;</span></div>' +
-    '<div class="entry-def">' + renderDef(e.definition) + '</div>' +
+    '<div class="entry-def"><div class="def-block"><ul class="def-list">' + e.senses.map((s, i) => senseBlock(e, s, i, opts.extra)).join('') + '</ul></div></div>' +
     '<div class="entry-body">' + d + '</div></div>';
 }
+
+// ---------------------------------------------------------------- changes
+// A change is a list of small operations, applied to the newest dictionary
+// at save time, so two editors working on different entries never overwrite
+// each other. If someone else changed the same entry meanwhile, the save
+// stops and says so instead of overwriting.
+//   put / new / delete an entry
+//   link / unlink one definition to another definition (See also)
+//   source: add or update a source on the master list
+function applyOps(data, ops) {
+  const map = new Map(data.entries.map(e => [e.id, clone(e)]));
+  const sources = new Map(data.sources.map(s => [s.id, clone(s)]));
+  const conflicts = [];
+  let maxId = data.entries.reduce((m, e) => Math.max(m, e.id), 0);
+  let newId = null;
+  const real = r => { const p = parseRef(r); return p && p.id === NEW_ID ? refOf(newId, p.sense) : r; };
+  for (const op of ops) {
+    if (op.type === 'new') {
+      newId = ++maxId;
+      const e = clone(op.entry); e.id = newId; map.set(newId, e);
+    } else if (op.type === 'put') {
+      if (!same(map.get(op.id), op.before)) conflicts.push(op.before.headword);
+      else map.set(op.id, clone(op.after));
+    } else if (op.type === 'delete') {
+      if (!same(map.get(op.id), op.before)) conflicts.push(op.before.headword);
+      else map.delete(op.id);
+    } else if (op.type === 'link' || op.type === 'unlink') {
+      const p = parseRef(real(op.from)), target = real(op.to);
+      const e = p && map.get(p.id), s = e && e.senses.find(x => x.id === p.sense);
+      if (!s) continue;
+      if (op.type === 'link' && !s.see_also.includes(target)) s.see_also.push(target);
+      if (op.type === 'unlink') s.see_also = s.see_also.filter(x => x !== target);
+    } else if (op.type === 'source') {
+      sources.set(op.source.id, clone(op.source));
+    }
+  }
+  // Tidy See also lists: no links to missing definitions, to itself, or twice.
+  const exists = r => { const p = parseRef(r); const e = p && map.get(p.id); return !!(e && e.senses.some(x => x.id === p.sense)); };
+  for (const e of map.values()) {
+    for (const s of e.senses) {
+      const seen = new Set(), self = refOf(e.id, s.id);
+      s.see_also = s.see_also.map(real).filter(r => {
+        if (r === self || !exists(r) || seen.has(r)) return false;
+        seen.add(r); return true;
+      });
+    }
+  }
+  return { data: { sources: Array.from(sources.values()), entries: Array.from(map.values()) }, conflicts, newId };
+}
+
+function checkEntries(data) {
+  const problems = [];
+  const ids = new Set();
+  for (const e of data.entries) {
+    if (!mainWord(e)) problems.push('An entry has no headword.');
+    if ((e.headword || '').includes('/')) problems.push('A headword contains "/". Each spelling should be its own entry.');
+    if (!e.senses.length) problems.push('"' + e.headword + '" has no definitions.');
+    if (ids.has(e.id)) problems.push('Id ' + e.id + ' is used twice.');
+    ids.add(e.id);
+  }
+  if (data.entries.length < 3100) problems.push('The dictionary would have fewer than 3,100 entries.');
+  return problems;
+}
+
+async function save(ops, message) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const latest = await loadLatest();
+    const othersChanged = latest.blobSha !== S.blobSha;
+    const base = othersChanged ? latest.data : { entries: S.entries, sources: S.sources };
+    const result = applyOps(base, ops);
+    if (result.conflicts.length) {
+      setData(latest.data, latest.blobSha);
+      throw Object.assign(new Error('conflict'), { conflict: result.conflicts });
+    }
+    const problems = checkEntries(result.data);
+    if (problems.length) throw new Error(problems.join(' '));
+    message = message.replace('{id}', result.newId);
+    try {
+      const blobSha = await commitDictionary(result.data, SKIP + message + '\n\nEdited by ' + S.user.login + ' in the moriori.org admin page.', latest.head);
+      setData(result.data, blobSha);
+      checkPublished();
+      return Object.assign(result, { othersChanged });
+    } catch (e) {
+      if (e.status === 422 && attempt < 3) continue;   // someone saved at the same moment: try again
+      throw e;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- data and search
+const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘'ʼ`]/g, '').toLowerCase().trim();
+const toCheck = e => e.check_sources || e.unassigned_sources.length > 0;
+
+function setData(data, blobSha) {
+  S.entries = data.entries;
+  S.sources = data.sources;
+  S.blobSha = blobSha;
+  S.byId = new Map(S.entries.map(e => [e.id, e]));
+  S.sourceById = new Map(S.sources.map(s => [s.id, s]));
+  S.index = S.entries.map(e => ({ e, words: [norm(e.headword)],
+    short: norm(e.senses.map(s => s.short).join(' ')),
+    def: norm(e.senses.map(s => s.meaning + ' ' + s.notes).join(' ')), tags: (e.tags || []).map(norm) }));
+  const tags = new Map(), types = new Map(), uses = new Map();
+  S.entries.forEach(e => {
+    (e.tags || []).forEach(t => { if (!tags.has(t.toLowerCase())) tags.set(t.toLowerCase(), t); });
+    e.senses.forEach(s => {
+      if (s.type) types.set(s.type, (types.get(s.type) || 0) + 1);
+      s.sources.forEach(id => uses.set(id, (uses.get(id) || 0) + 1));
+    });
+    e.unassigned_sources.forEach(id => uses.set(id, (uses.get(id) || 0) + 1));
+  });
+  S.tags = Array.from(tags.values()).sort((a, b) => a.localeCompare(b));
+  S.types = Array.from(types.entries()).sort((a, b) => b[1] - a[1]).map(t => t[0]);
+  S.sourceUses = uses;
+  $('rcount').textContent = S.entries.length.toLocaleString() + ' entries';
+  const n = S.entries.filter(toCheck).length;
+  $('check-btn').textContent = 'To check' + (n ? ' (' + n.toLocaleString() + ')' : '');
+  renderAlpha();
+}
+
+function renderAlpha() {
+  const letters = Array.from(new Set(S.entries.map(e => getL(e.headword)))).sort((a, b) => (a === '#') - (b === '#') || a.localeCompare(b));
+  $('alpha').innerHTML = letters.map(l => '<button class="abtn' + (S.view === 'dict' && S.letter === l ? ' active' : '') + '" data-l="' + l + '">' + l + '</button>').join('');
+}
+$('alpha').addEventListener('click', ev => {
+  const l = ev.target.dataset.l;
+  if (!l) return;
+  S.view = 'dict'; S.letter = l; S.limit = LETTER_STEP;
+  $('search').value = '';
+  renderAlpha(); renderResults();
+});
+
+
+function search(q, exclude) {
+  const m = q.trim().match(/^#?(\d+)$/);
+  if (m) { const e = S.byId.get(Number(m[1])); return e ? [e] : []; }
+  const n = norm(q);
+  if (!n) return [];
+  const scored = [];
+  for (const x of S.index) {
+    if (exclude && exclude.has(x.e.id)) continue;
+    let s = 0;
+    if (x.words.some(w => w === n)) s = 100;
+    else if (x.words.some(w => w.startsWith(n))) s = 80;
+    else if (x.words.some(w => w.includes(n))) s = 60;
+    else if (x.tags.includes(n)) s = 50;
+    else if (x.short.includes(n)) s = 40;
+    else if (x.def.includes(n)) s = 20;
+    if (s) scored.push([s, x.e]);
+  }
+  scored.sort((a, b) => b[0] - a[0] || norm(a[1].headword).localeCompare(norm(b[1].headword)));
+  return scored.map(p => p[1]);
+}
+
+// ---------------------------------------------------------------- results list
+const byWord = (a, b) => { const x = sortKey(a.headword), y = sortKey(b.headword); return x < y ? -1 : x > y ? 1 : a.id - b.id; };
+function renderResults(openId) {
+  if (S.view === 'history') return renderHistory();
+  if (S.view === 'comments') return renderCommentFeed();
+  if (S.view === 'check') return renderCheckList();
+  if (S.view === 'sources') return renderSourceManager();
+  const q = $('search').value;
+  const host = $('entries');
+  if (!q.trim() && S.letter) {
+    const list = S.entries.filter(e => getL(e.headword) === S.letter).sort(byWord);
+    host.innerHTML = '<div class="letter-div">' + esc(S.letter) + '</div>' +
+      list.slice(0, S.limit).map(e => entryCard(e, { open: e.id === openId })).join('') +
+      (list.length > S.limit ? '<div class="more">Showing ' + S.limit + ' of ' + list.length + ' entries. <button class="btn light" id="show-more">Show more</button></div>' : '');
+    return;
+  }
+  if (!q.trim()) {
+    host.innerHTML = '<div class="empty"><p style="color:var(--light);font-size:14px;">Search for a word or choose a letter to edit an entry, or add a new entry.<br>You can also search by entry number, for example #205.</p></div>';
+    return;
+  }
+  const found = search(q);
+  if (!found.length) { host.innerHTML = '<div class="empty"><div class="big">?</div><p>No entries found for <strong>' + esc(q) + '</strong></p></div>'; return; }
+  host.innerHTML = found.slice(0, MAX_RESULTS).map(e => entryCard(e, { open: e.id === openId || found.length === 1 })).join('') +
+    (found.length > MAX_RESULTS ? '<div class="more">Showing the first ' + MAX_RESULTS + ' of ' + found.length + ' matches. Type more to narrow it down.</div>' : '');
+}
+
+function setView(view) {
+  if (S.edit && S.edit.dirty && !confirm('Leave the editor without saving your changes?')) return false;
+  if (S.edit) closeEditor();
+  S.view = view; S.letter = null; $('search').value = '';
+  renderAlpha();
+  return true;
+}
+
+function openEntry(id) {
+  const e = S.byId.get(id);
+  if (!e) return;
+  S.view = 'dict'; S.letter = null; renderAlpha();
+  $('search').value = '#' + id;
+  renderResults(id);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('entries').addEventListener('click', ev => {
+  const t = ev.target;
+  if (t.id === 'show-more') { S.limit += LETTER_STEP; renderResults(); return; }
+  if (t.id === 'history-back' || t.id === 'comments-back' || t.id === 'view-back') { S.view = 'dict'; renderAlpha(); renderResults(); return; }
+  if (t.id === 'history-more') return loadHistoryPage();
+  if (t.dataset.details) return showDetails(t.dataset.details, t);
+  if (t.dataset.postComment) return postComment(Number(t.dataset.postComment), t);
+  if (t.dataset.cmEdit) { S.commentEdit = t.dataset.cmEdit; return refreshCard(Number(t.dataset.entry)); }
+  if (t.dataset.cmCancel) { S.commentEdit = null; return refreshCard(Number(t.dataset.entry)); }
+  if (t.dataset.cmSave) return saveCommentEdit(t.dataset.cmSave, Number(t.dataset.entry), t);
+  if (t.dataset.cmDelete) return deleteComment(t.dataset.cmDelete, Number(t.dataset.entry));
+  if (t.dataset.srcEdit) { S.sourceEdit = t.dataset.srcEdit; return renderSourceManager(); }
+  if (t.dataset.srcCancel) { S.sourceEdit = null; return renderSourceManager(); }
+  if (t.dataset.srcSave) return saveSource(t.dataset.srcSave, t);
+  if (t.id === 'src-add-new') { S.sourceEdit = '__new'; return renderSourceManager(); }
+  if (t.dataset.edit) return startEdit(Number(t.dataset.edit));
+  if (t.dataset.delete) return confirmDelete(Number(t.dataset.delete));
+  if (t.dataset.spelling) return startSpelling(Number(t.dataset.spelling));
+  const link = t.closest('[data-open]');
+  if (link) return openEntry(Number(link.dataset.open));
+  const card = t.closest('.entry');
+  if (card && !t.closest('.entry-body') && !t.closest('.sense-body')) card.classList.toggle('open');
+});
+let searchTimer;
+$('search').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    S.view = 'dict';
+    if ($('search').value.trim()) S.letter = null;
+    renderAlpha(); renderResults();
+  }, 150);
+});
+
+// ---------------------------------------------------------------- sources to check
+// Entries whose sources need attention: possibly copied from a related
+// spelling, or not yet assigned to a definition.
+function renderCheckList() {
+  const list = S.entries.filter(toCheck).sort(byWord);
+  $('entries').innerHTML = '<div class="hist-head"><h2>Sources to check</h2><button class="btn light" id="view-back">Back to dictionary</button></div>' +
+    '<p class="view-intro">Entries whose sources may have been copied from a related spelling, or that have sources not yet assigned to a definition. Open one with Edit, sort out its sources, and tick <strong>Sources checked</strong>. ' +
+    list.length.toLocaleString() + ' left.</p>' +
+    (list.length ? list.slice(0, S.limit).map(e => entryCard(e)).join('') +
+      (list.length > S.limit ? '<div class="more"><button class="btn light" id="show-more">Show more</button></div>' : '')
+      : '<div class="empty"><p>Nothing left to check.</p></div>');
+}
+$('check-btn').onclick = () => { if (setView('check')) { S.limit = LETTER_STEP; renderResults(); } };
+
+// ---------------------------------------------------------------- managing sources
+function sourceForm(src) {
+  return '<div class="src-form"><div class="field"><label>Short name</label><div class="help">Shown on the pill, e.g. Shand 1894.</div><input type="text" id="sf-short" value="' + esc(src.short) + '"></div>' +
+    '<div class="field"><label>Full citation</label><textarea id="sf-citation" rows="3">' + esc(src.citation) + '</textarea></div>' +
+    '<label class="check"><input type="checkbox" id="sf-quick"' + (src.quick ? ' checked' : '') + '> Show as a quick-add button</label>' +
+    '<p style="margin-top:10px"><button class="btn" data-src-save="' + esc(src.id || '__new') + '">Save</button> <button class="btn light" data-src-cancel="1">Cancel</button></p></div>';
+}
+function renderSourceManager() {
+  const list = S.sources.slice().sort((a, b) => (b.quick - a.quick) || a.short.localeCompare(b.short));
+  $('entries').innerHTML = '<div class="hist-head"><h2>Sources</h2><button class="btn light" id="src-add-new">+ New source</button><button class="btn light" id="view-back">Back to dictionary</button></div>' +
+    '<p class="view-intro">Each source is written out once here. Correcting a citation corrects it in every entry that uses it.</p>' +
+    (S.sourceEdit === '__new' ? '<div class="hist">' + sourceForm({ short: '', citation: '', quick: false }) + '</div>' : '') +
+    list.map(s => '<div class="hist">' + (S.sourceEdit === s.id ? sourceForm(s) :
+      '<div class="hist-top"><b>' + esc(s.short) + '</b>' + (s.quick ? '<span class="pill quick-mark">quick button</span>' : '') +
+      '<span class="when">Used ' + (S.sourceUses.get(s.id) || 0).toLocaleString() + ' times</span></div>' +
+      '<div class="cm-text" style="font-size:13px;color:var(--mid)">' + esc(s.citation) + '</div>' +
+      '<div class="hist-actions"><button class="link-btn" data-src-edit="' + esc(s.id) + '">Edit</button></div>') + '</div>').join('');
+}
+function newSourceId(short) {
+  let base = norm(short).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'source';
+  let id = base, n = 2;
+  while (S.sourceById.has(id)) id = base + '-' + (n++);
+  return id;
+}
+async function saveSource(id, button) {
+  const short = $('sf-short').value.trim(), citation = $('sf-citation').value.trim(), quick = $('sf-quick').checked;
+  if (!short || !citation) { notice('bad', 'Please fill in both the short name and the full citation.'); return; }
+  const src = { id: id === '__new' ? newSourceId(short) : id, short, citation, quick };
+  button.disabled = true;
+  try {
+    await save([{ type: 'source', source: src }], (id === '__new' ? 'Add source "' : 'Edit source "') + short + '"');
+    S.sourceEdit = null; renderSourceManager();
+    notice('good', 'Source saved.');
+  } catch (e) {
+    button.disabled = false;
+    if (e.status === 401) return signInAgain(null);
+    notice('bad', explainError(e), true);
+  }
+}
+$('sources-btn').onclick = () => { if (setView('sources')) { S.sourceEdit = null; renderResults(); } };
+
+// ---------------------------------------------------------------- editor
+const blankSense = id => ({ id, type: '', meaning: '', short: '', notes: '', examples: [], sources: [], see_also: [] });
+function blankEntry() {
+  return { id: NEW_ID, headword: '', senses: [blankSense(1)], cognate: '', tags: [], unassigned_sources: [], check_sources: false };
+}
+function orderedSense(s) { const o = {}; SENSE_ORDER.forEach(k => { o[k] = s[k]; }); return o; }
+function ordered(e) { const o = {}; ENTRY_ORDER.forEach(k => { o[k] = e[k]; }); o.senses = e.senses.map(orderedSense); return o; }
+const nextSenseId = e => e.senses.reduce((m, s) => Math.max(m, s.id), 0) + 1;
+
+function startEdit(id, draft) {
+  if (S.edit && S.edit.dirty && !confirm('Discard the changes you have not saved?')) return;
+  const original = id === NEW_ID ? null : S.byId.get(id);
+  if (id !== NEW_ID && !original) return;
+  const working = draft ? clone(draft) : (original ? clone(original) : blankEntry());
+  S.edit = { original, entry: working, newSources: new Map(), dirty: !!draft, saving: false };
+  renderEditor();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => { const h = $('f-headword'); if (h && !original) h.focus(); }, 50);
+}
+// A new entry for another spelling of an existing word: starts as a copy,
+// with each definition linked to the same definition of the original.
+function startSpelling(id) {
+  const e = S.byId.get(id);
+  if (!e) return;
+  const copy = clone(e);
+  copy.id = NEW_ID; copy.headword = ''; copy.check_sources = false;
+  copy.senses.forEach(s => { s.see_also = [refOf(e.id, s.id)].concat(s.see_also); });
+  startEdit(NEW_ID, copy);
+  S.edit.dirty = false;
+  setTimeout(() => { const h = $('f-headword'); if (h) h.focus(); }, 60);
+}
+function closeEditor() { S.edit = null; $('editor-host').innerHTML = ''; S.lastField = null; }
+
+function exampleHTML(ex, si, i) {
+  const extra = ex.intro || ex.raw;
+  const f = (k, label, help) => '<div class="field"><label>' + label + '</label>' + (help ? '<div class="help">' + help + '</div>' : '') +
+    '<input type="text" data-s="' + si + '" data-ex="' + i + '" data-exf="' + k + '" value="' + esc(ex[k]) + '"></div>';
+  return '<div class="ex-edit"><div class="ex-head">Example ' + (i + 1) +
+    '<button class="link-btn bad" data-s="' + si + '" data-remove-ex="' + i + '">Remove</button></div>' +
+    f('moriori', 'Moriori') + f('english', 'English') + f('maori', 'Māori') +
+    '<div class="' + (extra ? '' : 'hidden ') + 'ex-extra">' +
+      f('intro', 'Introduction', 'A note shown above the example, such as where it comes from.') +
+      f('raw', 'Unsplit text', 'Only for an example that cannot be split into Moriori and English.') +
+    '</div>' + (extra ? '' : '<p style="margin:-2px 0 10px"><button class="link-btn" data-show-extra="1">More fields</button></p>') + '</div>';
+}
+function pillEdit(id, attrs) {
+  return '<span class="chip src-chip" title="' + esc((S.sourceById.get(id) || {}).citation || '') + '">' + esc(sourceLabel(id)) +
+    '<button type="button" title="Remove" ' + attrs + '>&times;</button></span>';
+}
+function quickButtons(si) {
+  const quick = S.sources.filter(s => s.quick).sort((a, b) => (S.sourceUses.get(b.id) || 0) - (S.sourceUses.get(a.id) || 0));
+  return '<div class="quick">' + quick.map(s => '<button type="button" class="qbtn" data-s="' + si + '" data-quick="' + esc(s.id) + '">+ ' + esc(s.short) + '</button>').join('') + '</div>';
+}
+function senseEditHTML(s, i, n) {
+  const e = S.edit.entry;
+  const links = s.see_also.map(r => {
+    const l = senseByRef(r, e);
+    const label = l ? mainWord(l.entry) + (l.entry.senses.length > 1 ? ' ' + (l.index + 1) : '') : r;
+    return '<span class="chip">' + esc(label) + (l && l.sense.short ? ' <small>' + esc(l.sense.short) + '</small>' : '') +
+      '<button type="button" title="Remove link" data-s="' + i + '" data-unlink="' + esc(r) + '">&times;</button></span>';
+  }).join('') || '<span class="none">No links yet</span>';
+  return '<div class="sense-edit">' +
+    '<div class="sense-head"><span>Definition ' + (i + 1) + '</span><span class="sense-tools">' +
+      (i > 0 ? '<button type="button" class="link-btn" data-s="' + i + '" data-move="-1">Move up</button>' : '') +
+      (i < n - 1 ? '<button type="button" class="link-btn" data-s="' + i + '" data-move="1">Move down</button>' : '') +
+      (n > 1 ? '<button type="button" class="link-btn bad" data-s="' + i + '" data-remove-sense="1">Remove</button>' : '') + '</span></div>' +
+    '<div class="row2"><div class="field"><label>Word type</label><input type="text" list="type-list" data-s="' + i + '" data-sf="type" value="' + esc(s.type) + '" placeholder="e.g. noun"></div>' +
+    '<div class="field"><label>Short meaning</label><input type="text" data-s="' + i + '" data-sf="short" value="' + esc(s.short) + '" placeholder="a word or two"></div></div>' +
+    '<div class="field"><label>Meaning</label><textarea rows="2" data-s="' + i + '" data-sf="meaning">' + esc(s.meaning) + '</textarea></div>' +
+    '<div class="field"><label>Notes</label><textarea rows="2" data-s="' + i + '" data-sf="notes">' + esc(s.notes) + '</textarea></div>' +
+    '<div class="field"><label>Examples</label>' + s.examples.map((x, k) => exampleHTML(x, i, k)).join('') +
+      '<button class="btn light" type="button" data-s="' + i + '" data-add-ex="1">+ Add example</button></div>' +
+    '<div class="field"><label>Sources</label><div class="chips">' + (s.sources.map(id => pillEdit(id, 'data-s="' + i + '" data-src-remove="' + esc(id) + '"')).join('') || '<span class="none">No sources yet</span>') + '</div>' +
+      quickButtons(i) +
+      '<div class="picker"><input type="text" id="src-in-' + i + '" data-s="' + i + '" data-picker="src" placeholder="Search other sources…" autocomplete="off"><div class="suggest hidden" id="src-sug-' + i + '"></div></div>' +
+      '<p style="margin-top:6px"><button class="link-btn" type="button" data-s="' + i + '" data-new-source="1">+ New source</button></p></div>' +
+    '<div class="field"><label>See also</label><div class="help">Link this definition to a definition of another word. Links work both ways.</div><div class="chips">' + links + '</div>' +
+      '<div class="picker"><input type="text" id="sa-in-' + i + '" data-s="' + i + '" data-picker="sa" placeholder="Search for a word to link…" autocomplete="off"><div class="suggest hidden" id="sa-sug-' + i + '"></div></div></div>' +
+    '</div>';
+}
+
+function renderEditor() {
+  const ed = S.edit, e = ed.entry;
+  const isNew = !ed.original;
+  const n = e.senses.length;
+  const unassigned = e.unassigned_sources.length ? '<div class="field unassigned"><label>Sources not yet assigned to a definition</label>' +
+    '<div class="help">Move each source to the definition it belongs to, or remove it if it doesn\'t apply.</div>' +
+    e.unassigned_sources.map(id => '<div class="ua-row">' + pillEdit(id, 'data-ua-remove="' + esc(id) + '"') +
+      '<span class="ua-move">Move to: ' + e.senses.map((s, k) => '<button type="button" class="qbtn" data-ua="' + esc(id) + '" data-to="' + k + '">' + (k + 1) + '</button>').join('') + '</span></div>').join('') +
+    '</div>' : '';
+  const related = e.check_sources ? relatedSourcesHTML(e) : '';
+  $('editor-host').innerHTML =
+    '<div class="editor">' +
+    '<h2>' + (isNew ? 'New entry' : 'Editing ' + esc(mainWord(ed.original))) + '</h2>' +
+    '<div class="sub">' + (isNew ? 'It will get its entry number when saved.' : 'Entry #' + ed.original.id) + '</div>' +
+    '<div class="chars"><span>Insert:</span>' + CHARS.map(c => '<button type="button" data-char="' + c + '">' + c + '</button>').join('') + '</div>' +
+    ((ed.original && ed.original.check_sources) ? '<div class="flag">These sources may have been copied from a related spelling. Remove any that don\'t apply to this word, then tick <strong>Sources checked</strong>.' +
+      related + '<label class="check"><input type="checkbox" id="f-checked"' + (e.check_sources ? '' : ' checked') + '> Sources checked</label></div>' : '') +
+    '<div class="field"><label for="f-headword">Headword</label><div class="help">One spelling only. Other spellings are separate entries, linked under See also.</div>' +
+      '<input type="text" class="big" id="f-headword" data-f="headword" value="' + esc(e.headword) + '"><div class="warn" id="hw-warn"></div></div>' +
+    '<datalist id="type-list">' + S.types.map(t => '<option value="' + esc(t) + '">').join('') + '</datalist>' +
+    e.senses.map((s, i) => senseEditHTML(s, i, n)).join('') +
+    '<p><button class="btn light" type="button" id="add-sense">+ Add definition</button></p>' +
+    unassigned +
+    '<div class="field"><label for="f-cognate">Polynesian equivalent(s)</label><textarea id="f-cognate" data-f="cognate" rows="2">' + esc(e.cognate) + '</textarea></div>' +
+    '<div class="field"><label>Tags</label><div class="help">Topics that help this word appear in searches, such as plant or fishing.</div>' +
+      '<div class="chips">' + (e.tags.map((t, i) => '<span class="chip tag">' + esc(t) + '<button type="button" title="Remove tag" data-untag="' + i + '">&times;</button></span>').join('') || '<span class="none">No tags yet</span>') + '</div>' +
+      '<div class="row"><input type="text" id="tag-input" list="tag-list" placeholder="Type a tag and press Enter" autocomplete="off"><button class="btn light" type="button" id="tag-add">Add</button></div>' +
+      '<datalist id="tag-list">' + S.tags.map(t => '<option value="' + esc(t) + '">').join('') + '</datalist></div>' +
+    '<div class="form-actions"><button class="btn" id="save-btn">Save</button><button class="btn light" id="cancel-btn">Cancel</button><span class="status" id="save-status"></span></div>' +
+    '<div class="preview-label">Preview</div><div id="preview"></div>' +
+    '</div>';
+  updatePreview();
+}
+// For entries whose sources may have been copied: the sources of the words
+// it links to, to compare against.
+function relatedSourcesHTML(e) {
+  const seen = new Set(), rows = [];
+  e.senses.forEach(s => s.see_also.forEach(r => {
+    const l = senseByRef(r); if (!l || seen.has(l.entry.id)) return;
+    seen.add(l.entry.id);
+    const ids = Array.from(new Set(l.entry.senses.flatMap(x => x.sources).concat(l.entry.unassigned_sources)));
+    if (ids.length) rows.push('<div class="rel-src"><b>' + esc(mainWord(l.entry)) + '</b> ' + sourcePills(ids) + '</div>');
+  }));
+  return rows.length ? '<div class="rel-srcs"><div class="help" style="margin-top:8px">Sources on linked words, for comparison:</div>' + rows.slice(0, 12).join('') + '</div>' : '';
+}
+
+function updatePreview() {
+  const e = S.edit.entry;
+  $('preview').innerHTML = entryCard(e, { open: true, preview: true, extra: e });
+  const word = norm(e.headword);
+  const dup = word ? S.entries.find(o => o.id !== e.id && norm(o.headword) === word) : null;
+  $('hw-warn').textContent = (e.headword || '').includes('/') ? 'Please enter one spelling only. Add other spellings as separate entries, linked under See also.' :
+    dup ? 'Note: entry #' + dup.id + ' has the same spelling. That is fine for words with more than one meaning.' : '';
+}
+function markDirty() { if (S.edit) { S.edit.dirty = true; updatePreview(); } }
+function rerender(focusId) {
+  const y = window.scrollY;
+  renderEditor(); S.edit.dirty = true;
+  window.scrollTo(0, y);
+  if (focusId && $(focusId)) $(focusId).focus();
+}
+
+const host = $('editor-host');
+host.addEventListener('focusin', ev => { if (ev.target.matches('input[type=text], textarea') && !ev.target.closest('.picker')) S.lastField = ev.target; });
+host.addEventListener('input', ev => {
+  const t = ev.target, e = S.edit && S.edit.entry;
+  if (!e) return;
+  const si = t.dataset.s !== undefined ? Number(t.dataset.s) : null;
+  if (t.dataset.f) { e[t.dataset.f] = t.value; markDirty(); }
+  else if (t.dataset.sf) { e.senses[si][t.dataset.sf] = t.value; markDirty(); }
+  else if (t.dataset.exf) { e.senses[si].examples[Number(t.dataset.ex)][t.dataset.exf] = t.value; markDirty(); }
+  else if (t.dataset.picker === 'src') showSourceSuggestions(si);
+  else if (t.dataset.picker === 'sa') showLinkSuggestions(si);
+});
+host.addEventListener('change', ev => {
+  if (ev.target.id === 'f-checked') { S.edit.entry.check_sources = !ev.target.checked; markDirty(); }
+});
+host.addEventListener('mousedown', ev => { if (ev.target.dataset.char !== undefined) ev.preventDefault(); });
+host.addEventListener('click', async ev => {
+  const t = ev.target, e = S.edit && S.edit.entry;
+  if (!e) return;
+  const si = t.dataset.s !== undefined ? Number(t.dataset.s) : null;
+  const sense = si !== null ? e.senses[si] : null;
+  if (t.dataset.char) return insertChar(t.dataset.char);
+  if (t.id === 'add-sense') { e.senses.push(blankSense(nextSenseId(e))); return rerender(); }
+  if (t.dataset.removeSense) {
+    const has = sense.meaning || sense.examples.length || sense.sources.length || sense.see_also.length;
+    if (has && !await dialog('Remove definition ' + (si + 1) + '?', 'Its meaning, examples, sources and links will be removed from this entry.', 'Remove', true)) return;
+    e.senses.splice(si, 1); return rerender();
+  }
+  if (t.dataset.move) { const j = si + Number(t.dataset.move); [e.senses[si], e.senses[j]] = [e.senses[j], e.senses[si]]; return rerender(); }
+  if (t.dataset.addEx) { sense.examples.push({ intro: '', moriori: '', english: '', maori: '', raw: '' }); return rerender(); }
+  if (t.dataset.removeEx !== undefined) { sense.examples.splice(Number(t.dataset.removeEx), 1); return rerender(); }
+  if (t.dataset.showExtra) { const box = t.closest('.ex-edit'); box.querySelector('.ex-extra').classList.remove('hidden'); t.parentNode.remove(); return; }
+  if (t.dataset.quick) { if (!sense.sources.includes(t.dataset.quick)) sense.sources.push(t.dataset.quick); return rerender(); }
+  if (t.dataset.srcRemove) { sense.sources = sense.sources.filter(x => x !== t.dataset.srcRemove); return rerender(); }
+  const srcPick = t.closest('[data-src-pick]');
+  if (srcPick) { const k = Number(srcPick.dataset.s); if (!e.senses[k].sources.includes(srcPick.dataset.srcPick)) e.senses[k].sources.push(srcPick.dataset.srcPick); return rerender('src-in-' + k); }
+  if (t.dataset.newSource) return newSourceFor(si);
+  if (t.dataset.unlink) { sense.see_also = sense.see_also.filter(r => r !== t.dataset.unlink); return rerender(); }
+  const linkPick = t.closest('[data-link-pick]');
+  if (linkPick) { const k = Number(linkPick.dataset.s); if (!e.senses[k].see_also.includes(linkPick.dataset.linkPick)) e.senses[k].see_also.push(linkPick.dataset.linkPick); return rerender('sa-in-' + k); }
+  if (t.dataset.ua) {
+    const to = e.senses[Number(t.dataset.to)];
+    if (!to.sources.includes(t.dataset.ua)) to.sources.push(t.dataset.ua);
+    e.unassigned_sources = e.unassigned_sources.filter(x => x !== t.dataset.ua);
+    return rerender();
+  }
+  if (t.dataset.uaRemove) { e.unassigned_sources = e.unassigned_sources.filter(x => x !== t.dataset.uaRemove); return rerender(); }
+  if (t.dataset.untag) { e.tags.splice(Number(t.dataset.untag), 1); return rerender(); }
+  if (t.id === 'tag-add') return addTag();
+  if (t.id === 'save-btn') return saveEdit();
+  if (t.id === 'cancel-btn') { if (!S.edit.dirty || confirm('Discard the changes you have not saved?')) closeEditor(); return; }
+});
+host.addEventListener('keydown', ev => {
+  const t = ev.target;
+  if (t.id === 'tag-input' && ev.key === 'Enter') { ev.preventDefault(); addTag(); return; }
+  if (t.dataset.picker && ev.key === 'Enter') {
+    ev.preventDefault();
+    const box = $((t.dataset.picker === 'src' ? 'src-sug-' : 'sa-sug-') + t.dataset.s);
+    const first = box && box.querySelector('[data-src-pick],[data-link-pick]');
+    if (first) first.click();
+  }
+  if (t.dataset.picker && ev.key === 'Escape') t.nextElementSibling.classList.add('hidden');
+});
+document.addEventListener('click', ev => {
+  if (ev.target.closest('.picker')) return;
+  document.querySelectorAll('.suggest').forEach(s => s.classList.add('hidden'));
+});
+
+function insertChar(c) {
+  const f = S.lastField;
+  if (!f || !document.body.contains(f)) return;
+  f.focus();
+  f.setRangeText(c, f.selectionStart, f.selectionEnd, 'end');
+  f.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+function showSourceSuggestions(si) {
+  const box = $('src-sug-' + si), words = norm($('src-in-' + si).value).split(/\s+/).filter(Boolean);
+  const have = new Set(S.edit.entry.senses[si].sources);
+  const found = words.length ? S.sources.filter(s => !have.has(s.id) && words.every(w => norm(s.short + ' ' + s.citation).includes(w)))
+    .sort((a, b) => (S.sourceUses.get(b.id) || 0) - (S.sourceUses.get(a.id) || 0)).slice(0, 8) : [];
+  if (!found.length) { box.classList.add('hidden'); return; }
+  box.innerHTML = found.map(s => '<div class="src-sug" data-s="' + si + '" data-src-pick="' + esc(s.id) + '"><b>' + esc(s.short) + '</b><small>' +
+    esc(s.citation.length > 140 ? s.citation.slice(0, 140) + '…' : s.citation) + '</small></div>').join('');
+  box.classList.remove('hidden');
+}
+function showLinkSuggestions(si) {
+  const e = S.edit.entry, box = $('sa-sug-' + si), q = $('sa-in-' + si).value;
+  const have = new Set(e.senses[si].see_also);
+  const found = q.trim() ? search(q, new Set([e.id])).slice(0, 6) : [];
+  const rows = [];
+  found.forEach(o => o.senses.forEach((s, k) => {
+    const r = refOf(o.id, s.id);
+    if (have.has(r)) return;
+    rows.push('<div data-s="' + si + '" data-link-pick="' + r + '"><b>' + esc(mainWord(o)) + (o.senses.length > 1 ? ' ' + (k + 1) : '') + '</b> <small>' +
+      esc(s.short || '') + (s.meaning ? ' · ' + esc(s.meaning.slice(0, 60)) : '') + ' · #' + o.id + '</small></div>');
+  }));
+  if (!rows.length) { box.classList.add('hidden'); return; }
+  box.innerHTML = rows.slice(0, 12).join('');
+  box.classList.remove('hidden');
+}
+
+// A source not yet on the master list: added there when the entry is saved.
+function newSourceFor(si) {
+  const o = document.createElement('div');
+  o.className = 'overlay';
+  o.innerHTML = '<div class="box"><h3>New source</h3>' +
+    '<div class="field"><label>Short name</label><div class="help">Shown on the pill, e.g. Shand 1894.</div><input type="text" id="ns-short"></div>' +
+    '<div class="field"><label>Full citation</label><textarea id="ns-citation" rows="3"></textarea></div>' +
+    '<div class="btns"><button class="btn light" data-a="0">Cancel</button><button class="btn" data-a="1">Add</button></div></div>';
+  document.body.appendChild(o);
+  $('ns-short').focus();
+  o.addEventListener('click', ev => {
+    const a = ev.target.dataset.a;
+    if (a === undefined) return;
+    if (a === '1') {
+      const short = $('ns-short').value.trim(), citation = $('ns-citation').value.trim();
+      if (!short || !citation) return;
+      const src = { id: newSourceId(short), short, citation, quick: false };
+      S.sourceById.set(src.id, src);
+      S.edit.newSources.set(src.id, src);
+      S.edit.entry.senses[si].sources.push(src.id);
+      rerender();
+    }
+    o.remove();
+  });
+}
+
+async function addTag() {
+  const input = $('tag-input');
+  let t = input.value.trim().replace(/\s+/g, ' ');
+  if (!t) return;
+  const e = S.edit.entry;
+  const existing = S.tags.find(x => x.toLowerCase() === t.toLowerCase()) || e.tags.find(x => x.toLowerCase() === t.toLowerCase());
+  if (existing) t = existing;
+  else if (!await dialog('Create a new tag?', '<strong>' + esc(t) + '</strong> is not used anywhere yet. Check it is not a different spelling of an existing tag.', 'Create tag')) return;
+  if (!e.tags.some(x => x.toLowerCase() === t.toLowerCase())) e.tags.push(t);
+  rerender('tag-input');
+}
+
+function cleanEntry(e) {
+  const out = ordered(e);
+  out.headword = (out.headword || '').trim();
+  out.check_sources = !!out.check_sources;
+  out.senses.forEach(s => {
+    ['type', 'short'].forEach(k => { s[k] = (s[k] || '').trim(); });
+    s.examples = s.examples.filter(x => x.intro || x.moriori || x.english || x.maori || x.raw);
+  });
+  return out;
+}
+
+async function saveEdit() {
+  const ed = S.edit;
+  if (ed.saving) return;
+  const entry = cleanEntry(ed.entry);
+  if (!entry.headword) { $('save-status').textContent = 'Please enter a headword.'; $('f-headword').focus(); return; }
+  if (entry.headword.includes('/')) { $('save-status').textContent = 'Please enter one spelling only.'; $('f-headword').focus(); return; }
+  const before = ed.original;
+  const self = before ? before.id : NEW_ID;
+  let ops, message;
+  if (!before) {
+    ops = [{ type: 'new', entry }];
+    message = 'Add "' + entry.headword + '" (#{id})';
+  } else {
+    if (same(before, entry) && !ed.newSources.size) { closeEditor(); return; }
+    ops = [{ type: 'put', id: before.id, before, after: entry }];
+    message = 'Edit "' + before.headword + '" (#' + before.id + ')';
+  }
+  // Sources created while editing go onto the master list first.
+  const used = new Set(entry.senses.flatMap(s => s.sources));
+  ed.newSources.forEach(src => { if (used.has(src.id)) ops.unshift({ type: 'source', source: src }); });
+  // See also links are two-way: add or remove the return links.
+  const beforeSenses = new Map((before ? before.senses : []).map(s => [s.id, s]));
+  entry.senses.forEach(s => {
+    const was = beforeSenses.has(s.id) ? beforeSenses.get(s.id).see_also : [];
+    s.see_also.filter(r => !was.includes(r)).forEach(r => ops.push({ type: 'link', from: r, to: refOf(self, s.id) }));
+    was.filter(r => !s.see_also.includes(r)).forEach(r => ops.push({ type: 'unlink', from: r, to: refOf(self, s.id) }));
+  });
+  beforeSenses.forEach((s, sid) => {
+    if (!entry.senses.some(x => x.id === sid)) s.see_also.forEach(r => ops.push({ type: 'unlink', from: r, to: refOf(self, sid) }));
+  });
+  ed.saving = true;
+  $('save-btn').disabled = true;
+  $('save-status').textContent = 'Saving…';
+  try {
+    const r = await save(ops, message);
+    const id = before ? before.id : r.newId;
+    closeEditor();
+    notice('good', 'Saved <strong>' + esc(entry.headword) + '</strong>. It will appear on the public website after the nightly update (' + PUBLISH_TIME + ').' +
+      (r.othersChanged ? ' Other editors\' recent changes are now showing too.' : ''));
+    openEntry(id);
+  } catch (e) {
+    ed.saving = false;
+    if ($('save-btn')) { $('save-btn').disabled = false; $('save-status').textContent = ''; }
+    if (e.status === 401) return signInAgain({ id: before ? before.id : NEW_ID, entry: ed.entry });
+    if (e.conflict) { closeEditor(); renderResults(); }
+    notice('bad', explainError(e), true);
+  }
+}
+
+async function confirmDelete(id) {
+  const e = S.byId.get(id);
+  if (!e) return;
+  const linked = S.entries.filter(o => o.id !== id && o.senses.some(s => s.see_also.some(r => parseRef(r).id === id))).length;
+  const ok = await dialog('Delete ' + mainWord(e) + '?', 'This removes <strong>' + esc(e.headword) + '</strong> from the dictionary' +
+    (linked ? ' and from ' + linked + ' other ' + (linked === 1 ? 'entry that links' : 'entries that link') + ' to it' : '') +
+    '. It can be restored from GitHub\'s history if needed.', 'Delete', true);
+  if (!ok) return;
+  const n = notice('info', 'Deleting…', true);
+  try {
+    await save([{ type: 'delete', id, before: e }], 'Delete "' + e.headword + '" (#' + id + ')');
+    n.remove();
+    if (S.edit && S.edit.original && S.edit.original.id === id) closeEditor();
+    notice('good', 'Deleted <strong>' + esc(e.headword) + '</strong>. It will disappear from the public website after the nightly update (' + PUBLISH_TIME + ').');
+    renderResults();
+  } catch (err) {
+    n.remove();
+    if (err.status === 401) return signInAgain(null);
+    if (err.conflict) renderResults();
+    notice('bad', explainError(err), true);
+  }
+}
+
+$('new-entry').onclick = () => startEdit(NEW_ID);
+window.addEventListener('beforeunload', ev => { if (S.edit && S.edit.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
 
 // ---------------------------------------------------------------- GitHub
 async function gh(path, opt) {
@@ -366,9 +1043,14 @@ async function gh(path, opt) {
   const headers = { Authorization: 'Bearer ' + S.key,
                     Accept: opt.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' };
   if (opt.body) headers['Content-Type'] = 'application/json';
-  const res = await fetch('https://api.github.com' + path, {
-    method: opt.method || 'GET', headers, cache: 'no-store',
-    body: opt.body ? JSON.stringify(opt.body) : undefined });
+  let res;
+  try {
+    res = await fetch('https://api.github.com' + path, {
+      method: opt.method || 'GET', headers, cache: 'no-store',
+      body: opt.body ? JSON.stringify(opt.body) : undefined });
+  } catch (e) {
+    throw Object.assign(new Error('Could not reach GitHub (' + e.message + ')'), { network: true, step: (opt.method || 'GET') + ' ' + path.split('?')[0] });
+  }
   if (!res.ok) {
     let msg = '';
     try { msg = (await res.json()).message || ''; } catch (e) {}
@@ -397,13 +1079,14 @@ async function loadLatest() {
   const meta = await gh('/repos/' + S.repo + '/contents/' + DATA_FILE + '?ref=' + head);
   const text = await gh('/repos/' + S.repo + '/git/blobs/' + meta.sha, { raw: true });
   const data = JSON.parse(text);
-  if (!data || !Array.isArray(data.entries)) throw new Error(DATA_FILE + ' is not in the expected format.');
-  return { head, blobSha: meta.sha, entries: data.entries };
+  if (!data || !Array.isArray(data.entries) || !Array.isArray(data.sources)) throw new Error(DATA_FILE + ' is not in the expected format.');
+  return { head, blobSha: meta.sha, data: { sources: data.sources, entries: data.entries } };
 }
 
 // Saves a new version of the dictionary as one change ("commit") on GitHub.
-async function commitDictionary(entries, message, head) {
-  return commitFile(DATA_FILE, JSON.stringify({ entries }, null, 1), message, head);
+
+async function commitDictionary(data, message, head) {
+  return commitFile(DATA_FILE, JSON.stringify({ sources: data.sources, entries: data.entries }, null, 1), message, head);
 }
 async function commitFile(path, text, message, head) {
   const blob = await gh('/repos/' + S.repo + '/git/blobs', { method: 'POST', body: { content: text, encoding: 'utf-8' } });
@@ -416,212 +1099,6 @@ async function commitFile(path, text, message, head) {
     body: { sha: commit.sha, force: false } });
   return blob.sha;
 }
-
-// ---------------------------------------------------------------- changes
-// A change is a list of small operations. They are applied to the newest
-// dictionary at save time, so two editors working on different entries
-// never overwrite each other. If someone else changed the same entry in
-// the meantime, the save stops and says so instead of overwriting.
-function applyOps(list, ops) {
-  const map = new Map(list.map(e => [e.id, clone(e)]));
-  const conflicts = [];
-  let maxId = list.reduce((m, e) => Math.max(m, e.id), 0);
-  let newId = null;
-  const real = id => (id === NEW_ID ? newId : id);
-  for (const op of ops) {
-    if (op.type === 'new') {
-      newId = ++maxId;
-      const e = clone(op.entry); e.id = newId; map.set(newId, e);
-    } else if (op.type === 'put') {
-      if (!same(map.get(op.id), op.before)) conflicts.push(op.before.headword);
-      else {
-        map.set(op.id, clone(op.after));
-        // Its other spellings drop their old forms link back to it; See also takes over.
-        (op.before.forms || []).forEach(f => { const o = map.get(f); if (o && o.forms) { o.forms = o.forms.filter(x => x !== op.id); if (!o.see_also.includes(op.id)) o.see_also.push(op.id); } });
-      }
-    } else if (op.type === 'delete') {
-      if (!same(map.get(op.id), op.before)) conflicts.push(op.before.headword);
-      else map.delete(op.id);
-    } else if (op.type === 'mergeForms') {
-      for (const e of map.values()) {
-        if (!('forms' in e)) continue;
-        e.see_also = linksOf(e); delete e.forms;
-      }
-    } else if (op.type === 'link') {
-      const field = op.field || 'see_also';
-      const t = map.get(real(op.id)), target = real(op.target);
-      if (t && !t[field].includes(target)) t[field].push(target);
-    } else if (op.type === 'unlink') {
-      const field = op.field || 'see_also';
-      const t = map.get(real(op.id));
-      if (t) t[field] = t[field].filter(x => x !== real(op.target));
-    }
-  }
-  // Tidy link lists: no links to deleted entries, to itself, or twice.
-  for (const e of map.values()) {
-    if (Array.isArray(e.forms)) e.forms = e.forms.filter(id => map.has(id) && id !== e.id);
-    for (const field of Object.keys(LINK_NAMES)) {
-      const seen = new Set();
-      if (!(field in e)) continue;
-      e[field] = e[field].map(real).filter(id => {
-        if (id === e.id || !map.has(id) || seen.has(id)) return false;
-        seen.add(id); return true;
-      });
-    }
-  }
-  return { list: Array.from(map.values()), conflicts, newId };
-}
-
-function checkEntries(list) {
-  const problems = [];
-  const ids = new Set();
-  for (const e of list) {
-    if (!mainWord(e)) problems.push('An entry has no headword.');
-    if ((e.headword || '').includes('/')) problems.push('A headword contains "/". Each spelling should be its own entry.');
-    if (ids.has(e.id)) problems.push('Id ' + e.id + ' is used twice.');
-    ids.add(e.id);
-  }
-  if (list.length < 3100) problems.push('The dictionary would have fewer than 3,100 entries.');
-  return problems;
-}
-
-async function save(ops, message) {
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    const latest = await loadLatest();
-    const othersChanged = latest.blobSha !== S.blobSha;
-    const base = othersChanged ? latest.entries : S.entries;
-    const result = applyOps(base, ops);
-    if (result.conflicts.length) {
-      setData(latest.entries, latest.blobSha);
-      throw Object.assign(new Error('conflict'), { conflict: result.conflicts });
-    }
-    const problems = checkEntries(result.list);
-    if (problems.length) throw new Error(problems.join(' '));
-    message = message.replace('{id}', result.newId);
-    try {
-      const blobSha = await commitDictionary(result.list, SKIP + message + '\n\nEdited by ' + S.user.login + ' in the moriori.org admin page.', latest.head);
-      setData(result.list, blobSha);
-      checkPublished();
-      return Object.assign(result, { othersChanged });
-    } catch (e) {
-      if (e.status === 422 && attempt < 3) continue;   // someone saved at the same moment: try again
-      throw e;
-    }
-  }
-}
-
-// ---------------------------------------------------------------- data and search
-const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘'ʼ`]/g, '').toLowerCase().trim();
-
-function setData(entries, blobSha) {
-  S.entries = entries;
-  S.blobSha = blobSha;
-  S.byId = new Map(entries.map(e => [e.id, e]));
-  S.index = entries.map(e => ({ e, words: [norm(e.headword)], short: norm(e.short),
-    def: norm(e.definition), tags: (e.tags || []).map(norm) }));
-  const tags = new Map();
-  entries.forEach(e => (e.tags || []).forEach(t => { if (!tags.has(t.toLowerCase())) tags.set(t.toLowerCase(), t); }));
-  S.tags = Array.from(tags.values()).sort((a, b) => a.localeCompare(b));
-  $('rcount').textContent = entries.length.toLocaleString() + ' entries';
-  renderAlpha();
-}
-
-function renderAlpha() {
-  const letters = Array.from(new Set(S.entries.map(e => getL(e.headword)))).sort((a, b) => (a === '#') - (b === '#') || a.localeCompare(b));
-  $('alpha').innerHTML = letters.map(l => '<button class="abtn' + (S.view === 'dict' && S.letter === l ? ' active' : '') + '" data-l="' + l + '">' + l + '</button>').join('');
-}
-$('alpha').addEventListener('click', ev => {
-  const l = ev.target.dataset.l;
-  if (!l) return;
-  S.view = 'dict'; S.letter = l; S.limit = LETTER_STEP;
-  $('search').value = '';
-  renderAlpha(); renderResults();
-});
-
-function search(q, exclude) {
-  const m = q.trim().match(/^#?(\d+)$/);
-  if (m) { const e = S.byId.get(Number(m[1])); return e ? [e] : []; }
-  const n = norm(q);
-  if (!n) return [];
-  const scored = [];
-  for (const x of S.index) {
-    if (exclude && exclude.has(x.e.id)) continue;
-    let s = 0;
-    if (x.words.some(w => w === n)) s = 100;
-    else if (x.words.some(w => w.startsWith(n))) s = 80;
-    else if (x.words.some(w => w.includes(n))) s = 60;
-    else if (x.tags.includes(n)) s = 50;
-    else if (x.short.includes(n)) s = 40;
-    else if (x.def.includes(n)) s = 20;
-    if (s) scored.push([s, x.e]);
-  }
-  scored.sort((a, b) => b[0] - a[0] || norm(a[1].headword).localeCompare(norm(b[1].headword)));
-  return scored.map(p => p[1]);
-}
-
-// ---------------------------------------------------------------- results list
-function renderResults(openId) {
-  if (S.view === 'history') return renderHistory();
-  if (S.view === 'comments') return renderCommentFeed();
-  const q = $('search').value;
-  const host = $('entries');
-  if (!q.trim() && S.letter) {
-    const list = S.entries.filter(e => getL(e.headword) === S.letter)
-      .sort((a, b) => { const x = sortKey(a.headword), y = sortKey(b.headword); return x < y ? -1 : x > y ? 1 : a.id - b.id; });
-    host.innerHTML = '<div class="letter-div">' + esc(S.letter) + '</div>' +
-      list.slice(0, S.limit).map(e => entryCard(e, { open: e.id === openId })).join('') +
-      (list.length > S.limit ? '<div class="more">Showing ' + S.limit + ' of ' + list.length + ' entries. <button class="btn light" id="show-more">Show more</button></div>' : '');
-    return;
-  }
-  if (!q.trim()) {
-    host.innerHTML = '<div class="empty"><p style="color:var(--light);font-size:14px;">Search for a word or choose a letter to edit an entry, or add a new entry.<br>You can also search by entry number, for example #205.</p></div>';
-    return;
-  }
-  const found = search(q);
-  if (!found.length) { host.innerHTML = '<div class="empty"><div class="big">?</div><p>No entries found for <strong>' + esc(q) + '</strong></p></div>'; return; }
-  host.innerHTML = found.slice(0, MAX_RESULTS).map(e => entryCard(e, { open: e.id === openId || found.length === 1 })).join('') +
-    (found.length > MAX_RESULTS ? '<div class="more">Showing the first ' + MAX_RESULTS + ' of ' + found.length + ' matches. Type more to narrow it down.</div>' : '');
-}
-
-function openEntry(id) {
-  const e = S.byId.get(id);
-  if (!e) return;
-  S.view = 'dict'; S.letter = null; renderAlpha();
-  $('search').value = '#' + id;
-  renderResults(id);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-$('entries').addEventListener('click', ev => {
-  const t = ev.target;
-  if (t.id === 'show-more') { S.limit += LETTER_STEP; renderResults(); return; }
-  if (t.id === 'history-back') { S.view = 'dict'; renderAlpha(); renderResults(); return; }
-  if (t.id === 'history-more') return loadHistoryPage();
-  if (t.dataset.details) return showDetails(t.dataset.details, t);
-  if (t.dataset.postComment) return postComment(Number(t.dataset.postComment), t);
-  if (t.dataset.cmEdit) { S.commentEdit = t.dataset.cmEdit; return refreshCard(Number(t.dataset.entry)); }
-  if (t.dataset.cmCancel) { S.commentEdit = null; return refreshCard(Number(t.dataset.entry)); }
-  if (t.dataset.cmSave) return saveCommentEdit(t.dataset.cmSave, Number(t.dataset.entry), t);
-  if (t.dataset.cmDelete) return deleteComment(t.dataset.cmDelete, Number(t.dataset.entry));
-  if (t.id === 'comments-back') { S.view = 'dict'; renderAlpha(); renderResults(); return; }
-  if (t.dataset.edit) return startEdit(Number(t.dataset.edit));
-  if (t.dataset.delete) return confirmDelete(Number(t.dataset.delete));
-  if (t.dataset.spelling) return startSpelling(Number(t.dataset.spelling));
-  const link = t.closest('[data-open]');
-  if (link) return openEntry(Number(link.dataset.open));
-  const card = t.closest('.entry');
-  if (card && !t.closest('.entry-body')) card.classList.toggle('open');
-});
-let searchTimer;
-$('search').addEventListener('input', () => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => {
-    S.view = 'dict';
-    if ($('search').value.trim()) S.letter = null;
-    renderAlpha(); renderResults();
-  }, 150);
-});
-
 // ---------------------------------------------------------------- publishing status
 // The public site records which version of the dictionary it shows
 // (version.json). If the saved dictionary is newer, say when it goes live.
@@ -632,32 +1109,6 @@ async function checkPublished() {
   $('pending').innerHTML = waiting ? '<div class="notice info">Saved changes are waiting to be published. They will go live on the public website in the nightly update (' + PUBLISH_TIME + ').</div>' : '';
 }
 
-// ---------------------------------------------------------------- one-time change: Other forms into See also
-function offerFormsMerge() {
-  const n = S.entries.filter(e => 'forms' in e).length;
-  const box = $('merge-forms');
-  if (!n) { if (box) box.remove(); return; }
-  if (box) return;
-  const div = document.createElement('div');
-  div.id = 'merge-forms'; div.className = 'notice info';
-  div.innerHTML = 'Other spellings are still listed separately on ' + n.toLocaleString() + ' entries. ' +
-    '<button class="btn" id="merge-forms-btn">Move Other forms to See also</button>';
-  $('pending').after(div);
-  $('merge-forms-btn').onclick = async ev => {
-    if (!await dialog('Move Other forms to See also?', 'Every entry\'s other spellings will be added to the start of its See also list, and the separate Other forms lists removed. Comments and all other changes are kept. This is done once, as a single change that appears in History.', 'Move them')) return;
-    ev.target.disabled = true; ev.target.textContent = 'Moving…';
-    try {
-      await save([{ type: 'mergeForms' }], 'Move Other forms into See also');
-      div.remove();
-      notice('good', 'Done. Other spellings are now listed under See also. The public site will update in the nightly update (' + PUBLISH_TIME + ').');
-      renderResults();
-    } catch (e) {
-      ev.target.disabled = false; ev.target.textContent = 'Move Other forms to See also';
-      if (e.status === 401) return signInAgain(null);
-      notice('bad', explainError(e), true);
-    }
-  };
-}
 
 // ---------------------------------------------------------------- notices and dialogs
 function notice(kind, html, keep) {
@@ -685,7 +1136,7 @@ function explainError(e) {
   if (e.conflict) return 'Someone else changed <strong>' + esc(e.conflict.join(', ')) + '</strong> while you were working, so your change was not saved. Their version is now showing. Please make your change again.';
   if (e.status === 401) return 'Your sign-in has expired.';
   if (e.status === 403 || e.status === 404) return 'GitHub would not allow this change. Your account may not have editing access.';
-  if (e instanceof TypeError) return 'Could not reach GitHub. Check your internet connection and try again.';
+  if (e.network) return 'Could not reach GitHub. Check your internet connection and try again. <small style="opacity:.7">(Details: ' + esc(e.message) + ' at ' + esc(e.step) + ')</small>';
   return 'The change could not be saved: ' + esc(e.message);
 }
 function signInAgain(draft) {
@@ -695,265 +1146,6 @@ function signInAgain(draft) {
     '<button class="btn" onclick="location.href=\'/.netlify/functions/auth\'">Sign in again</button>', true);
 }
 
-// ---------------------------------------------------------------- editor
-function blankEntry() {
-  return { id: NEW_ID, headword: '', definition: '', short: '', cognate: '', notes: '', examples: [], source: '', see_also: [], tags: [] };
-}
-function ordered(e) { const o = {}; FIELD_ORDER.forEach(k => { o[k] = e[k]; }); return o; }
-
-function startEdit(id, draft) {
-  if (S.edit && S.edit.dirty && !confirm('Discard the changes you have not saved?')) return;
-  const original = id === NEW_ID ? null : S.byId.get(id);
-  if (id !== NEW_ID && !original) return;
-  const working = draft ? clone(draft) : (original ? clone(original) : blankEntry());
-  working.see_also = linksOf(working); delete working.forms;
-  S.edit = { original, entry: working, dirty: !!draft, saving: false };
-  renderEditor();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  setTimeout(() => { const h = $('f-headword'); if (h && !original) h.focus(); }, 50);
-}
-
-// A new entry for another spelling of an existing word: starts as a copy,
-// already linked to that word under See also.
-function startSpelling(id) {
-  const e = S.byId.get(id);
-  if (!e) return;
-  const copy = clone(e);
-  copy.id = NEW_ID; copy.headword = ''; copy.see_also = [e.id].concat(linksOf(e)); delete copy.forms;
-  startEdit(NEW_ID, copy);
-  S.edit.dirty = false;
-  setTimeout(() => { const h = $('f-headword'); if (h) h.focus(); }, 60);
-}
-
-function closeEditor() { S.edit = null; $('editor-host').innerHTML = ''; S.lastField = null; }
-
-function exampleHTML(ex, i) {
-  const extra = ex.intro || ex.raw;
-  return '<div class="ex-edit" data-ex="' + i + '"><div class="ex-head">Example ' + (i + 1) +
-    '<button class="link-btn bad" data-remove-ex="' + i + '">Remove</button></div>' +
-    '<div class="field"><label>Moriori</label><input type="text" data-exf="moriori" value="' + esc(ex.moriori) + '"></div>' +
-    '<div class="field"><label>English</label><input type="text" data-exf="english" value="' + esc(ex.english) + '"></div>' +
-    '<div class="field"><label>Māori</label><input type="text" data-exf="maori" value="' + esc(ex.maori) + '"></div>' +
-    '<div class="' + (extra ? '' : 'hidden ') + 'ex-extra">' +
-      '<div class="field"><label>Introduction</label><div class="help">A note shown above the example, such as where it comes from.</div><input type="text" data-exf="intro" value="' + esc(ex.intro) + '"></div>' +
-      '<div class="field"><label>Unsplit text</label><div class="help">Only for an example that cannot be split into Moriori and English. Shown when those boxes are empty.</div><input type="text" data-exf="raw" value="' + esc(ex.raw) + '"></div>' +
-    '</div>' +
-    (extra ? '' : '<p style="margin:-2px 0 10px"><button class="link-btn" data-show-extra="' + i + '">More fields</button></p>') +
-    '</div>';
-}
-
-function renderEditor() {
-  const ed = S.edit, e = ed.entry;
-  const isNew = !ed.original;
-  $('editor-host').innerHTML =
-    '<div class="editor">' +
-    '<h2>' + (isNew ? 'New entry' : 'Editing ' + esc(mainWord(ed.original))) + '</h2>' +
-    '<div class="sub">' + (isNew ? 'It will get its entry number when saved.' : 'Entry #' + ed.original.id) + '</div>' +
-    '<div class="chars"><span>Insert:</span>' + CHARS.map(c => '<button type="button" data-char="' + c + '">' + c + '</button>').join('') + '</div>' +
-    '<div class="field"><label for="f-headword">Headword</label><div class="help">One spelling only. Other spellings are separate entries, linked under See also.</div>' +
-      '<input type="text" class="big" id="f-headword" data-f="headword" value="' + esc(e.headword) + '"><div class="warn" id="hw-warn"></div></div>' +
-    '<div class="field"><label for="f-definition">Definition</label><div class="help">Put each meaning on its own line, numbered, with the word type in brackets. For example: 1. (noun) sail (of a canoe).</div>' +
-      '<textarea id="f-definition" data-f="definition" rows="4">' + esc(e.definition) + '</textarea></div>' +
-    '<div class="field"><label for="f-short">Short meaning</label><div class="help">A word or two, shown beside this word in other entries\' See also lists.</div>' +
-      '<input type="text" id="f-short" data-f="short" value="' + esc(e.short) + '"></div>' +
-    '<div class="field"><label>Examples</label><div id="ex-list">' + e.examples.map(exampleHTML).join('') + '</div>' +
-      '<button class="btn light" type="button" id="add-ex">+ Add example</button></div>' +
-    '<div class="field"><label for="f-notes">Notes</label><textarea id="f-notes" data-f="notes" rows="3">' + esc(e.notes) + '</textarea></div>' +
-    '<div class="field"><label>See also</label><div class="help">Links work both ways: linking this word to another also links the other word back here.</div>' +
-      '<div class="chips" id="sa-chips"></div>' +
-      '<div class="picker"><input type="text" id="sa-input" placeholder="Search for a word to link…" autocomplete="off"><div class="suggest hidden" id="sa-suggest"></div></div></div>' +
-    '<div class="field"><label>Tags</label><div class="help">Topics that help this word appear in searches, such as plant or fishing. Choose an existing tag where possible.</div>' +
-      '<div class="chips" id="tag-chips"></div>' +
-      '<div class="row"><input type="text" id="tag-input" list="tag-list" placeholder="Type a tag and press Enter" autocomplete="off"><button class="btn light" type="button" id="tag-add">Add</button></div>' +
-      '<datalist id="tag-list">' + S.tags.map(t => '<option value="' + esc(t) + '">').join('') + '</datalist></div>' +
-    '<div class="field"><label for="f-source">Source</label><textarea id="f-source" data-f="source" rows="2">' + esc(e.source) + '</textarea></div>' +
-    '<div class="field"><label for="f-cognate">Polynesian equivalent(s)</label><textarea id="f-cognate" data-f="cognate" rows="2">' + esc(e.cognate) + '</textarea></div>' +
-    '<div class="form-actions"><button class="btn" id="save-btn">Save and publish</button><button class="btn light" id="cancel-btn">Cancel</button><span class="status" id="save-status"></span></div>' +
-    '<div class="preview-label">Preview</div><div id="preview"></div>' +
-    '</div>';
-  renderChips();
-  updatePreview();
-}
-
-function linkChips(field) {
-  return S.edit.entry[field].map(id => {
-    const o = S.byId.get(id);
-    return o ? '<span class="chip">' + esc(mainWord(o)) + (o.short ? ' <small>' + esc(o.short) + '</small>' : '') +
-      '<button type="button" title="Remove link" data-unlink="' + id + '" data-field="' + field + '">&times;</button></span>' : '';
-  }).join('') || '<span style="font-size:13px;color:var(--light)">None yet</span>';
-}
-function renderChips() {
-  const e = S.edit.entry;
-  $('sa-chips').innerHTML = linkChips('see_also');
-  $('tag-chips').innerHTML = e.tags.map((t, i) => '<span class="chip tag">' + esc(t) +
-    '<button type="button" title="Remove tag" data-untag="' + i + '">&times;</button></span>').join('') ||
-    '<span style="font-size:13px;color:var(--light)">No tags yet</span>';
-}
-
-function updatePreview() {
-  const e = S.edit.entry;
-  $('preview').innerHTML = entryCard(e, { open: true, preview: true });
-  const warn = $('hw-warn');
-  const word = norm(e.headword);
-  const dup = word ? S.entries.find(o => o.id !== e.id && !e.see_also.includes(o.id) && norm(o.headword) === word) : null;
-  warn.textContent = (e.headword || '').includes('/') ? 'Please enter one spelling only. Add other spellings as separate entries, linked under See also.' :
-    dup ? 'Note: entry #' + dup.id + ' has the same spelling. That is fine for words with more than one meaning.' : '';
-}
-
-function markDirty() { if (S.edit) { S.edit.dirty = true; updatePreview(); } }
-
-const host = $('editor-host');
-host.addEventListener('focusin', ev => { if (ev.target.matches('input[type=text], textarea') && !ev.target.closest('.picker')) S.lastField = ev.target; });
-host.addEventListener('input', ev => {
-  const t = ev.target, e = S.edit && S.edit.entry;
-  if (!e) return;
-  if (t.dataset.f) { e[t.dataset.f] = t.value; markDirty(); }
-  else if (t.dataset.exf) { const i = Number(t.closest('[data-ex]').dataset.ex); e.examples[i][t.dataset.exf] = t.value; markDirty(); }
-  else if (t.id === 'sa-input') showSuggestions('sa');
-  else if (t.id === 'fm-input') showSuggestions('fm');
-});
-host.addEventListener('mousedown', ev => { if (ev.target.dataset.char !== undefined) ev.preventDefault(); });
-host.addEventListener('click', ev => {
-  const t = ev.target, e = S.edit && S.edit.entry;
-  if (!e) return;
-  if (t.dataset.char) return insertChar(t.dataset.char);
-  if (t.id === 'add-ex') { e.examples.push({ intro: '', moriori: '', english: '', maori: '', raw: '' }); $('ex-list').innerHTML = e.examples.map(exampleHTML).join(''); markDirty(); return; }
-  if (t.dataset.removeEx) { e.examples.splice(Number(t.dataset.removeEx), 1); $('ex-list').innerHTML = e.examples.map(exampleHTML).join(''); markDirty(); return; }
-  if (t.dataset.showExtra) { const box = t.closest('.ex-edit'); box.querySelector('.ex-extra').classList.remove('hidden'); t.parentNode.remove(); return; }
-  if (t.dataset.unlink) { const f = t.dataset.field; e[f] = e[f].filter(x => x !== Number(t.dataset.unlink)); renderChips(); markDirty(); return; }
-  if (t.dataset.untag) { e.tags.splice(Number(t.dataset.untag), 1); renderChips(); markDirty(); return; }
-  if (t.dataset.pick) { addLink(t.closest('.picker').querySelector('input').id.slice(0, 2), Number(t.dataset.pick)); return; }
-  if (t.id === 'tag-add') return addTag();
-  if (t.id === 'save-btn') return saveEdit();
-  if (t.id === 'cancel-btn') { if (!S.edit.dirty || confirm('Discard the changes you have not saved?')) closeEditor(); return; }
-});
-host.addEventListener('keydown', ev => {
-  if (ev.target.id === 'tag-input' && ev.key === 'Enter') { ev.preventDefault(); addTag(); }
-  const kind = ev.target.id === 'sa-input' ? 'sa' : ev.target.id === 'fm-input' ? 'fm' : null;
-  if (kind && ev.key === 'Enter') {
-    ev.preventDefault();
-    const first = $(kind + '-suggest').querySelector('[data-pick]');
-    if (first) addLink(kind, Number(first.dataset.pick));
-  }
-  if (kind && ev.key === 'Escape') $(kind + '-suggest').classList.add('hidden');
-});
-document.addEventListener('click', ev => {
-  if (ev.target.closest('.picker')) return;
-  ['sa-suggest', 'fm-suggest'].forEach(id => { const s = $(id); if (s) s.classList.add('hidden'); });
-});
-
-function insertChar(c) {
-  const f = S.lastField;
-  if (!f || !document.body.contains(f)) return;
-  f.focus();
-  f.setRangeText(c, f.selectionStart, f.selectionEnd, 'end');
-  f.dispatchEvent(new Event('input', { bubbles: true }));
-}
-
-const KIND_FIELD = { sa: 'see_also' };
-function showSuggestions(kind) {
-  const e = S.edit.entry, box = $(kind + '-suggest');
-  const q = $(kind + '-input').value;
-  const found = q.trim() ? search(q, new Set([e.id].concat(e[KIND_FIELD[kind]]))).slice(0, 8) : [];
-  if (!found.length) { box.classList.add('hidden'); return; }
-  box.innerHTML = found.map(o => '<div data-pick="' + o.id + '"><b data-pick="' + o.id + '">' + esc(mainWord(o)) + '</b> <small data-pick="' + o.id + '">' +
-    esc(o.short || '') + ' · #' + o.id + '</small></div>').join('');
-  box.classList.remove('hidden');
-}
-function addLink(kind, id) {
-  const e = S.edit.entry, field = KIND_FIELD[kind];
-  // Linking one spelling brings in the rest of its group too.
-  const add = [id];
-  add.forEach(x => { if (x !== e.id && !e[field].includes(x)) e[field].push(x); });
-  $(kind + '-input').value = ''; $(kind + '-suggest').classList.add('hidden');
-  renderChips(); markDirty(); $(kind + '-input').focus();
-}
-
-async function addTag() {
-  const input = $('tag-input');
-  let t = input.value.trim().replace(/\s+/g, ' ');
-  if (!t) return;
-  const e = S.edit.entry;
-  const existing = S.tags.find(x => x.toLowerCase() === t.toLowerCase()) || e.tags.find(x => x.toLowerCase() === t.toLowerCase());
-  if (existing) t = existing;
-  else if (!await dialog('Create a new tag?', '<strong>' + esc(t) + '</strong> is not used anywhere yet. Check it is not a different spelling of an existing tag.', 'Create tag')) return;
-  if (!e.tags.some(x => x.toLowerCase() === t.toLowerCase())) e.tags.push(t);
-  input.value = '';
-  renderChips(); markDirty(); input.focus();
-}
-
-function cleanEntry(e) {
-  const out = ordered(e);
-  ['headword', 'short'].forEach(k => { out[k] = (out[k] || '').trim(); });
-  out.examples = out.examples.filter(x => x.intro || x.moriori || x.english || x.maori || x.raw);
-  return out;
-}
-
-async function saveEdit() {
-  const ed = S.edit;
-  if (ed.saving) return;
-  const entry = cleanEntry(ed.entry);
-  if (!entry.headword) { $('save-status').textContent = 'Please enter a headword.'; $('f-headword').focus(); return; }
-  if (entry.headword.includes('/')) { $('save-status').textContent = 'Please enter one spelling only.'; $('f-headword').focus(); return; }
-  const before = ed.original;
-  const self = before ? before.id : NEW_ID;
-  let ops, message;
-  if (!before) {
-    ops = [{ type: 'new', entry }];
-    message = 'Add "' + entry.headword + '" (#{id})';
-  } else {
-    if (same(before, entry)) { closeEditor(); return; }   // (an entry still holding an old forms list counts as changed)
-    ops = [{ type: 'put', id: before.id, before, after: entry }];
-    message = 'Edit "' + before.headword + '" (#' + before.id + ')';
-  }
-  // See also: two-way links between this entry and each linked entry.
-  const saBefore = before ? linksOf(before) : [];
-  entry.see_also.filter(t => !saBefore.includes(t)).forEach(t => ops.push({ type: 'link', id: t, target: self }));
-  saBefore.filter(t => !entry.see_also.includes(t)).forEach(t => ops.push({ type: 'unlink', id: t, target: self }));
-  ed.saving = true;
-  $('save-btn').disabled = true;
-  $('save-status').textContent = 'Saving…';
-  try {
-    const r = await save(ops, message);
-    const id = ed.original ? ed.original.id : r.newId;
-    closeEditor();
-    notice('good', 'Saved <strong>' + esc(entry.headword) + '</strong>. It will appear on the public website after the nightly update (' + PUBLISH_TIME + ').' +
-      (r.othersChanged ? ' Other editors\' recent changes are now showing too.' : ''));
-    openEntry(id);
-  } catch (e) {
-    ed.saving = false;
-    if ($('save-btn')) { $('save-btn').disabled = false; $('save-status').textContent = ''; }
-    if (e.status === 401) return signInAgain({ id: ed.original ? ed.original.id : NEW_ID, entry: ed.entry });
-    if (e.conflict) { closeEditor(); renderResults(); }
-    notice('bad', explainError(e), true);
-  }
-}
-
-async function confirmDelete(id) {
-  const e = S.byId.get(id);
-  if (!e) return;
-  const linked = S.entries.filter(o => linksOf(o).includes(id)).length;
-  const ok = await dialog('Delete ' + mainWord(e) + '?', 'This removes <strong>' + esc(e.headword) + '</strong> from the dictionary' +
-    (linked ? ' and from ' + linked + ' other ' + (linked === 1 ? 'entry that links' : 'entries that link') + ' to it' : '') +
-    '. It can be restored from GitHub\'s history if needed.', 'Delete', true);
-  if (!ok) return;
-  const n = notice('info', 'Deleting…', true);
-  try {
-    await save([{ type: 'delete', id, before: e }], 'Delete "' + e.headword + '" (#' + id + ')');
-    n.remove();
-    if (S.edit && S.edit.original && S.edit.original.id === id) closeEditor();
-    notice('good', 'Deleted <strong>' + esc(e.headword) + '</strong>. It will disappear from the public website after the nightly update (' + PUBLISH_TIME + ').');
-    renderResults();
-  } catch (err) {
-    n.remove();
-    if (err.status === 401) return signInAgain(null);
-    if (err.conflict) renderResults();
-    notice('bad', explainError(err), true);
-  }
-}
-
-$('new-entry').onclick = () => startEdit(NEW_ID);
-window.addEventListener('beforeunload', ev => { if (S.edit && S.edit.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
 
 // ---------------------------------------------------------------- editor comments
 // Comments are kept in comments.json in the private repository. They are
@@ -1078,8 +1270,7 @@ $('comments-btn').onclick = async () => {
 // ---------------------------------------------------------------- history
 // Every saved change is a "commit" on GitHub, recorded with who made it and
 // when. This lists the changes to the dictionary, newest first.
-const FIELD_LABELS = { headword: 'Headword', forms: 'Other forms', definition: 'Definition', short: 'Short meaning',
-  cognate: 'Polynesian equivalent(s)', notes: 'Notes', examples: 'Examples', source: 'Source', see_also: 'See also', tags: 'Tags' };
+const FIELD_LABELS = { type: 'Word type', meaning: 'Meaning', short: 'Short meaning', notes: 'Notes', examples: 'Examples', sources: 'Sources', see_also: 'See also' };
 
 function showHistory() {
   S.view = 'history'; S.letter = null; $('search').value = '';
@@ -1139,7 +1330,7 @@ async function dictAt(sha) {
   try {
     const meta = await gh('/repos/' + S.repo + '/contents/' + DATA_FILE + '?ref=' + sha);
     const data = JSON.parse(await gh('/repos/' + S.repo + '/git/blobs/' + meta.sha, { raw: true }));
-    result = data && Array.isArray(data.entries) && data.entries.every(e => 'id' in e && 'see_also' in e) ? data.entries : 'old';
+    result = data && Array.isArray(data.sources) && Array.isArray(data.entries) ? data : 'old';
   } catch (e) {
     if (e.status !== 404) throw e;
     result = null;   // the file did not exist yet
@@ -1171,38 +1362,66 @@ async function showDetails(sha, button) {
 function diffHTML(before, after) {
   if (after === 'old' || before === 'old') return '<p style="color:var(--light)">This change was made before the dictionary moved to its current format, so a detailed comparison is not available.</p>';
   if (!after) return '<p style="color:var(--light)">The dictionary file was removed in this change.</p>';
-  if (!before) return '<p style="color:var(--light)">The dictionary file was first added in this change (' + after.length.toLocaleString() + ' entries).</p>';
-  const bm = new Map(before.map(e => [e.id, e])), am = new Map(after.map(e => [e.id, e]));
-  const ids = Array.from(new Set(before.map(e => e.id).concat(after.map(e => e.id)))).sort((a, b) => a - b);
-  const name = id => { const e = am.get(id) || bm.get(id); return e ? e.headword : '#' + id; };
+  if (!before) return '<p style="color:var(--light)">The dictionary file was first added in this change (' + after.entries.length.toLocaleString() + ' entries).</p>';
+  const srcName = id => { const s = after.sources.find(x => x.id === id) || before.sources.find(x => x.id === id); return s ? s.short : id; };
+  const bm = new Map(before.entries.map(e => [e.id, e])), am = new Map(after.entries.map(e => [e.id, e]));
+  const refName = r => { const p = parseRef(r); const e = p && (am.get(p.id) || bm.get(p.id)); if (!e) return r;
+    const s = e.senses.find(x => x.id === p.sense); return e.headword + (s && s.short ? ' (' + s.short + ')' : ''); };
+  const listDiff = (a, b, show) => {
+    let h = '';
+    const added = (b || []).filter(x => !(a || []).includes(x)), removed = (a || []).filter(x => !(b || []).includes(x));
+    if (added.length) h += '<div class="diff-new">Added: ' + esc(added.map(show).join(', ')) + '</div>';
+    if (removed.length) h += '<div class="diff-old">Removed: ' + esc(removed.map(show).join(', ')) + '</div>';
+    if (!added.length && !removed.length) h += '<div class="diff-new">Order changed</div>';
+    return h;
+  };
+  const textDiff = (a, b) => (a ? '<div class="diff-old">' + esc(a) + '</div>' : '') + (b ? '<div class="diff-new">' + esc(b) + '</div>' : '<div class="diff-new" style="font-style:italic">(cleared)</div>');
+  const fmtEx = list => (list || []).map(x => [x.intro, x.moriori, x.english, x.maori, x.raw].filter(Boolean).join(' · ')).join('\n') || '(none)';
+  let html = '';
+  // Changes to the master list of sources
+  const bs = new Map(before.sources.map(s => [s.id, s]));
+  after.sources.forEach(s => {
+    const o = bs.get(s.id);
+    if (!o) html += '<div class="diff-entry"><h4>Source: ' + esc(s.short) + '<span class="badge add">Added</span></h4><div class="diff-new">' + esc(s.citation) + '</div></div>';
+    else if (!same(o, s)) html += '<div class="diff-entry"><h4>Source: ' + esc(s.short) + '</h4>' +
+      (o.short !== s.short ? '<div class="diff-label">Short name</div>' + textDiff(o.short, s.short) : '') +
+      (o.citation !== s.citation ? '<div class="diff-label">Citation</div>' + textDiff(o.citation, s.citation) : '') +
+      (o.quick !== s.quick ? '<div class="diff-label">Quick button</div><div class="diff-new">' + (s.quick ? 'Added' : 'Removed') + '</div>' : '') + '</div>';
+  });
+  const ids = Array.from(new Set(before.entries.map(e => e.id).concat(after.entries.map(e => e.id)))).sort((a, b) => a - b);
   const changed = ids.filter(id => !same(bm.get(id), am.get(id)));
-  if (!changed.length) return '<p style="color:var(--light)">No entries changed (only formatting).</p>';
+  if (!changed.length && !html) return '<p style="color:var(--light)">No entries changed (only formatting).</p>';
   const LIMIT = 40;
-  const parts = changed.slice(0, LIMIT).map(id => {
+  html += changed.slice(0, LIMIT).map(id => {
     const a = bm.get(id), b = am.get(id);
     const link = S.byId.has(id) ? ' <button class="link-btn" data-open="' + id + '">open</button>' : '';
     if (!a) return '<div class="diff-entry"><h4>' + esc(b.headword) + ' <small>#' + id + '</small><span class="badge add">Added</span>' + link + '</h4></div>';
     if (!b) return '<div class="diff-entry"><h4>' + esc(a.headword) + ' <small>#' + id + '</small><span class="badge del">Deleted</span></h4></div>';
-    let html = '<div class="diff-entry"><h4>' + esc(b.headword) + ' <small>#' + id + '</small>' + link + '</h4>';
-    for (const f of Object.keys(FIELD_LABELS)) {
-      if (same(a[f], b[f])) continue;
-      html += '<div class="diff-label">' + FIELD_LABELS[f] + '</div>';
-      if (f === 'see_also' || f === 'forms' || f === 'tags') {
-        const show = f === 'tags' ? (x => x) : name;
-        const added = (b[f] || []).filter(x => !(a[f] || []).includes(x)), removed = (a[f] || []).filter(x => !(b[f] || []).includes(x));
-        if (added.length) html += '<div class="diff-new">Added: ' + esc(added.map(show).join(', ')) + '</div>';
-        if (removed.length) html += '<div class="diff-old">Removed: ' + esc(removed.map(show).join(', ')) + '</div>';
-        if (!added.length && !removed.length) html += '<div class="diff-new">Order changed</div>';
-      } else if (f === 'examples') {
-        const fmt = list => (list || []).map(x => [x.intro, x.moriori, x.english, x.maori, x.raw].filter(Boolean).join(' · ')).join('\n') || '(none)';
-        html += '<div class="diff-old">' + esc(fmt(a[f])) + '</div><div class="diff-new">' + esc(fmt(b[f])) + '</div>';
-      } else {
-        html += (a[f] ? '<div class="diff-old">' + esc(a[f]) + '</div>' : '') + (b[f] ? '<div class="diff-new">' + esc(b[f]) + '</div>' : '<div class="diff-new" style="font-style:italic">(cleared)</div>');
+    let h = '<div class="diff-entry"><h4>' + esc(b.headword) + ' <small>#' + id + '</small>' + link + '</h4>';
+    if (a.headword !== b.headword) h += '<div class="diff-label">Headword</div>' + textDiff(a.headword, b.headword);
+    const as = new Map(a.senses.map(s => [s.id, s]));
+    b.senses.forEach((s, i) => {
+      const o = as.get(s.id);
+      if (!o) { h += '<div class="diff-label">Definition ' + (i + 1) + ' added</div><div class="diff-new">' + esc((s.type ? '(' + s.type + ') ' : '') + s.meaning) + '</div>'; return; }
+      for (const f of Object.keys(FIELD_LABELS)) {
+        if (same(o[f], s[f])) continue;
+        h += '<div class="diff-label">Definition ' + (i + 1) + ': ' + FIELD_LABELS[f] + '</div>';
+        if (f === 'sources') h += listDiff(o[f], s[f], srcName);
+        else if (f === 'see_also') h += listDiff(o[f], s[f], refName);
+        else if (f === 'examples') h += '<div class="diff-old">' + esc(fmtEx(o[f])) + '</div><div class="diff-new">' + esc(fmtEx(s[f])) + '</div>';
+        else h += textDiff(o[f], s[f]);
       }
-    }
-    return html + '</div>';
-  });
-  return (changed.length > LIMIT ? '<p style="color:var(--mid);margin-bottom:6px">' + changed.length.toLocaleString() + ' entries changed. Showing the first ' + LIMIT + '.</p>' : '') + parts.join('');
+    });
+    a.senses.forEach(o => { if (!b.senses.some(s => s.id === o.id)) h += '<div class="diff-label">Definition removed</div><div class="diff-old">' + esc(o.meaning) + '</div>'; });
+    const aOrder = a.senses.map(s => s.id).filter(x => b.senses.some(s => s.id === x)), bOrder = b.senses.map(s => s.id).filter(x => as.has(x));
+    if (!same(aOrder, bOrder)) h += '<div class="diff-label">Definitions</div><div class="diff-new">Order changed</div>';
+    if (!same(a.unassigned_sources, b.unassigned_sources)) h += '<div class="diff-label">Unassigned sources</div>' + listDiff(a.unassigned_sources, b.unassigned_sources, srcName);
+    if (a.cognate !== b.cognate) h += '<div class="diff-label">Polynesian equivalent(s)</div>' + textDiff(a.cognate, b.cognate);
+    if (!same(a.tags, b.tags)) h += '<div class="diff-label">Tags</div>' + listDiff(a.tags, b.tags, x => x);
+    if (a.check_sources !== b.check_sources) h += '<div class="diff-label">Sources checked</div><div class="diff-new">' + (b.check_sources ? 'Marked to check' : 'Checked') + '</div>';
+    return h + '</div>';
+  }).join('');
+  return (changed.length > LIMIT ? '<p style="color:var(--mid);margin-bottom:6px">' + changed.length.toLocaleString() + ' entries changed. Showing the first ' + LIMIT + '.</p>' : '') + html;
 }
 
 $('history-btn').onclick = () => {
@@ -1236,12 +1455,11 @@ async function start() {
     S.branch = repo.default_branch;
     const latest = await loadLatest();
     try { await reloadComments(); } catch (e) { if (e.status === 401) throw e; }
-    setData(latest.entries, latest.blobSha);
+    setData(latest.data, latest.blobSha);
     $('message-card').classList.add('hidden');
     $('app').classList.remove('hidden');
     renderResults();
     checkPublished();
-    offerFormsMerge();
     let draft = null;
     try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) {}
     if (draft && draft.entry) {
