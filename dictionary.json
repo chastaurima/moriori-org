@@ -117386,7 +117386,9 @@
        "raw": ""
       }
      ],
-     "sources": [],
+     "sources": [
+      "shand-1894"
+     ],
      "see_also": [
       "1594:1",
       "3254:1"
@@ -117407,8 +117409,12 @@
        "raw": ""
       }
      ],
-     "sources": [],
-     "see_also": []
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "3254:2"
+     ]
     }
    ],
    "cognate": "ua",
@@ -117466,7 +117472,9 @@
       }
      ],
      "sources": [],
-     "see_also": []
+     "see_also": [
+      "2351:2"
+     ]
     }
    ],
    "cognate": "ua",
