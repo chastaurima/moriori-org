@@ -976,19 +976,22 @@
      "meaning": "yes, aye, OK.",
      "short": "yes",
      "notes": "",
-     "examples": [],
-     "sources": [],
-     "see_also": []
-    },
-    {
-     "id": 3,
-     "type": "interjection",
-     "meaning": "yes.",
-     "short": "yes",
-     "notes": "",
-     "examples": [],
-     "sources": [],
-     "see_also": []
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "A-a, ta umŭ i ta korū tangat’ ka whano ka ora, e ra mai apo",
+       "english": "Yes, the oven of your man (slain by you two) is returning to life, it may be to-morrow",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "97:2",
+      "1313:2"
+     ]
     },
     {
      "id": 4,
@@ -1004,7 +1007,6 @@
    "cognate": "Tongan: Aa (to open one's eyes; to awaken)\nRarotonga: Aae (yes)",
    "tags": [],
    "unassigned_sources": [
-    "shand-1894",
     "pollex-2011"
    ],
    "check_sources": false
@@ -4969,7 +4971,9 @@
      "notes": "",
      "examples": [],
      "sources": [],
-     "see_also": []
+     "see_also": [
+      "11:2"
+     ]
     },
     {
      "id": 3,
@@ -65710,7 +65714,9 @@
       }
      ],
      "sources": [],
-     "see_also": []
+     "see_also": [
+      "11:2"
+     ]
     },
     {
      "id": 3,
