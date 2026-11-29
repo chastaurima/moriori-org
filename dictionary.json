@@ -2742,8 +2742,12 @@
      "short": "join",
      "notes": "",
      "examples": [],
-     "sources": [],
-     "see_also": []
+     "sources": [
+      "deighton-1889"
+     ],
+     "see_also": [
+      "607:1"
+     ]
     },
     {
      "id": 2,
@@ -2753,15 +2757,14 @@
      "notes": "",
      "examples": [],
      "sources": [],
-     "see_also": []
+     "see_also": [
+      "512:1"
+     ]
     }
    ],
    "cognate": "Tahiti: ati (join) / tapiri (join)\nMāori: kāpiti (joined) / āpiti (to add)",
    "tags": [],
-   "unassigned_sources": [
-    "deighton-1889",
-    "taiuru-2016"
-   ],
+   "unassigned_sources": [],
    "check_sources": false
   },
   {
@@ -28156,7 +28159,8 @@
      "sources": [],
      "see_also": [
       "2158:1",
-      "2164:1"
+      "2164:1",
+      "51:2"
      ]
     },
     {
@@ -32476,7 +32480,9 @@
      "notes": "",
      "examples": [],
      "sources": [],
-     "see_also": []
+     "see_also": [
+      "51:1"
+     ]
     },
     {
      "id": 2,
