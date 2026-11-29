@@ -4155,17 +4155,21 @@
   },
   {
    "id": 82,
-   "headword": "auta",
+   "headword": "autā",
    "senses": [
     {
      "id": 1,
      "type": "verb",
-     "meaning": "to groan, moan.",
+     "meaning": "to groan, complain, moan.",
      "short": "groan",
      "notes": "",
      "examples": [],
-     "sources": [],
-     "see_also": []
+     "sources": [
+      "deighton-1889"
+     ],
+     "see_also": [
+      "301:2"
+     ]
     },
     {
      "id": 2,
@@ -4174,15 +4178,15 @@
      "short": "groan",
      "notes": "",
      "examples": [],
-     "sources": [],
+     "sources": [
+      "deighton-1889"
+     ],
      "see_also": []
     }
    ],
    "cognate": "",
    "tags": [],
-   "unassigned_sources": [
-    "taiuru-2016"
-   ],
+   "unassigned_sources": [],
    "check_sources": false
   },
   {
@@ -17896,7 +17900,9 @@
      "notes": "",
      "examples": [],
      "sources": [],
-     "see_also": []
+     "see_also": [
+      "82:1"
+     ]
     },
     {
      "id": 3,
