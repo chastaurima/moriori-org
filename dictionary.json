@@ -7095,9 +7095,18 @@
        "english": "In the morning Manaii said to his sons again",
        "maori": "",
        "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "A ka me ene rauu ko tchia mē a rauu",
+       "english": "Then they repeated their song",
+       "maori": "",
+       "raw": ""
       }
      ],
-     "sources": [],
+     "sources": [
+      "shand-1894"
+     ],
      "see_also": [
       "1223:1",
       "2546:1"
