@@ -2978,29 +2978,23 @@
     {
      "id": 2,
      "type": "noun",
-     "meaning": "veil, curtain, blind, apron, barricade, obstacle, screen, insulator.",
-     "short": "veil",
+     "meaning": "veil, curtain, blind, apron, barricade, barrier, obstacle, screen, insulator.",
+     "short": "barricade",
      "notes": "",
      "examples": [],
-     "sources": [],
-     "see_also": []
-    },
-    {
-     "id": 3,
-     "type": "noun",
-     "meaning": "barrier.",
-     "short": "barrier",
-     "notes": "",
-     "examples": [],
-     "sources": [],
-     "see_also": []
+     "sources": [
+      "deighton-1889"
+     ],
+     "see_also": [
+      "479:1",
+      "1307:2",
+      "1038:1"
+     ]
     }
    ],
    "cognate": "",
    "tags": [],
-   "unassigned_sources": [
-    "taiuru-2016"
-   ],
+   "unassigned_sources": [],
    "check_sources": false
   },
   {
@@ -26679,7 +26673,9 @@
      "sources": [
       "shand-1894"
      ],
-     "see_also": []
+     "see_also": [
+      "55:2"
+     ]
     }
    ],
    "cognate": "hura",
@@ -51694,7 +51690,8 @@
       "670:1",
       "701:1",
       "1599:2",
-      "2339:2"
+      "2339:2",
+      "55:2"
      ]
     },
     {
@@ -65475,7 +65472,8 @@
      "sources": [],
      "see_also": [
       "1308:1",
-      "1841:1"
+      "1841:1",
+      "55:2"
      ]
     }
    ],
