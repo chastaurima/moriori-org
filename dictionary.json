@@ -4459,7 +4459,9 @@
      "short": "detour",
      "notes": "",
      "examples": [],
-     "sources": [],
+     "sources": [
+      "deighton-1889"
+     ],
      "see_also": [
       "366:1",
       "2718:1",
@@ -4486,15 +4488,15 @@
      "short": "roundabout",
      "notes": "",
      "examples": [],
-     "sources": [],
+     "sources": [
+      "deighton-1889"
+     ],
      "see_also": []
     }
    ],
    "cognate": "",
    "tags": [],
-   "unassigned_sources": [
-    "taiuru-2016"
-   ],
+   "unassigned_sources": [],
    "check_sources": false
   },
   {
