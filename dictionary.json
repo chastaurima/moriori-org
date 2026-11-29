@@ -2777,16 +2777,10 @@
      "meaning": "to collect, gather.",
      "short": "collect",
      "notes": "",
-     "examples": [
-      {
-       "intro": "",
-       "moriori": "Ta umu i ta korū tangat’ ka oră, e ra mai apo, e ra mai akonei.",
-       "english": "The oven of your man is alive, it may be to-morrow, it may be to-day.",
-       "maori": "",
-       "raw": ""
-      }
+     "examples": [],
+     "sources": [
+      "deighton-1889"
      ],
-     "sources": [],
      "see_also": [
       "88:1",
       "326:1",
@@ -2806,18 +2800,24 @@
        "english": "for us onward to-morrow will be troubled with your parent Tamahiwa",
        "maori": "",
        "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ta umu i ta korū tangat’ ka oră, e ra mai apo, e ra mai akonei.",
+       "english": "The oven of your man is alive, it may be to-morrow, it may be to-day.",
+       "maori": "",
+       "raw": ""
       }
      ],
-     "sources": [],
+     "sources": [
+      "shand-1894"
+     ],
      "see_also": []
     }
    ],
    "cognate": "apopo",
    "tags": [],
-   "unassigned_sources": [
-    "shand-1894",
-    "taiuru-2016"
-   ],
+   "unassigned_sources": [],
    "check_sources": false
   },
   {
