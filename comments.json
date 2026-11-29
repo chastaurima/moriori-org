@@ -227,6 +227,14 @@
    "name": "chastaurima",
    "date": "2026-11-05T17:47:28.666Z",
    "text": "Removing the macron to align with the Deighton publication"
+  },
+  {
+   "id": "cmx1fwqsrt0mt1",
+   "entry": 27,
+   "author": "chastaurima",
+   "name": "chastaurima",
+   "date": "2026-11-29T06:10:15.339Z",
+   "text": "Previously the diacritic shown in the dictionary was a macron, but a review of the Deighton list shows a breve"
   }
  ]
 }
