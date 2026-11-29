@@ -4117,37 +4117,40 @@
    "senses": [
     {
      "id": 1,
-     "type": "noun",
+     "type": "verb",
      "meaning": "lament.",
      "short": "lament",
      "notes": "",
      "examples": [],
-     "sources": [],
+     "sources": [
+      "deighton-1889"
+     ],
      "see_also": [
       "359:1",
       "1477:1",
       "1591:1",
       "1695:1",
       "1896:1",
-      "3098:1"
+      "3098:1",
+      "1695:2"
      ]
     },
     {
      "id": 2,
      "type": "verb",
-     "meaning": "to grieve.",
+     "meaning": "to grieve, lament, or cry.",
      "short": "grieve",
      "notes": "",
      "examples": [],
-     "sources": [],
+     "sources": [
+      "deighton-1889"
+     ],
      "see_also": []
     }
    ],
    "cognate": "",
    "tags": [],
-   "unassigned_sources": [
-    "taiuru-2016"
-   ],
+   "unassigned_sources": [],
    "check_sources": false
   },
   {
@@ -83599,7 +83602,9 @@
      "notes": "",
      "examples": [],
      "sources": [],
-     "see_also": []
+     "see_also": [
+      "81:1"
+     ]
     }
    ],
    "cognate": "Roimata",
