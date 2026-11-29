@@ -91853,7 +91853,8 @@
      "examples": [],
      "sources": [],
      "see_also": [
-      "1977:2"
+      "1977:2",
+      "1977:3"
      ]
     },
     {
@@ -97644,8 +97645,18 @@
      "meaning": "thanksgiving.",
      "short": "thanksgiving",
      "notes": "",
-     "examples": [],
-     "sources": [],
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "k’ haramai taumaha i ri mere o ka tchuna.",
+       "english": "Come, perform the thanksgiving ceremony of the eels.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
      "see_also": []
     },
     {
@@ -97668,15 +97679,17 @@
      "short": "praise",
      "notes": "",
      "examples": [],
-     "sources": [],
-     "see_also": []
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "3080:3"
+     ]
     }
    ],
    "cognate": "Taumaha (karakia of thanks)",
    "tags": [],
-   "unassigned_sources": [
-    "shand-1894"
-   ],
+   "unassigned_sources": [],
    "check_sources": false
   },
   {
