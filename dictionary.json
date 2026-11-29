@@ -3917,9 +3917,12 @@
      "notes": "",
      "examples": [],
      "sources": [
-      "shand-1894"
+      "shand-1894",
+      "deighton-1889"
      ],
-     "see_also": []
+     "see_also": [
+      "1726:1"
+     ]
     }
    ],
    "cognate": "",
@@ -85262,7 +85265,9 @@
      "sources": [
       "deighton-ms"
      ],
-     "see_also": []
+     "see_also": [
+      "74:1"
+     ]
     }
    ],
    "cognate": "ate, mahamaha, whanwhane",
