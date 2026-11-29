@@ -3367,10 +3367,12 @@
      "id": 1,
      "type": "verb",
      "meaning": "to follow, pursue, chase, woo, court, hunt.",
-     "short": "follow",
-     "notes": "Middleton refers to \"aruaru\", whereas Shand refers to \"aruwarutanga\" and “aruwaru”",
+     "short": "chase",
+     "notes": "Middleton and Deighton refers to \"aruaru\", whereas Shand refers to \"aruwarutanga\" and “aruwaru”",
      "examples": [],
-     "sources": [],
+     "sources": [
+      "deighton-1889"
+     ],
      "see_also": [
       "65:1",
       "2604:1",
@@ -3392,10 +3394,7 @@
    ],
    "cognate": "aruaru",
    "tags": [],
-   "unassigned_sources": [
-    "middleton-2023",
-    "shand-1894"
-   ],
+   "unassigned_sources": [],
    "check_sources": true
   },
   {
