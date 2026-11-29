@@ -3915,7 +3915,15 @@
      "meaning": "liver.",
      "short": "liver",
      "notes": "",
-     "examples": [],
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Ka tchu tchi ate o Tarii,  Ka rapa tchi ate o Tarii rapa kauhu. ",
+       "english": "The liver of Tarii (or Taria) is upheld, The liver of Taria is spitted inverted (before the fire).",
+       "maori": "",
+       "raw": ""
+      }
+     ],
      "sources": [
       "shand-1894",
       "deighton-1889"
