@@ -1764,7 +1764,9 @@
      "short": "yawn",
      "notes": "",
      "examples": [],
-     "sources": [],
+     "sources": [
+      "deighton-1889"
+     ],
      "see_also": [
       "182:1",
       "1268:1",
@@ -1783,7 +1785,7 @@
     },
     {
      "id": 3,
-     "type": "",
+     "type": "verb",
      "meaning": "to make a grimace by opening the mouth.",
      "short": "grimace",
      "notes": "",
@@ -1794,9 +1796,7 @@
    ],
    "cognate": "Mangareva: amama (yawn)\nHawaii: haamama (yawn)",
    "tags": [],
-   "unassigned_sources": [
-    "taiuru-2016"
-   ],
+   "unassigned_sources": [],
    "check_sources": false
   },
   {
