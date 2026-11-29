@@ -28248,7 +28248,7 @@
      "type": "verb",
      "meaning": "to love, feel pity, feel concern for, feel compassion, empathise.",
      "short": "love",
-     "notes": "Taiuru records this as iarohā with the long vowel instead of iarohă with the shortened vowel.",
+     "notes": "Deighton also records the word aroha for compassion, love",
      "examples": [],
      "sources": [],
      "see_also": [
@@ -28263,7 +28263,7 @@
      "type": "modifier",
      "meaning": "loving, affectionate, caring, compassionate, kindly, sympathetic, benevolent.",
      "short": "loving",
-     "notes": "",
+     "notes": "Taiuru records this as iarohā with the long vowel instead of iarohă with the shortened vowel.",
      "examples": [],
      "sources": [],
      "see_also": [
@@ -28275,18 +28275,17 @@
      "type": "noun",
      "meaning": "affection, sympathy, charity, compassion, love, empathy.",
      "short": "affection",
-     "notes": "",
+     "notes": "Taiuru records this as iarohā with the long vowel instead of iarohă with the shortened vowel.",
      "examples": [],
-     "sources": [],
+     "sources": [
+      "deighton-1889"
+     ],
      "see_also": []
     }
    ],
    "cognate": "",
    "tags": [],
-   "unassigned_sources": [
-    "deighton-1889",
-    "taiuru-2016"
-   ],
+   "unassigned_sources": [],
    "check_sources": false
   },
   {
