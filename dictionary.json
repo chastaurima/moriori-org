@@ -4510,7 +4510,9 @@
      "short": "assist",
      "notes": "",
      "examples": [],
-     "sources": [],
+     "sources": [
+      "deighton-1889"
+     ],
      "see_also": [
       "398:1",
       "969:1",
@@ -4542,9 +4544,7 @@
    ],
    "cognate": "awhina",
    "tags": [],
-   "unassigned_sources": [
-    "deighton-1889"
-   ],
+   "unassigned_sources": [],
    "check_sources": false
   },
   {
