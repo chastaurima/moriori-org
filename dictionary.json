@@ -755,7 +755,7 @@
   },
   {
    "id": 7,
-   "headword": "a tche here",
+   "headword": "a che here",
    "senses": [
     {
      "id": 1,
@@ -765,7 +765,8 @@
      "notes": "",
      "examples": [],
      "sources": [
-      "taiuru-2016"
+      "taiuru-2016",
+      "deighton-1889"
      ],
      "see_also": [
       "1029:1",
@@ -774,7 +775,7 @@
      ]
     }
    ],
-   "cognate": "tāharahara",
+   "cognate": "tāharahara / iti haere",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
