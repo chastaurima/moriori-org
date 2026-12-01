@@ -4264,7 +4264,15 @@
      "meaning": "friend, companion, ally.",
      "short": "friend",
      "notes": "",
-     "examples": [],
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Awai, i ‘ha ka nei ka rakau e mahia nei e tauu?",
+       "english": "",
+       "maori": "E hoa, he aha koia nga rakau e mahia nei e tana?",
+       "raw": ""
+      }
+     ],
      "sources": [],
      "see_also": [
       "188:1",
@@ -4280,24 +4288,14 @@
      "meaning": "when followed by kaare, it can mean no, not so.",
      "short": "no, not so",
      "notes": "",
-     "examples": [
-      {
-       "intro": "",
-       "moriori": "Awai, i ‘ha ka nei ka rakau e mahia nei e tauu?",
-       "english": "",
-       "maori": "E hoa, he aha koia nga rakau e mahia nei e tana?",
-       "raw": ""
-      }
-     ],
+     "examples": [],
      "sources": [],
      "see_also": []
     }
    ],
    "cognate": "There's a note in Shand that reads: \"Equivalent to E hoa in Maori\".",
    "tags": [],
-   "unassigned_sources": [
-    "shand-1894"
-   ],
+   "unassigned_sources": [],
    "check_sources": false
   },
   {
