@@ -129527,6 +129527,36 @@
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
+  },
+  {
+   "id": 3337,
+   "headword": "okahu",
+   "senses": [
+    {
+     "id": 1,
+     "type": "noun",
+     "meaning": "weeds / herbage",
+     "short": "weeds / herbage",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Ka timata ka okahu inginei ki ahuru t' whenū(a); i timata ai ko Tongapua ti Hikurangi.",
+       "english": "The weeds or herbage commences now to grow; the soil grows warm. It is because Tongapua is in Hikurangi.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": []
+    }
+   ],
+   "cognate": "Maori: otaota",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
   }
  ]
 }
