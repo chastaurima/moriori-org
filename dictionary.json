@@ -20466,8 +20466,18 @@
      "meaning": "myth, ancient legend, story, oral-history.",
      "short": "legends",
      "notes": "This term is sometimes used to specify the legends that took place on Rēkohu, excluding earlier stories from Hhiawaiki (Hawaiki); Shand refers to this as the Chatham Islands Period. Can be said in the shortened form: hokorong' tiring'",
-     "examples": [],
-     "sources": [],
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "",
+       "english": "Ko Matangiao was the name give to all legends and stories of Hawaiki in contradistinction to Hokorongo-tiring' -- hearing of the ears, which referred to events occurring after the canoes left and came to the islands (Chathams).",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
      "see_also": [
       "682:2",
       "808:1"
