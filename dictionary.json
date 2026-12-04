@@ -52519,7 +52519,15 @@
      "meaning": "very cold, cold.",
      "short": "very cold",
      "notes": "",
-     "examples": [],
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "mataānu",
+       "english": "\"What is that you wear?\" the reply was, \"Puhina -- seal skins -- which cannot be borne for their warmth; but your garments (weruweru) are mataānu -- very cold.\"",
+       "maori": "",
+       "raw": ""
+      }
+     ],
      "sources": [
       "shand-1894"
      ],
