@@ -92945,7 +92945,8 @@
       "1632:1",
       "3007:1",
       "3342:1",
-      "3343:1"
+      "3343:1",
+      "3344:1"
      ]
     }
    ],
@@ -129826,7 +129827,39 @@
       "1604:1",
       "1632:1",
       "3007:1",
-      "3342:1"
+      "3342:1",
+      "3344:1"
+     ]
+    }
+   ],
+   "cognate": "",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3344,
+   "headword": "Hine-ata",
+   "senses": [
+    {
+     "id": 1,
+     "type": "personal name",
+     "meaning": "One of the wives of Tami-hit-ta-ra. Her domain is the morning.",
+     "short": "dawn matriarch",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "",
+       "english": "These were the wives of Tami-hit-ta-ra --Hine-ata, morning, Hina-aotea, noon, and Hina-ahiahi, evening.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [],
+     "see_also": [
+      "3343:1",
+      "1874:1"
      ]
     }
    ],
