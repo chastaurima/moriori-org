@@ -34410,11 +34410,21 @@
     {
      "id": 1,
      "type": "verb",
-     "meaning": "to follow, overtake (passive form has macron)",
+     "meaning": "to follow, overtake.",
      "short": "follow",
      "notes": "There is an example in Shand where ‘hopu’ in the Māori text is translated to ‘kapo’ in the Moriori text.",
-     "examples": [],
-     "sources": [],
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "ka kapo ko Apukura",
+       "english": "Apukura joined in",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
      "see_also": [
       "418:1",
       "420:1",
@@ -34424,7 +34434,7 @@
     {
      "id": 2,
      "type": "verb",
-     "meaning": "to seize, take hold of.",
+     "meaning": "to seize, snatch, take hold of.",
      "short": "seize",
      "notes": "",
      "examples": [
@@ -34443,7 +34453,9 @@
        "raw": ""
       }
      ],
-     "sources": [],
+     "sources": [
+      "shand-1894"
+     ],
      "see_also": []
     },
     {
