@@ -97717,7 +97717,7 @@
      "type": "verb",
      "meaning": "to praise, express thanks.",
      "short": "praise",
-     "notes": "Though the word ‘taumaha’ is used commonly as a way to express gratitude to other people, it was traditionally the name of a ceremonial offering in which those gathering food would place some of their spoils on an altar or tuahu as a way to express thanks to the Gods (Etchu). However, some speakers are uncomfortable with this usage, as taumaha also carries the meaning of “heavy” or “weighty”, which can seem at odds with the sentiment of giving thanks. For this reason, there remains ongoing discussion about the most appropriate way to express gratitude in modern Moriori.\n\nShand, A. (1894, June) refers to the thanksgiving ceremony, however, the modern use of giving thanks and showing gratitude is a modern adaptation and not a traditional Moriori word.\n\nThere is no traditional Moriori word that directly translates as “thank you”. Like many Polynesian cultures, gratitude was traditionally expressed through actions, reciprocity, acknowledgement, and relationships rather than a dedicated phrase. As a result, words such as takina (“good”, “well”) can be used to convey appreciation, much as Cook Islands Māori speakers use meitaki (“good”, “excellent”), which has come to mean “thank you”.",
+     "notes": "Though the word ‘taumaha’ is used commonly as a way to express gratitude to other people, it was traditionally the name of a ceremonial offering in which those gathering food would place some of their spoils on an altar or tuahu as a way to express thanks to the Gods (Etchu). However, some speakers are uncomfortable with this usage, as taumaha also carries the meaning of “heavy” or “weighty”, which can seem at odds with the sentiment of giving thanks. For this reason, there remains ongoing discussion about the most appropriate way to express gratitude in modern Moriori.\n\nShand, A. (1894, June) refers to the thanksgiving ceremony, noting that people engaged in certain food-procurement activities became tapu, rendering them unable to eat specific types of food until the weight of their tapu had been lifted. They must return home with the procured food, be \"taumahatia\" and the food eaten inside the house. \n\nThe modern use of giving thanks and showing gratitude is a modern adaptation and not a traditional Moriori word.\n\nThere is no traditional Moriori word that directly translates as “thank you”. Like many Polynesian cultures, gratitude was traditionally expressed through actions, reciprocity, acknowledgement, and relationships rather than a dedicated phrase. As a result, words such as takina (“good”, “well”) can be used to convey appreciation, much as Cook Islands Māori speakers use meitaki (“good”, “excellent”), which has come to mean “thank you”.",
      "examples": [],
      "sources": [],
      "see_also": [
@@ -97738,6 +97738,26 @@
      "see_also": [
       "3080:3"
      ]
+    },
+    {
+     "id": 4,
+     "type": "verb",
+     "meaning": "Be freed from the weight of tapu caused be certain food procurement activities.",
+     "short": "",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "",
+       "english": "It may also be added that people going to fish were tapu, and might not eat abroad, but must bring the food home, where a Taumaha --thanksgiving-- was first offered, then they might eat.  If the food was fish, Pauas, and fernroot it might be eaten outside; but if birds, Porure, and Patiki were included, it must be taumahatia and eaten inside the house.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": []
     }
    ],
    "cognate": "Taumaha (karakia of thanks)",
