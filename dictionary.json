@@ -92948,7 +92948,8 @@
       "3343:1",
       "3344:1",
       "3345:1",
-      "3346:1"
+      "3346:1",
+      "3347:1"
      ]
     }
    ],
@@ -129832,7 +129833,8 @@
       "3342:1",
       "3344:1",
       "3345:1",
-      "3346:1"
+      "3346:1",
+      "3347:1"
      ]
     }
    ],
@@ -129936,6 +129938,39 @@
      "see_also": [
       "3345:1",
       "3344:1",
+      "3343:1",
+      "1874:1"
+     ]
+    }
+   ],
+   "cognate": "",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3347,
+   "headword": "Tchi-ata-o-Heia",
+   "senses": [
+    {
+     "id": 1,
+     "type": "noun",
+     "meaning": "The name of the rope used by Maui and his brothers which bound the sun deity Tami-ta-ra.",
+     "short": "sun-binding rope",
+     "notes": "Sun binding rope is a modern interpretation based on the description given by Shand. A possible closer approximation of the name would be \"The morning [the sun] was ensnared\".\nTchi ata - the morning\no Heia - of ensnarement. Hei meaning to noose, to snare.",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "",
+       "english": "The rope with which the sun was tied was Tchi-ata-o-Heia, which is represented by the long horizontal streaks of cloud seen at morning dawn.",
+       "maori": "Ko te taura i herea ai te ra, ko \"tch ata o Heia\", koia nga pokeao hipae roroa e kitea ake ana me ka haehae te ata.",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
       "3343:1",
       "1874:1"
      ]
