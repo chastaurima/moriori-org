@@ -130058,6 +130058,36 @@
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
+  },
+  {
+   "id": 3350,
+   "headword": "te-kahi-a-nuku",
+   "senses": [
+    {
+     "id": 1,
+     "type": "noun",
+     "meaning": "An ancient word used in a karakii acknowledging Rangitokona, who brought forth light into the world by separating Rangi and Papa",
+     "short": "",
+     "notes": "Shand gives the footnote \"Of this part, none of the Morioris can give the meaning. The words memea and kahi are ancient words which the reciter of this could not explain. The Maori meanings assigned do not apply or fit in with the sense in this case.\"\n\nHowever, Williams Maori Dictionary (H.W.Williams, 1917) also contains this exact phrase, meaning to wedge.\n",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Ko Rangitokona tokono i tche rangi, ko Rangitokona i tche ătă, ka tu te pou ki ru pakira o tă rangi, ki ru pehore o tă rangi; ka tu te mĕmĕa-a-nuku, ka tu te mĕmĕa-a-rangi, ka tu te kahi-a-nuku, ka tu te kahī-a-rangi, ka tu te pou, te pou, ka tu te pou, te pourangi, e.",
+       "english": "Rangitokona prop up the heaven, Rangitokona prop up the morning. The pilliar stands in the baldness of heaven, in the bare part of heaven. * * The pillar stands, the pillar -- the pillar stands, the pillar of heaven.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": []
+    }
+   ],
+   "cognate": "",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
   }
  ]
 }
