@@ -15063,9 +15063,29 @@
       "1990:1",
       "2503:1"
      ]
+    },
+    {
+     "id": 2,
+     "type": "verb",
+     "meaning": "skipping with a rope",
+     "short": "jump rope",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "hiti",
+       "english": "for amusements, the people had high-jumping, called Poi, and Hiti; skipping with a rope;",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": []
     }
    ],
-   "cognate": "",
+   "cognate": "Maori: piupiu",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
