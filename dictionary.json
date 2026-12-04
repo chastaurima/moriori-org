@@ -130134,6 +130134,36 @@
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
+  },
+  {
+   "id": 3352,
+   "headword": "ne",
+   "senses": [
+    {
+     "id": 1,
+     "type": "(particle)",
+     "meaning": "indeed",
+     "short": "indeed",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Ne! ka pu hoki i tangat’ o Rangitihi?",
+       "english": "Indeed! Have the people of Rangitihi again collected?",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": []
+    }
+   ],
+   "cognate": "ia nā",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
   }
  ]
 }
