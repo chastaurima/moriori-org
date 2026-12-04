@@ -92939,7 +92939,8 @@
       "1603:1",
       "1604:1",
       "1632:1",
-      "3007:1"
+      "3007:1",
+      "3342:1"
      ]
     }
    ],
@@ -129755,6 +129756,38 @@
     }
    ],
    "cognate": "Maori: Ati, Ngai, Ngati",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3342,
+   "headword": "Hitinga-ta-ra",
+   "senses": [
+    {
+     "id": 1,
+     "type": "noun",
+     "meaning": "The abode of the sun, i.e where the sun dwells / lives.",
+     "short": "rising of the sun",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "",
+       "english": "He, with his younger brothers, arranged that they should lay a snare at the pit of the sun, at Hitinga-ta-ra (rising of the sun); they laid the snare at night and finished it, and when the sun's head appeared, Maui and his younger brothers pulled it.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "1874:1"
+     ]
+    }
+   ],
+   "cognate": "",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
