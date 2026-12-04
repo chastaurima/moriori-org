@@ -79146,7 +79146,8 @@
       "1604:1",
       "1632:2",
       "3007:2",
-      "1874:1"
+      "1874:1",
+      "3343:1"
      ]
     }
    ],
@@ -79173,7 +79174,8 @@
       "1603:1",
       "1632:1",
       "3007:1",
-      "1874:1"
+      "1874:1",
+      "3343:1"
      ]
     }
    ],
@@ -80406,7 +80408,8 @@
      "see_also": [
       "1604:1",
       "3007:1",
-      "1874:1"
+      "1874:1",
+      "3343:1"
      ]
     },
     {
@@ -80453,7 +80456,8 @@
      "see_also": [
       "1604:1",
       "1632:1",
-      "1874:1"
+      "1874:1",
+      "3343:1"
      ]
     },
     {
@@ -92940,7 +92944,8 @@
       "1604:1",
       "1632:1",
       "3007:1",
-      "3342:1"
+      "3342:1",
+      "3343:1"
      ]
     }
    ],
@@ -129783,7 +129788,45 @@
       "shand-1894"
      ],
      "see_also": [
-      "1874:1"
+      "1874:1",
+      "3343:1"
+     ]
+    }
+   ],
+   "cognate": "",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3343,
+   "headword": "Tami-hit-ta-ra",
+   "senses": [
+    {
+     "id": 1,
+     "type": "personal noun",
+     "meaning": "the sun god.",
+     "short": "the sun god",
+     "notes": "Shand adds the footnote that the Maori equivalent is \"Tama-whiti-te-ra.\"",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "",
+       "english": "These were the wives of Tami-hit-ta-ra -- Hine-ata, morning, Hina-aotea, noon, and Hina-ahiahi, evening.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "1874:1",
+      "1603:1",
+      "1604:1",
+      "1632:1",
+      "3007:1",
+      "3342:1"
      ]
     }
    ],
