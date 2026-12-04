@@ -92950,7 +92950,8 @@
       "3345:1",
       "3346:1",
       "3347:1",
-      "3348:1"
+      "3348:1",
+      "3349:1"
      ]
     }
    ],
@@ -129836,7 +129837,8 @@
       "3345:1",
       "3346:1",
       "3347:1",
-      "3348:1"
+      "3348:1",
+      "3349:1"
      ]
     }
    ],
@@ -129871,7 +129873,8 @@
       "3343:1",
       "1874:1",
       "3345:1",
-      "3346:1"
+      "3346:1",
+      "3349:1"
      ]
     }
    ],
@@ -129906,7 +129909,8 @@
       "3344:1",
       "3343:1",
       "1874:1",
-      "3346:1"
+      "3346:1",
+      "3349:1"
      ]
     }
    ],
@@ -129941,7 +129945,8 @@
       "3345:1",
       "3344:1",
       "3343:1",
-      "1874:1"
+      "1874:1",
+      "3349:1"
      ]
     }
    ],
@@ -130010,6 +130015,42 @@
       "3347:1",
       "3343:1",
       "1874:1"
+     ]
+    }
+   ],
+   "cognate": "",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3349,
+   "headword": "Hina-ata",
+   "senses": [
+    {
+     "id": 1,
+     "type": "personal name",
+     "meaning": "A deity. One of the wives of Tami-hit-ta-ra. Her domain is the morning.",
+     "short": "Deity - dawn matriarch",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "",
+       "english": "These were the wives of Tami-hit-ta-ra -- Hine-ata, morning, Hina-aotea, noon, and Hina-ahiahi, evening.",
+       "maori": "Ko nga wahine enei a Tami-hit-ta-ra -- Ko Hina-ata to te ata, ko Hina-aotea to te awatea, ko Hina-ahiahi to te po.",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "3344:1",
+      "3343:1",
+      "1874:1",
+      "3345:1",
+      "3346:1"
      ]
     }
    ],
