@@ -73694,7 +73694,8 @@
      ],
      "see_also": [
       "2976:1",
-      "2977:1"
+      "2977:1",
+      "3338:1"
      ]
     }
    ],
@@ -73728,7 +73729,8 @@
      ],
      "see_also": [
       "1482:1",
-      "2977:1"
+      "2977:1",
+      "3338:1"
      ]
     }
    ],
@@ -73762,7 +73764,8 @@
      ],
      "see_also": [
       "1482:1",
-      "2976:1"
+      "2976:1",
+      "3338:1"
      ]
     }
    ],
@@ -129561,6 +129564,40 @@
     }
    ],
    "cognate": "Maori: otaota",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3338,
+   "headword": "perer' mounu",
+   "senses": [
+    {
+     "id": 1,
+     "type": "noun",
+     "meaning": "duck moulting [season]",
+     "short": "moulting duck",
+     "notes": "Based on the given context, \"mounu\" holds the idea of: \nto draw out, to pull out, to come out, loosened, to be taken off (as a coat / clothing.)\nMaori also has the same phrase \"pārera maunu\".",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "perer' mounu",
+       "english": "There were also several varieties of the duck (Perer'), which were snared in pools or ponds, or driven ashore in the moulting season (Perer' mounu).",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "1482:1",
+      "2976:1",
+      "2977:1"
+     ]
+    }
+   ],
+   "cognate": "Maori: pārera maunu",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
