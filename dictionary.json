@@ -129662,7 +129662,41 @@
      "sources": [
       "shand-1894"
      ],
-     "see_also": []
+     "see_also": [
+      "3340:1"
+     ]
+    }
+   ],
+   "cognate": "Maori: Ati, Ngai, Ngati",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3340,
+   "headword": "Etchi",
+   "senses": [
+    {
+     "id": 1,
+     "type": "noun",
+     "meaning": "1. ancient tribe",
+     "short": "ancient tribe",
+     "notes": "This word seems to only be reserved to describe those that voyaged from Hhiawaiki to Rekohu.",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "",
+       "english": "Ati (Maori), Etchi (Moriori) appears recognisable in the names of some of their tribes sections of which came in the canoes from Hawaiki to the Chatham Islands. Tch Eti-ao, Tch Ei-tara.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "3339:1"
+     ]
     }
    ],
    "cognate": "Maori: Ati, Ngai, Ngati",
