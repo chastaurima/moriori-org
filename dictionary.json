@@ -130141,7 +130141,7 @@
    "senses": [
     {
      "id": 1,
-     "type": "(particle)",
+     "type": "particle",
      "meaning": "indeed",
      "short": "indeed",
      "notes": "",
