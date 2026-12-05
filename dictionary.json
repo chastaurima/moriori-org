@@ -130164,6 +130164,43 @@
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
+  },
+  {
+   "id": 3353,
+   "headword": "hunonga",
+   "senses": [
+    {
+     "id": 1,
+     "type": "noun",
+     "meaning": "son-in-law.",
+     "short": "son-in-law",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "K’ hara mai ka ah i tona hunonga manawa?",
+       "english": "He comes to do what with his own son-in-law?",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Whawhakia to hunonga",
+       "english": "Lay hands on your son-in-law",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": []
+    }
+   ],
+   "cognate": "hunaonga",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
   }
  ]
 }
