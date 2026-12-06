@@ -77769,7 +77769,8 @@
       "2995:1",
       "1606:1",
       "3000:1",
-      "3354:1"
+      "3354:1",
+      "3355:1"
      ]
     }
    ],
@@ -77797,7 +77798,8 @@
       "1570:1",
       "1606:1",
       "3000:1",
-      "3354:1"
+      "3354:1",
+      "3355:1"
      ]
     }
    ],
@@ -80709,7 +80711,8 @@
       "3009:1",
       "1881:1",
       "2568:1",
-      "3354:1"
+      "3354:1",
+      "3355:1"
      ]
     }
    ],
@@ -80760,7 +80763,8 @@
       "1637:1",
       "1881:1",
       "2568:1",
-      "3354:1"
+      "3354:1",
+      "3355:1"
      ]
     }
    ],
@@ -82586,7 +82590,8 @@
      "see_also": [
       "486:1",
       "1488:1",
-      "3354:1"
+      "3354:1",
+      "3355:1"
      ]
     }
    ],
@@ -115724,7 +115729,8 @@
      "examples": [],
      "sources": [],
      "see_also": [
-      "3354:1"
+      "3354:1",
+      "3355:1"
      ]
     },
     {
@@ -130250,11 +130256,57 @@
       "1679:1",
       "2995:1",
       "1570:1",
-      "2303:2"
+      "2303:2",
+      "3355:1"
      ]
     }
    ],
    "cognate": "Maori: māwe, māue",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3355,
+   "headword": "makoha",
+   "senses": [
+    {
+     "id": 1,
+     "type": "verb",
+     "meaning": "to be clear / undisturbed / tranquil",
+     "short": "undisturbed / tranquil / clear",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Kanei ka whati te rangi, kanei ka makoha.",
+       "english": "Now thunder peals, now it clears off.",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Kanei ka whatiia, kanei ka makoha.",
+       "english": "Now thunder peals, now it clears off.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "3354:1",
+      "1637:1",
+      "3009:1",
+      "1679:1",
+      "2995:1",
+      "1570:1",
+      "2303:2"
+     ]
+    }
+   ],
+   "cognate": "Maori: mākoha",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
