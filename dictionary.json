@@ -77768,7 +77768,8 @@
       "844:1",
       "2995:1",
       "1606:1",
-      "3000:1"
+      "3000:1",
+      "3354:1"
      ]
     }
    ],
@@ -77795,7 +77796,8 @@
       "844:1",
       "1570:1",
       "1606:1",
-      "3000:1"
+      "3000:1",
+      "3354:1"
      ]
     }
    ],
@@ -80706,7 +80708,8 @@
       "1542:1",
       "3009:1",
       "1881:1",
-      "2568:1"
+      "2568:1",
+      "3354:1"
      ]
     }
    ],
@@ -80756,7 +80759,8 @@
       "1542:1",
       "1637:1",
       "1881:1",
-      "2568:1"
+      "2568:1",
+      "3354:1"
      ]
     }
    ],
@@ -82581,7 +82585,8 @@
      ],
      "see_also": [
       "486:1",
-      "1488:1"
+      "1488:1",
+      "3354:1"
      ]
     }
    ],
@@ -115718,7 +115723,9 @@
      "notes": "",
      "examples": [],
      "sources": [],
-     "see_also": []
+     "see_also": [
+      "3354:1"
+     ]
     },
     {
      "id": 3,
@@ -130211,6 +130218,43 @@
     }
    ],
    "cognate": "hunaonga",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3354,
+   "headword": "maewa",
+   "senses": [
+    {
+     "id": 1,
+     "type": "verb",
+     "meaning": "to swirl / wave as a tree in the wind, or as seaweed in the water.",
+     "short": "swirl / wave (as a tree)",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "E euwha i ru pua o ta rakau, euwha i ta rau o ta rakau, euwha i te maewa o ta rakau, euwha i te makoha o ta rakau, euwha i te tauira o ta rakau, i te whakaoti o ta rakau; e euwha ka tipu, e euwha ka ora, ka ora ko ta rangi e. Tumi euwha, tumi euwha e tu ta rangi ka ora.",
+       "english": "Heap it in the flower of the tree, heap it in the leaf of the tree, heap it in the swaying of the tree, heap it in the waving of the tree, heap it in the pattern of the tree, heap it in the finishing of the tree; heap it, it grows; heap it, it lives; the heaven lives, e! Stem heaped up, let the heaven stand which lives.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "1637:1",
+      "3009:1",
+      "1679:1",
+      "2995:1",
+      "1570:1",
+      "2303:2"
+     ]
+    }
+   ],
+   "cognate": "Maori: māwe, māue",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
