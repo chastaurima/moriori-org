@@ -30247,7 +30247,22 @@
      "meaning": "last night.",
      "short": "last night",
      "notes": "Sometimes refers to \"at night\" in Shand.",
-     "examples": [],
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Ko tc hunga tō ratau ko tc hunga takitahi e noho mai i tchē tihi o Rangitihi, k’ hokotarere mai a Tarere ma kia Moe ma i ka tao tangihi mai e Tarere ma i rung’ i ta uruhou a ta Rauru i ri po ake.",
+       "english": "But the valiant and the noble people stayed on one pinnacle (or summit) of Rangitihi where Tarere and others showed to Moe and party the spears which Tarere and party took from the Rauru \"Uruhou\" the night before.",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ka ki mai a Moe, “O o, ka moe au nei i ri po, ka ara tongonei ure i tch ao nei hokoara i au nei.”",
+       "english": "Moe replied, \"Yes, I sleep at night, but my ure wakes in the day to keep me awake.\"",
+       "maori": "",
+       "raw": ""
+      }
+     ],
      "sources": [
       "deighton-1889"
      ],
