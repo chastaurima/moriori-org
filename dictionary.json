@@ -130400,6 +130400,36 @@
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
+  },
+  {
+   "id": 3357,
+   "headword": "i tena wa i tena wa",
+   "senses": [
+    {
+     "id": 1,
+     "type": "idiom",
+     "meaning": "from time to time.",
+     "short": "from time to time",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "i tena wa, i tena wa ka ngaro tc hungă o Rupou, tchiei kitē te mē nan' e huna, ka tchĕ ah' ranei, ka tche ah' ranei.",
+       "english": "From time to time Rupou's people were missed, nor could it be discovered what had caused the disappearance what had been done, what had been done.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": []
+    }
+   ],
+   "cognate": "",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
   }
  ]
 }
