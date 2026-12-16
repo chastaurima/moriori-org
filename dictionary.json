@@ -35281,17 +35281,26 @@
   },
   {
    "id": 660,
-   "headword": "karāpuna",
+   "headword": "karapuna",
    "senses": [
     {
      "id": 1,
      "type": "noun",
-     "meaning": "ancestors.",
-     "short": "ancestors",
-     "notes": "",
-     "examples": [],
+     "meaning": "ancestor (plural). ",
+     "short": "ancestor (plural)",
+     "notes": "This word already includes the definite article (ka). A more accurate rendering would be \"ka rapuna\". \nDeighton often affixes word particles (ke, ka) to root words, further examples of this pattern are below:\nAccompany: Kehere tahe taua -> Ke here tahe taua - \"Let's accompany each other.\"\nDrowned: Kamate ko ro te wai -> Ka mate ko ro te wai - \"[They] died in the water.\"\nHesitate: Kahewa te tangata -> Ka hewa te tangata - \"The man hesitates.\"",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "",
+       "english": "Ancestor: Tupună (singular), Karapuna (plural)",
+       "maori": "",
+       "raw": ""
+      }
+     ],
      "sources": [
-      "mist-2020"
+      "mist-2020",
+      "deighton-1889"
      ],
      "see_also": [
       "2323:1",
