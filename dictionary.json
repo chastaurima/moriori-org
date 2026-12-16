@@ -22087,13 +22087,22 @@
        "english": "Titapu slowly pushed the spear forward over the roof of the cave until the point of the spear reached Moe’s stomach.",
        "maori": "",
        "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ka hana kitē e tatau me hokototoro e tatau i ka toto",
+       "english": "When we see (the footsteps) we will trace (them) by the blood",
+       "maori": "",
+       "raw": ""
       }
      ],
-     "sources": [],
+     "sources": [
+      "shand-1894"
+     ],
      "see_also": []
     }
    ],
-   "cognate": "",
+   "cognate": "Maori: toro",
    "tags": [],
    "unassigned_sources": [
     "shand-1894"
