@@ -130547,6 +130547,43 @@
     "shand-1894"
    ],
    "check_sources": false
+  },
+  {
+   "id": 3360,
+   "headword": "ta",
+   "senses": [
+    {
+     "id": 1,
+     "type": "interjection",
+     "meaning": "An interjection / onomatopoeia used when a strike has landed successfully.",
+     "short": "",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "ka ari tao a Kotare ka tu ki Tch Apaka, ka ari tao o Morongo-tawhio, ta! ka tu ki a Tch Apaka, ka whati enakĕ ka tao erū.",
+       "english": "Kotare levelled his spear, it hit Tch Apăkā. Morongō-tawhio levelled his spear— tă! it hit Tch Apăkā, both spears broke.",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ka ari tao a Rupou, na ko Tch Apiki, ta!",
+       "english": "Rupou levelled his spear; it hit Tch Apikī -- tă!",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": []
+    }
+   ],
+   "cognate": "",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
   }
  ]
 }
