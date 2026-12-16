@@ -9890,7 +9890,8 @@
       "1042:1",
       "1043:1",
       "1392:1",
-      "2051:1"
+      "2051:1",
+      "3359:1"
      ]
     }
    ],
@@ -23292,7 +23293,8 @@
       "1042:1",
       "1043:1",
       "1392:1",
-      "2051:1"
+      "2051:1",
+      "3359:1"
      ]
     },
     {
@@ -23349,7 +23351,8 @@
       "1042:1",
       "1043:1",
       "1392:1",
-      "2051:1"
+      "2051:1",
+      "3359:1"
      ]
     },
     {
@@ -51961,7 +51964,8 @@
       "2727:1",
       "1043:1",
       "1392:1",
-      "2051:1"
+      "2051:1",
+      "3359:1"
      ]
     }
    ],
@@ -51988,7 +51992,8 @@
       "2727:1",
       "1042:1",
       "1392:1",
-      "2051:1"
+      "2051:1",
+      "3359:1"
      ]
     },
     {
@@ -69569,7 +69574,8 @@
       "2727:1",
       "1042:1",
       "1043:1",
-      "2051:1"
+      "2051:1",
+      "3359:1"
      ]
     }
    ],
@@ -103172,7 +103178,8 @@
       "2727:1",
       "1042:1",
       "1043:1",
-      "1392:1"
+      "1392:1",
+      "3359:1"
      ]
     },
     {
@@ -103183,7 +103190,9 @@
      "notes": "",
      "examples": [],
      "sources": [],
-     "see_also": []
+     "see_also": [
+      "3359:2"
+     ]
     }
    ],
    "cognate": "tū",
@@ -130485,6 +130494,58 @@
    "cognate": "tūpuna, tīpuna",
    "tags": [],
    "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3359,
+   "headword": "tu",
+   "senses": [
+    {
+     "id": 1,
+     "type": "verb",
+     "meaning": "wound, hit",
+     "short": "wound",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "ka ari tao a Kotare ka tu ki Tch Apaka, ka ari tao o Morongo-tawhio, ta! ka tu ki a Tch Apaka, ka whati enakĕ ka tao erū.",
+       "english": "Kotare levelled his spear, it hit Tch Apăkā. Morongō-tawhio levelled his spear— tă! it hit Tch Apăkā, both spears broke.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "2051:1",
+      "161:1",
+      "421:1",
+      "2727:1",
+      "1042:1",
+      "1043:1",
+      "1392:1"
+     ]
+    },
+    {
+     "id": 2,
+     "type": "noun",
+     "meaning": "wound, injury.",
+     "short": "wound",
+     "notes": "",
+     "examples": [],
+     "sources": [],
+     "see_also": [
+      "2051:2"
+     ]
+    }
+   ],
+   "cognate": "tū",
+   "tags": [],
+   "unassigned_sources": [
+    "shand-1894"
+   ],
    "check_sources": false
   }
  ]
