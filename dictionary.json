@@ -27583,10 +27583,26 @@
      "type": "noun",
      "meaning": "piece, bit, portion, chip, splinter.",
      "short": "bit",
-     "notes": "Though not a traditional application, hunu has been used as a contemporary term for percent in modern Moriori.",
-     "examples": [],
+     "notes": "Though not a traditional application, hunu has been used as a contemporary term for percent in modern Moriori.\n\nDeighton's wordlist often affixes word particles to root words, or provides whole phrases to describe a single English word. In this example, \"i te\" is the determiner word particle (one, a, an, a certain, particular) with the root word being \"hunu\". \nShand follows the same pattern with the use of \"i tche\".",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "",
+       "english": "Bit -- I te Hunu, i te maramara, i te pito",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ka huna rauu i tche hunū o Heauparua, ka maurī e rauu ko ro kuha maui.",
+       "english": "They hid a certain portion of Heauparua, they took the left thigh.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
      "sources": [
-      "deighton-1889"
+      "deighton-1889",
+      "shand-1894"
      ],
      "see_also": [
       "472:1",
