@@ -281,6 +281,12 @@
    "short": "Source unknown",
    "citation": "Source unknown",
    "quick": false
+  },
+  {
+   "id": "a-moriori-podcast-2026",
+   "short": "A Moriori Podcast 2026",
+   "citation": "Ihira (Host). (2026). A Moriori Podcast [Audio podcast]. https://amorioripodcast.yb.fm/",
+   "quick": false
   }
  ],
  "entries": [
@@ -130623,6 +130629,36 @@
     }
    ],
    "cognate": "",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3361,
+   "headword": "pahepurangi",
+   "senses": [
+    {
+     "id": 1,
+     "type": "noun",
+     "meaning": "podcast",
+     "short": "podcast",
+     "notes": "A modern term built from words \"pahe\" - to exclaim, and \"purangi\" - internet.",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Kioranga! Tchak' ingō ko Ihira, kohi mai ra ki tchia pahepurangi Moriori. ",
+       "english": "Greetings! My name is Ihira, welcome to this Moriori podcast.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "a-moriori-podcast-2026"
+     ],
+     "see_also": []
+    }
+   ],
+   "cognate": "Maori: pāhorangi",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
