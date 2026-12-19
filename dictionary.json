@@ -10052,7 +10052,8 @@
       "3286:1",
       "3287:1",
       "708:1",
-      "3334:1"
+      "3334:1",
+      "3363:1"
      ]
     },
     {
@@ -10290,7 +10291,8 @@
      "sources": [],
      "see_also": [
       "87:1",
-      "2104:1"
+      "2104:1",
+      "3363:1"
      ]
     },
     {
@@ -10353,7 +10355,8 @@
      "sources": [],
      "see_also": [
       "87:1",
-      "2104:1"
+      "2104:1",
+      "3363:1"
      ]
     },
     {
@@ -43286,7 +43289,8 @@
      "see_also": [
       "770:1",
       "2820:1",
-      "850:1"
+      "850:1",
+      "3363:1"
      ]
     }
    ],
@@ -130756,6 +130760,41 @@
     }
    ],
    "cognate": "kahore / kaore",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3363,
+   "headword": "Korumai ra",
+   "senses": [
+    {
+     "id": 1,
+     "type": "",
+     "meaning": "You two come here.",
+     "short": "you two come here",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Korumai ra",
+       "english": "",
+       "maori": "Haere mai korua",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "turukehu-1867-moriori-wordlist"
+     ],
+     "see_also": [
+      "2656:1",
+      "2659:1",
+      "163:1",
+      "846:1"
+     ]
+    }
+   ],
+   "cognate": "",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
