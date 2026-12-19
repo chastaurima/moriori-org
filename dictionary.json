@@ -55181,7 +55181,8 @@
       "3296:1",
       "3297:1",
       "3298:1",
-      "3299:1"
+      "3299:1",
+      "3364:1"
      ]
     },
     {
@@ -55237,7 +55238,8 @@
       "3296:1",
       "3297:1",
       "3298:1",
-      "3299:1"
+      "3299:1",
+      "3364:1"
      ]
     },
     {
@@ -100457,7 +100459,8 @@
       "3297:2",
       "3298:2",
       "3299:2",
-      "3333:1"
+      "3333:1",
+      "3364:2"
      ]
     },
     {
@@ -125070,7 +125073,8 @@
       "3296:1",
       "3297:1",
       "3298:1",
-      "3299:1"
+      "3299:1",
+      "3364:1"
      ]
     },
     {
@@ -125163,7 +125167,8 @@
       "3296:1",
       "3297:1",
       "3298:1",
-      "3299:1"
+      "3299:1",
+      "3364:1"
      ]
     },
     {
@@ -125256,7 +125261,8 @@
       "3295:1",
       "3297:1",
       "3298:1",
-      "3299:1"
+      "3299:1",
+      "3364:1"
      ]
     },
     {
@@ -125276,7 +125282,8 @@
      ],
      "sources": [],
      "see_also": [
-      "2021:1"
+      "2021:1",
+      "3364:2"
      ]
     }
    ],
@@ -125349,7 +125356,8 @@
       "3295:1",
       "3296:1",
       "3298:1",
-      "3299:1"
+      "3299:1",
+      "3364:1"
      ]
     },
     {
@@ -125442,7 +125450,8 @@
       "3295:1",
       "3296:1",
       "3297:1",
-      "3299:1"
+      "3299:1",
+      "3364:1"
      ]
     },
     {
@@ -125535,7 +125544,8 @@
       "3295:1",
       "3296:1",
       "3297:1",
-      "3298:1"
+      "3298:1",
+      "3364:1"
      ]
     },
     {
@@ -130797,6 +130807,111 @@
    "cognate": "",
    "tags": [],
    "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3364,
+   "headword": "te whe",
+   "senses": [
+    {
+     "id": 1,
+     "type": "location",
+     "meaning": "where? what place? (often followed by koa)",
+     "short": "where?",
+     "notes": "Whē is generally preceded by “i” or “ki” to indicate direction of travel. “I whē” is for describing where they traveled to (past tense). “Ki whē” or “Ko hē” is for describing where they are currently travelling to or where they will travel to (current and future tense).\n\nWhereas, Tchewhē, Tchiwhe, and Tehē are used to describe the location of someone or something.",
+     "examples": [
+      {
+       "intro": "Turukehu 1867 Moriori Wordlist",
+       "moriori": "Te whe koa nei ko me ma",
+       "english": "",
+       "maori": "Kei hea a mea ma",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Tehē koa ta koru tane?",
+       "english": "Where is your husband?",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Tehe koa nei o Taokete?",
+       "english": "Where is your brothers in law?",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Tchewhē ka nei tchia hunū ki tchia mata hokowahi?",
+       "english": "Where truly is the place of the fearsome faces?",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Me kaw’ ki whē?",
+       "english": "To where shall I bear it?",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "I whē koa nei ko?",
+       "english": "Where have you been?",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Tchewhē i a ko?",
+       "english": "Where of you is it?",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894",
+      "turukehu-1867-moriori-wordlist"
+     ],
+     "see_also": [
+      "3296:1",
+      "1100:1",
+      "2884:1",
+      "2509:1",
+      "3295:1",
+      "3297:1",
+      "3298:1",
+      "3299:1"
+     ]
+    },
+    {
+     "id": 2,
+     "type": "location",
+     "meaning": "how high?",
+     "short": "how high?",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Ko ro kainga o to ratau matu tchiwhe, tchiwhe no atu.",
+       "english": "The home of their father was very, very far away.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [],
+     "see_also": [
+      "3296:2",
+      "2021:1"
+     ]
+    }
+   ],
+   "cognate": "kei whea? kei hea?",
+   "tags": [],
+   "unassigned_sources": [
+    "shand-1894"
+   ],
    "check_sources": false
   }
  ]
