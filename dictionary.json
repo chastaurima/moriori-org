@@ -48634,17 +48634,18 @@
      "type": "noun",
      "meaning": "warrior.",
      "short": "warrior",
-     "notes": "It is possible that earlier work may have misinterpreted the following sentence from Shand, mistakenly identifying mana as the word for “warrior,” when it is more likely that “tō” carries that meaning in this context:\n\nKo wai tō mana e rere ko ro peepē ra?\n(Who is the warrior who will attack the canoe yonder?)",
+     "notes": "Earlier work may have misinterpreted the following sentence from Shand, mistakenly identifying \"mana\" as the word for “warrior,” whereas “tō” is used throughout Shand's work to mean \"warrior\". We can surmise that \"mana\" here in this example is marking the agent (\"who will attack\") in the relative clause.\n\nKo wai tō mana e rere ko ro peepē ra?\n(Who is the warrior who will attack the canoe yonder?)",
      "examples": [],
      "sources": [
-      "middleton-2023"
+      "middleton-2023",
+      "shand-1894"
      ],
      "see_also": [
       "2180:1"
      ]
     }
    ],
-   "cognate": "",
+   "cognate": "Maori: Māna",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
