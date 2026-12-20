@@ -130976,7 +130976,7 @@
      "type": "negative particle, past tense",
      "meaning": "did not, was not, didn't, wasn't — negates completed actions or past states. Precedes the predicate directly (glossed as PST.NEG in grammatical analysis, distinct from the clause-taking behaviour of ekor'/ekore).",
      "short": "did not, was not",
-     "notes": "Contrasts in tense with ekor'/ekore: tchiei is used for events that already happened or failed to happen, while ekore is reserved for future, general, or modal negation. Unlike ekore, tchiei does not require a following complementiser clause. Williams (1919) notes this word belongs to a wider Polynesian negator set beyond the immediate Māori-Moriori pair, with cognate forms recorded in Marquesan (tie), Tikopia (sie), Nukuria (teai), and Sikaiana (seai) — suggesting tchiei reflects an inherited Polynesian negative particle rather than an independent Moriori development. Shand (1911) consistently writes the form as tchiei or tchei throughout his narratives (e.g. tchiei tau, tchei e ngaro, tchiei mate, tchiei riro), and this spelling is retained where Middleton (2023, 2024) quotes Shand directly. Williams (1919), working from Deighton's material rather than Shand's narratives, records the form as t'iei in his cross-Polynesian cognate comparison.",
+     "notes": "\"koai\" - this could possibly be a truncation of \"koa nei / kanei\", an emphatic particle.\n\nContrasts in tense with ekor'/ekore: tchiei is used for events that already happened or failed to happen, while ekore is reserved for future, general, or modal negation. Unlike ekore, tchiei does not require a following complementiser clause. Williams (1919) notes this word belongs to a wider Polynesian negator set beyond the immediate Māori-Moriori pair, with cognate forms recorded in Marquesan (tie), Tikopia (sie), Nukuria (teai), and Sikaiana (seai) — suggesting tchiei reflects an inherited Polynesian negative particle rather than an independent Moriori development. Shand (1911) consistently writes the form as tchiei or tchei throughout his narratives (e.g. tchiei tau, tchei e ngaro, tchiei mate, tchiei riro), and this spelling is retained where Middleton (2023, 2024) quotes Shand directly. Williams (1919), working from Deighton's material rather than Shand's narratives, records the form as t'iei in his cross-Polynesian cognate comparison.",
      "examples": [
       {
        "intro": "Turukehu 1867 Moriori Wordlist",
@@ -130984,33 +130984,9 @@
        "english": "",
        "maori": "Kaore au i kite",
        "raw": ""
-      },
-      {
-       "intro": "",
-       "moriori": "Tchiei tau t' huri mai a Rakei I tao",
-       "english": "Rakei did not ward it off properly",
-       "maori": "",
-       "raw": ""
-      },
-      {
-       "intro": "",
-       "moriori": "I 'ha ko' te tiri ei ki to tauu kahutŏtŏ?",
-       "english": "Why did you not spare our nephew?",
-       "maori": "",
-       "raw": ""
-      },
-      {
-       "intro": "",
-       "moriori": "Tchiei hoki te e ratau i tarei k’ humarii ta iho o ta ratau rakau",
-       "english": "But they could not manage to chip the heart of their tree to make a good job",
-       "maori": "",
-       "raw": ""
       }
      ],
      "sources": [
-      "middleton-2023",
-      "shand-1894",
-      "williams-1919",
       "turukehu-1867-moriori-wordlist"
      ],
      "see_also": [
