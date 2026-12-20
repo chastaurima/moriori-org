@@ -40276,7 +40276,8 @@
       "turukehu-1867-moriori-wordlist"
      ],
      "see_also": [
-      "3369:1"
+      "3369:1",
+      "3370:1"
      ]
     }
    ],
@@ -131183,6 +131184,47 @@
       "turukehu-1867-moriori-wordlist"
      ],
      "see_also": [
+      "772:1",
+      "3370:1"
+     ]
+    }
+   ],
+   "cognate": "koa",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3370,
+   "headword": "ko anei",
+   "senses": [
+    {
+     "id": 1,
+     "type": "particle",
+     "meaning": "truly, indeed, in fact, really - used to intensify and add emphasis.",
+     "short": "indeed",
+     "notes": "This form looks to be a variant spelling of Shand's (1894) \"koa nei / kanei\"\n\nkoa consistently marks factuality, actuality, or emphasis on reality. In grammatical terms, koa functions as a realis / assertive particle. It signals that the clause refers to:\n- something that actually happened\n- something that truly is the case\n- something being asserted, queried, or emphasised as real",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Ka riro ko anei ki whe",
+       "english": "",
+       "maori": "I haere ra ki hea",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Pewhe ko anei",
+       "english": "",
+       "maori": "He aha koia",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "turukehu-1867-moriori-wordlist"
+     ],
+     "see_also": [
+      "3369:1",
       "772:1"
      ]
     }
