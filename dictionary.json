@@ -16634,7 +16634,8 @@
       "1240:1",
       "1689:1",
       "3022:1",
-      "3023:1"
+      "3023:1",
+      "3367:1"
      ]
     }
    ],
@@ -27469,7 +27470,8 @@
       "1240:1",
       "1689:1",
       "3022:1",
-      "3023:1"
+      "3023:1",
+      "3367:1"
      ]
     }
    ],
@@ -31892,7 +31894,8 @@
       "1689:1",
       "3022:1",
       "3023:1",
-      "3333:1"
+      "3333:1",
+      "3367:1"
      ]
     }
    ],
@@ -35610,7 +35613,8 @@
       "1240:1",
       "1689:1",
       "3022:1",
-      "3023:1"
+      "3023:1",
+      "3367:1"
      ]
     }
    ],
@@ -41046,7 +41050,8 @@
       "1240:2",
       "1689:1",
       "3022:1",
-      "3023:1"
+      "3023:1",
+      "3367:1"
      ]
     }
    ],
@@ -41205,7 +41210,8 @@
       "1240:2",
       "1689:1",
       "3022:1",
-      "3023:1"
+      "3023:1",
+      "3367:1"
      ]
     }
    ],
@@ -43867,7 +43873,8 @@
       "1240:2",
       "1689:1",
       "3022:1",
-      "3023:1"
+      "3023:1",
+      "3367:1"
      ]
     }
    ],
@@ -62522,7 +62529,8 @@
       "665:1",
       "1689:1",
       "3022:1",
-      "3023:1"
+      "3023:1",
+      "3367:1"
      ]
     },
     {
@@ -83315,7 +83323,8 @@
       "855:1",
       "1240:1",
       "3022:1",
-      "3023:1"
+      "3023:1",
+      "3367:1"
      ]
     },
     {
@@ -83380,7 +83389,8 @@
       "855:1",
       "1240:1",
       "1689:1",
-      "3023:1"
+      "3023:1",
+      "3367:1"
      ]
     },
     {
@@ -83445,7 +83455,8 @@
       "855:1",
       "1240:1",
       "1689:1",
-      "3022:1"
+      "3022:1",
+      "3367:1"
      ]
     },
     {
@@ -131025,6 +131036,56 @@
     }
    ],
    "cognate": "kīhai i (Māori); tie (Marquesan); sie (Tikopia); teai (Nukuria); seai (Sikaiana)",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3367,
+   "headword": "oko",
+   "senses": [
+    {
+     "id": 1,
+     "type": "verb",
+     "meaning": "great, big, large. ",
+     "short": "great",
+     "notes": "The example found in the Turukehu 1867 Moriori Wordlist shows \"Tiaoko otia rangata\". It's likely that a more accurate rendering would be \"Tia oko o tia rangata\", with \"tia\" being a variant spelling of the t-demonstative determiner (tchia).",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Tiaoko otia rangata ",
+       "english": "",
+       "maori": "Ka nui te tangata ",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ka me mai a tchuahine ki aii \"I oko rawa ena na\".",
+       "english": "His sister said to him \"That is too great indeed!\"",
+       "maori": "Ka mea mai te tuahine ki a ia \"He nui rawa tena na.\"",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894",
+      "turukehu-1867-moriori-wordlist"
+     ],
+     "see_also": [
+      "492:1",
+      "284:1",
+      "587:1",
+      "665:1",
+      "791:1",
+      "794:1",
+      "855:1",
+      "1240:1",
+      "1689:1",
+      "3022:1",
+      "3023:1"
+     ]
+    }
+   ],
+   "cognate": "",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
