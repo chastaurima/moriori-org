@@ -27447,7 +27447,15 @@
      "meaning": "that is great indeed.",
      "short": "that is great indeed",
      "notes": "",
-     "examples": [],
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Ka me mai a tchuahine ki aii \"I oko rawa ena na\".",
+       "english": "His sister said to him \"That is too great indeed!\"",
+       "maori": "Ka mea mai te tuahine ki a ia \"He nui rawa tena na.\"",
+       "raw": ""
+      }
+     ],
      "sources": [
       "shand-1894"
      ],
