@@ -74597,7 +74597,7 @@
     {
      "id": 3,
      "type": "verb",
-     "meaning": "move, shift.",
+     "meaning": "move, shift",
      "short": "move / shift",
      "notes": "",
      "examples": [
@@ -74607,10 +74607,18 @@
        "english": "",
        "maori": "Nuku atu",
        "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "ka pē tchi ata o Heia, ka pine etu hoki ka waka nei ki taia.",
+       "english": "the streaky dawn broke (te ata o Hēia), and the canoes edged out to the sea.",
+       "maori": "",
+       "raw": ""
       }
      ],
      "sources": [
-      "turukehu-1867-moriori-wordlist"
+      "turukehu-1867-moriori-wordlist",
+      "shand-1894"
      ],
      "see_also": []
     }
