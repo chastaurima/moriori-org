@@ -40262,10 +40262,18 @@
        "english": "What was the real reason you killed Potiki?",
        "maori": "",
        "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Te whe koa nei ko me ma",
+       "english": "",
+       "maori": "Kei hea a mea ma",
+       "raw": ""
       }
      ],
      "sources": [
-      "shand-1894"
+      "shand-1894",
+      "turukehu-1867-moriori-wordlist"
      ],
      "see_also": []
     }
