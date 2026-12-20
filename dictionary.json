@@ -130913,6 +130913,36 @@
     "shand-1894"
    ],
    "check_sources": false
+  },
+  {
+   "id": 3365,
+   "headword": "mată",
+   "senses": [
+    {
+     "id": 1,
+     "type": "noun",
+     "meaning": "history",
+     "short": "history",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Ko ro mată ki a Tu', Tama a 'Pukura",
+       "english": "The history of Tuwhakararo, Son of Apukura",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": []
+    }
+   ],
+   "cognate": "",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
   }
  ]
 }
