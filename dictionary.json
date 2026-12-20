@@ -123609,12 +123609,27 @@
        "english": "Tu-moana departed",
        "maori": "",
        "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ka whano koe",
+       "english": "",
+       "maori": "Haere ra koe",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ka whano ko roto whare",
+       "english": "",
+       "maori": "Ka haere ki roto ki te whare",
+       "raw": ""
       }
      ],
      "sources": [
       "middleton-2023",
       "shand-1894",
-      "tapu-1862"
+      "tapu-1862",
+      "turukehu-1867-moriori-wordlist"
      ],
      "see_also": [
       "147:1",
