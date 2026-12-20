@@ -40544,11 +40544,19 @@
        "english": "Behind his back (when his back was turned) Whare-oro reached (went to) the god, and caused (him) to vomit forth the fat of Henga', and returned hastily on to the rocks to fish.",
        "maori": "",
        "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Kohi mai rana",
+       "english": "",
+       "maori": "Oma mai",
+       "raw": ""
       }
      ],
      "sources": [
       "deighton-1889",
-      "shand-1894"
+      "shand-1894",
+      "turukehu-1867-moriori-wordlist"
      ],
      "see_also": [
       "234:1",
@@ -40560,6 +40568,26 @@
       "2469:1",
       "3280:1"
      ]
+    },
+    {
+     "id": 2,
+     "type": "verb",
+     "meaning": "run",
+     "short": "run",
+     "notes": "\"rana\" is an emphatic use, emphasizing that one should run swiftly. Shand uses the form \"ra na\" which can be seen in his examples:\n\"I 'ha? hokohewĕ ĕtu ra na a kotau a kotau toenga na na\". - What! Kill out of the way that remnant of yours?\"",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Kohi mai rana",
+       "english": "",
+       "maori": "Oma mai",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "turukehu-1867-moriori-wordlist"
+     ],
+     "see_also": []
     }
    ],
    "cognate": "Maori: hihiko (Kia hihiko te haere)\nRarotonga: koi (Kua koi te 'oro a tērā tamaiti)",
