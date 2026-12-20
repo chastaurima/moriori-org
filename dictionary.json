@@ -40275,7 +40275,9 @@
       "shand-1894",
       "turukehu-1867-moriori-wordlist"
      ],
-     "see_also": []
+     "see_also": [
+      "3369:1"
+     ]
     }
    ],
    "cognate": "koa",
@@ -131147,6 +131149,45 @@
     }
    ],
    "cognate": "Olelo Hawaii: Keia\nOlelo Niihau: Teia / Tia\nRarotanga: Teia\nTongarewa: Tēia",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3369,
+   "headword": "koai",
+   "senses": [
+    {
+     "id": 1,
+     "type": "particle",
+     "meaning": "truly, indeed, in fact, really - used to intensify and add emphasis.",
+     "short": "indeed",
+     "notes": "\"koai\" - this could possibly be a truncation of \"koa nei / kanei\", an emphatic particle.\n\nkoa consistently marks factuality, actuality, or emphasis on reality. In grammatical terms, koa functions as a realis / assertive particle. It signals that the clause refers to:\n- something that actually happened\n- something that truly is the case\n- something being asserted, queried, or emphasised as real",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "No tiai koai au nei e kite",
+       "english": "",
+       "maori": "Kaore au i kite",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ka ki koai to whare",
+       "english": "",
+       "maori": "Kua ki te whare",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "turukehu-1867-moriori-wordlist"
+     ],
+     "see_also": [
+      "772:1"
+     ]
+    }
+   ],
+   "cognate": "koa",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
