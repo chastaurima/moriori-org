@@ -74579,6 +74579,26 @@
      "examples": [],
      "sources": [],
      "see_also": []
+    },
+    {
+     "id": 3,
+     "type": "verb",
+     "meaning": "move, shift.",
+     "short": "move / shift",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "E pine atu",
+       "english": "",
+       "maori": "Nuku atu",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "turukehu-1867-moriori-wordlist"
+     ],
+     "see_also": []
     }
    ],
    "cognate": "tata / whakatata",
