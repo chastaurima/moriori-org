@@ -6548,7 +6548,8 @@
       "2022:1",
       "2103:1",
       "2105:1",
-      "2109:1"
+      "2109:1",
+      "3368:1"
      ]
     }
    ],
@@ -6894,7 +6895,8 @@
       "2022:1",
       "2103:1",
       "2105:1",
-      "2109:1"
+      "2109:1",
+      "3368:1"
      ]
     }
    ],
@@ -7328,7 +7330,8 @@
       "2022:1",
       "2103:1",
       "2105:1",
-      "2109:1"
+      "2109:1",
+      "3368:1"
      ]
     }
    ],
@@ -28667,7 +28670,8 @@
       "2022:1",
       "2103:1",
       "2105:1",
-      "2109:1"
+      "2109:1",
+      "3368:1"
      ]
     }
    ],
@@ -95330,7 +95334,8 @@
      "sources": [],
      "see_also": [
       "118:1",
-      "2022:1"
+      "2022:1",
+      "3368:1"
      ]
     }
    ],
@@ -100255,7 +100260,8 @@
       "2022:1",
       "2103:1",
       "2105:1",
-      "2109:1"
+      "2109:1",
+      "3368:1"
      ]
     },
     {
@@ -100372,7 +100378,8 @@
       "2022:1",
       "2103:1",
       "2105:1",
-      "2109:1"
+      "2109:1",
+      "3368:1"
      ]
     }
    ],
@@ -100563,7 +100570,8 @@
       "2018:1",
       "2103:1",
       "2105:1",
-      "2109:1"
+      "2109:1",
+      "3368:1"
      ]
     }
    ],
@@ -106862,7 +106870,8 @@
       "2018:1",
       "2022:1",
       "2105:1",
-      "2109:1"
+      "2109:1",
+      "3368:1"
      ]
     }
    ],
@@ -106927,7 +106936,8 @@
       "2018:1",
       "2022:1",
       "2103:1",
-      "2109:1"
+      "2109:1",
+      "3368:1"
      ]
     }
    ],
@@ -107082,7 +107092,8 @@
       "2018:1",
       "2022:1",
       "2103:1",
-      "2105:1"
+      "2105:1",
+      "3368:1"
      ]
     },
     {
@@ -131086,6 +131097,48 @@
     }
    ],
    "cognate": "",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3368,
+   "headword": "tia",
+   "senses": [
+    {
+     "id": 1,
+     "type": "determiner",
+     "meaning": "that, the, those, this.",
+     "short": "that / the / those / this",
+     "notes": "The example found in the Turukehu 1867 Moriori Wordlist shows \"Tiaoko otia rangata\". It's likely that a more accurate rendering would be \"Tia oko o tia rangata\", with \"tia\" being a variant spelling of the t-demonstative determiner (tchia).\n\nTchia is used for both singular and plural references. It can mean “that,” “this,” or “those,” depending on the context. Moriori does not always mark number (one or many) separately, so tchia can refer to one thing or several things without changing form.",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Tiaoko otia rangata",
+       "english": "",
+       "maori": "Ka nui te tangata",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "turukehu-1867-moriori-wordlist"
+     ],
+     "see_also": [
+      "2022:1",
+      "118:1",
+      "121:1",
+      "123:1",
+      "522:1",
+      "1920:2",
+      "2016:1",
+      "2018:1",
+      "2103:1",
+      "2105:1",
+      "2109:1"
+     ]
+    }
+   ],
+   "cognate": "Olelo Hawaii: Keia\nOlelo Niihau: Teia / Tia\nRarotanga: Teia\nTongarewa: Tēia",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
