@@ -131341,6 +131341,43 @@
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
+  },
+  {
+   "id": 3372,
+   "headword": "ki",
+   "senses": [
+    {
+     "id": 1,
+     "type": "stative",
+     "meaning": "to be full",
+     "short": "to be full",
+     "notes": "kapu is a loan word from English as glossed in the Maori \"Kua ki te kapu (cup)\".",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "ka ki ta kapu",
+       "english": "",
+       "maori": "kua ki te kapu",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ka ki koai to whare",
+       "english": "",
+       "maori": "Kua ki te whare",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "turukehu-1867-moriori-wordlist"
+     ],
+     "see_also": []
+    }
+   ],
+   "cognate": "",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
   }
  ]
 }
