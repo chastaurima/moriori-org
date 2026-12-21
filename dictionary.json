@@ -31690,22 +31690,8 @@
      "type": "particle",
      "meaning": "marking a verb as passive without a passive suffix.",
      "short": "passive marker",
-     "notes": "Grammatical/analytical entry, not a lexical headword. Case-marking in ka te clauses matches standard passive clauses exactly: agent marked with e, patient unmarked; this is Middleton's core evidence. Also shown to be in complementary distribution with the -Cia passive suffix (a verb takes one or the other, never both). Middleton alleges that no equivalent construction is attested in other Eastern Polynesian languages, where only suffixed passives are recorded; this is presented as a typologically unique feature of Moriori. However, H. W. Williams also identifies this feature in te reo Māori, though no longer in use today.",
+     "notes": "Case-marking in ka te clauses matches standard passive clauses exactly: agent marked with e, patient unmarked; this is Middleton's core evidence. Also shown to be in complementary distribution with the -Cia passive suffix (a verb takes one or the other, never both). Middleton alleges that no equivalent construction is attested in other Eastern Polynesian languages, where only suffixed passives are recorded; this is presented as a typologically unique feature of Moriori. However, H. W. Williams also identifies this feature in te reo Māori, though no longer in use today.",
      "examples": [
-      {
-       "intro": "",
-       "moriori": "Ka tă karo ka konehi",
-       "english": "The eyes were gouged out",
-       "maori": "",
-       "raw": ""
-      },
-      {
-       "intro": "",
-       "moriori": "Ko tchia rakau ka tă rahui e raū i ko",
-       "english": "They made it a reserved tree",
-       "maori": "",
-       "raw": ""
-      },
       {
        "intro": "",
        "moriori": "ka te inu ko te roro",
