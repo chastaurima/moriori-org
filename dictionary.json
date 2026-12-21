@@ -4878,7 +4878,8 @@
       "584:1",
       "2766:1",
       "3373:1",
-      "3374:1"
+      "3374:1",
+      "3375:1"
      ]
     }
    ],
@@ -4931,7 +4932,8 @@
       "584:1",
       "2766:1",
       "3373:1",
-      "3374:1"
+      "3374:1",
+      "3375:1"
      ]
     }
    ],
@@ -4984,7 +4986,8 @@
       "584:1",
       "2766:1",
       "3373:1",
-      "3374:1"
+      "3374:1",
+      "3375:1"
      ]
     }
    ],
@@ -31621,7 +31624,8 @@
       "584:1",
       "2766:1",
       "3373:1",
-      "3374:1"
+      "3374:1",
+      "3375:1"
      ]
     }
    ],
@@ -31667,7 +31671,8 @@
       "584:1",
       "2766:1",
       "3373:1",
-      "3374:1"
+      "3374:1",
+      "3375:1"
      ]
     }
    ],
@@ -31728,7 +31733,8 @@
       "2765:1",
       "2766:1",
       "3373:1",
-      "3374:1"
+      "3374:1",
+      "3375:1"
      ]
     }
    ],
@@ -31789,7 +31795,8 @@
       "2765:1",
       "584:1",
       "3373:1",
-      "3374:1"
+      "3374:1",
+      "3375:1"
      ]
     }
    ],
@@ -131462,7 +131469,8 @@
       "583:1",
       "2765:1",
       "2766:1",
-      "3374:1"
+      "3374:1",
+      "3375:1"
      ]
     }
    ],
@@ -131532,6 +131540,82 @@
       "skinner-baucke-1928"
      ],
      "see_also": [
+      "3373:1",
+      "584:1",
+      "96:1",
+      "2613:1",
+      "2614:1",
+      "583:1",
+      "2765:1",
+      "2766:1",
+      "3375:1"
+     ]
+    }
+   ],
+   "cognate": "Ka te",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3375,
+   "headword": "ka ra",
+   "senses": [
+    {
+     "id": 1,
+     "type": "particle",
+     "meaning": "marking a verb as passive without a passive suffix.",
+     "short": "passive marker",
+     "notes": "Case-marking in \"ka te\" clauses matches standard passive clauses exactly: agent marked with e, patient unmarked; this is Middleton's core evidence. Also shown to be in complementary distribution with the -Cia passive suffix (a verb takes one or the other, never both). Middleton alleges that no equivalent construction is attested in other Eastern Polynesian languages, where only suffixed passives are recorded; this is presented as a typologically unique feature of Moriori. However, H. W. Williams also identifies this feature in te reo Māori, though no longer in use today.",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Ka ra waih' e ii wahine mana.",
+       "english": "making her his wife.",
+       "maori": "waiho ana hei wahine mana.",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ko tchē hunua o Mauhika ka ra mau e Moe e kai mana i ki reir';",
+       "english": "A portion of Mauhika, Moe carried with him to eat there;",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "ka ra ki mai ko k' hunatŭ. E whane ko Tinirau ka tae.",
+       "english": "she says you are to go to her. Tinirau set out and reached.",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ooi, ka ra ki mai koru ka roro ki ri pohatu.",
+       "english": "Ooi, you two are told to go and get stones.",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "A kitē a tc hung o Tamahine-matchu, ka ra patu e ta imi o tchia wihine; tchiei tē i a ratau a Tchuk-i-a-Motoi ki ri patu. Ko ratau tc hung' i mate i a Tchuk'-i-a-Motoi.",
+       "english": "When Tamahine-matchu's people saw it, the woman's people began (tried) to kill him; but they could not overcome and kill Tchuk'-i-a-Motoi. They (themselves) were the people slain by Tchuk'-i-a-Motoi.",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "ka ra pani ka konehi ki ri ngarehu.",
+       "english": "she blackened their faces with charcoal.",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "3374:1",
       "3373:1",
       "584:1",
       "96:1",
