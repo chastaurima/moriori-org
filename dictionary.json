@@ -131491,52 +131491,14 @@
      "notes": "Grammatical/analytical entry, not a lexical headword. Case-marking in ka te clauses matches standard passive clauses exactly: agent marked with e, patient unmarked; this is Middleton's core evidence. Also shown to be in complementary distribution with the -Cia passive suffix (a verb takes one or the other, never both). Middleton alleges that no equivalent construction is attested in other Eastern Polynesian languages, where only suffixed passives are recorded; this is presented as a typologically unique feature of Moriori. However, H. W. Williams also identifies this feature in te reo Māori, though no longer in use today.",
      "examples": [
       {
-       "intro": "Skinner & Baucke 1928",
+       "intro": "",
        "moriori": "I tchap, Kar hor-r tchak we",
        "english": "I twisted and hurt my foot ",
        "maori": "I parori, ka whara taku wae",
        "raw": ""
-      },
-      {
-       "intro": "",
-       "moriori": "Ko tchia rakau ka tă rahui e raū i ko",
-       "english": "They made it a reserved tree",
-       "maori": "Rahuitia atu e raua te rakau i reira",
-       "raw": ""
-      },
-      {
-       "intro": "",
-       "moriori": "ka te inu ko te roro",
-       "english": "he is drinking the brains",
-       "maori": "",
-       "raw": ""
-      },
-      {
-       "intro": "",
-       "moriori": "ka te huna e Niwa i tohungatanga",
-       "english": "Niwa conceals the knowledge",
-       "maori": "kei te huna a Niwa i te mohiotanga",
-       "raw": ""
-      },
-      {
-       "intro": "",
-       "moriori": "Ka tă karo ka konehi",
-       "english": "The eyes were gouged out",
-       "maori": "",
-       "raw": ""
-      },
-      {
-       "intro": "Turukehu 1867 Moriori Wordlist",
-       "moriori": "Kare ki mai koe",
-       "english": "",
-       "maori": "I kiia mai koe",
-       "raw": ""
       }
      ],
      "sources": [
-      "shand-1894",
-      "middleton-2023",
-      "turukehu-1867-moriori-wordlist",
       "skinner-baucke-1928"
      ],
      "see_also": [
