@@ -100882,6 +100882,13 @@
        "english": "lest his elder brothers should see his setting out.",
        "maori": "kei kitea tona haerenga e ona tuakana,",
        "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "I 'ha ko' te kite ei? a, koi kite.",
+       "english": "Why have you not been seen? Now thou art seen.",
+       "maori": "",
+       "raw": ""
       }
      ],
      "sources": [
@@ -100914,7 +100921,7 @@
      ]
     }
    ],
-   "cognate": "kīhai i (Māori); tie (Marquesan); sie (Tikopia); teai (Nukuria); seai (Sikaiana)",
+   "cognate": "",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": true
