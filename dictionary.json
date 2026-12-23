@@ -72319,7 +72319,7 @@
     {
      "id": 1,
      "type": "stative",
-     "meaning": "be consumed, exhausted, devoured, used up, finished, spent, depleted.",
+     "meaning": "be consumed, exhausted, devoured, used up, finished, spent, depleted, destroyed",
      "short": "devoured",
      "notes": "",
      "examples": [
@@ -72327,6 +72327,13 @@
        "intro": "",
        "moriori": "ka pau",
        "english": "they were devoured",
+       "maori": "",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "ko tc hung' o roto poehŏ i a huna mai i a ratau ra, ka ra wa me, ka pau tc hung' a Tu-moana ma i a ta Rauru ta patu, koi na tc hung' k' hhia ma k' hhia huna i a ratau;",
+       "english": "the people in the woods, who were hiding themselves, because Tu-moana's people were are killed by the Rauru tribe, these were they who concealed themselves.",
        "maori": "",
        "raw": ""
       }
