@@ -131262,10 +131262,18 @@
        "english": "",
        "maori": "Kua ki te whare",
        "raw": ""
+      },
+      {
+       "intro": "Tapu petition 1862",
+       "moriori": "Karawa koai",
+       "english": "",
+       "maori": "Kahore rapea",
+       "raw": ""
       }
      ],
      "sources": [
-      "turukehu-1867-moriori-wordlist"
+      "turukehu-1867-moriori-wordlist",
+      "tapu-1862"
      ],
      "see_also": [
       "772:1",
