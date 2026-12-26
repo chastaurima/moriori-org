@@ -130924,14 +130924,14 @@
   },
   {
    "id": 3363,
-   "headword": "korumai ra",
+   "headword": "mai",
    "senses": [
     {
      "id": 1,
-     "type": "",
-     "meaning": "You two come here.",
-     "short": "you two come here",
-     "notes": "",
+     "type": "verb",
+     "meaning": "come here",
+     "short": "come here",
+     "notes": "The 1867 Turukehu Wordlist gives the example as a single word \"Korumai\" meaning \"you two\" come here. The Tapu 1862 Petition gives an example in this style also \"Ko tau mai ki haroro tatau\" with \"Ko tau\" likely being \"kotau\" as the Maori example provided shows \"Haere mai, ka haere tatou.\"\nOlelo Hawaii also uses \"mai\" in this style, with the given example per wehewehe.org \"Mai e ʻai, come and eat.\".",
      "examples": [
       {
        "intro": "",
@@ -130939,10 +130939,25 @@
        "english": "",
        "maori": "Haere mai korua",
        "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ko tau mai ki haroro tatau",
+       "english": "",
+       "maori": "Haere mai ka haere tatou",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "Ko tau mai rana ki haroro tatau",
+       "english": "",
+       "maori": "Haere mai ra ka haere tatou",
+       "raw": ""
       }
      ],
      "sources": [
-      "turukehu-1867-moriori-wordlist"
+      "turukehu-1867-moriori-wordlist",
+      "tapu-1862"
      ],
      "see_also": [
       "2656:1",
@@ -130952,7 +130967,7 @@
      ]
     }
    ],
-   "cognate": "",
+   "cognate": "Olelo Hawaii: mai",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
