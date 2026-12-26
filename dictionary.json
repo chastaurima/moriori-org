@@ -12339,7 +12339,8 @@
       "2448:1",
       "2514:1",
       "2515:1",
-      "3301:1"
+      "3301:1",
+      "3376:1"
      ]
     }
    ],
@@ -12457,7 +12458,8 @@
       "2448:1",
       "2514:1",
       "2515:1",
-      "3301:1"
+      "3301:1",
+      "3376:1"
      ]
     }
    ],
@@ -12528,7 +12530,8 @@
       "2448:1",
       "2514:1",
       "2515:1",
-      "3301:1"
+      "3301:1",
+      "3376:1"
      ]
     }
    ],
@@ -26527,7 +26530,8 @@
       "1879:1",
       "2348:1",
       "2448:1",
-      "2514:1"
+      "2514:1",
+      "3376:1"
      ]
     },
     {
@@ -32958,7 +32962,8 @@
       "796:1",
       "1293:1",
       "2929:1",
-      "1792:1"
+      "1792:1",
+      "3376:1"
      ]
     }
    ],
@@ -32987,7 +32992,8 @@
       "796:1",
       "1293:1",
       "2929:1",
-      "1792:1"
+      "1792:1",
+      "3376:1"
      ]
     }
    ],
@@ -67568,7 +67574,8 @@
       "2448:1",
       "2514:1",
       "2515:1",
-      "3301:1"
+      "3301:1",
+      "3376:1"
      ]
     }
    ],
@@ -131537,6 +131544,44 @@
     }
    ],
    "cognate": "Ka te",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3376,
+   "headword": "īkă",
+   "senses": [
+    {
+     "id": 1,
+     "type": "noun",
+     "meaning": "land",
+     "short": "land",
+     "notes": "The use of \"īkă\" is similar to how it is used in Maori (Te Ika A Maui) for lands hauled up / discovered.",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "ka ki mai ko tupună ki aii, ka me mai ki a Moe, \"Mokupu'(na) hara mai whanganga i au, korero mau ki ta īkă.\"",
+       "english": "His grandfather spoke to him. He said to Moe \"Grandson, come and measure me, that you may tell it at the land\" (where you proceed to.)",
+       "maori": "",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "shand-1894"
+     ],
+     "see_also": [
+      "2745:1",
+      "204:1",
+      "2670:1",
+      "2671:1",
+      "612:1",
+      "2773:1",
+      "1341:1"
+     ]
+    }
+   ],
+   "cognate": "",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
