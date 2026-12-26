@@ -131635,6 +131635,36 @@
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
+  },
+  {
+   "id": 3377,
+   "headword": "mariunga",
+   "senses": [
+    {
+     "id": 1,
+     "type": "noun",
+     "meaning": "head.",
+     "short": "head",
+     "notes": "This word is found in the handwritten 1862 Tapu Petition, which includes a Moriori -> Maori wordlist. The given Maori word is \"Hehamo\" which would be \"he hamo\" when following modern orthography standards. It's also possible that mariunga refers to the back of the head also, as \"hamo\" is known to also refer to the back of the head.\nMariunga is also found in the Williams Maori Dictionary.",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Mariunga",
+       "english": "",
+       "maori": "Hehamo",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "tapu-1862"
+     ],
+     "see_also": []
+    }
+   ],
+   "cognate": "Maori: Mariunga, hamo",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
   }
  ]
 }
