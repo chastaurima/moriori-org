@@ -129647,9 +129647,19 @@
      "type": "verb",
      "meaning": "to be aware, to know, comprehend, acquainted with, understand",
      "short": "aware",
-     "notes": "",
-     "examples": [],
-     "sources": [],
+     "notes": "The example in the 1862 Tapu Petition appends \"to\" to the distal marker \"mai\". The example would be rendered as \"e kore e to mai\" if it followed modern orthography standards. The Maori example given in the comparison is also is unconventional, \"Kahoreitemohiotiake\".",
+     "examples": [
+      {
+       "intro": "Tapu Petition 1862",
+       "moriori": "E kore e tomai",
+       "english": "",
+       "maori": "Kahore i te mohiotia ake",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "tapu-1862"
+     ],
      "see_also": []
     },
     {
