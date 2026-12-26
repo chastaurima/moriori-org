@@ -51304,7 +51304,7 @@
     {
      "id": 2,
      "type": "modifier",
-     "meaning": "peaceful, calm, quiet, gentle, appeasing, placatory, patient.",
+     "meaning": "peaceful, calm, quiet, gentle, appeasing, placatory, patient, steadily, intently, carefully",
      "short": "peaceful",
      "notes": "Shand used marī and the emphasis was on peace. Deighton used māri and he emphasised appeasing.",
      "examples": [
@@ -51321,9 +51321,18 @@
        "english": "Ru waited patiently",
        "maori": "",
        "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "mi ahă ra tă rā k' hēre marii ai, ke ro ai tă rā o tau tahi;",
+       "english": "what should be done to the sun that it might go steadily, that the days of the year might become long.",
+       "maori": "",
+       "raw": ""
       }
      ],
-     "sources": [],
+     "sources": [
+      "shand-1894"
+     ],
      "see_also": [
       "2861:2"
      ]
