@@ -8494,7 +8494,8 @@
       "3188:1",
       "2140:1",
       "2141:1",
-      "2142:1"
+      "2142:1",
+      "3378:1"
      ]
     },
     {
@@ -13051,7 +13052,8 @@
       "1428:1",
       "1887:1",
       "1986:1",
-      "2549:1"
+      "2549:1",
+      "3378:1"
      ]
     },
     {
@@ -131662,6 +131664,39 @@
     }
    ],
    "cognate": "Maori: mariunga, hamo",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3378,
+   "headword": "hiwe",
+   "senses": [
+    {
+     "id": 1,
+     "type": "adjective",
+     "meaning": "false, untrue, incorrect, lie",
+     "short": "false",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "e hiwe",
+       "english": "",
+       "maori": "e teka",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "tapu-1862"
+     ],
+     "see_also": [
+      "143:1",
+      "213:1"
+     ]
+    }
+   ],
+   "cognate": "Maori: teka, \"e hawa e hawa\"",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
