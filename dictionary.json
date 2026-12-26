@@ -46052,11 +46052,19 @@
        "english": "all the people had left",
        "maori": "",
        "raw": ""
+      },
+      {
+       "intro": "Tapu Petition 1862",
+       "moriori": "Ka ma ra",
+       "english": "",
+       "maori": "Kua riro ra",
+       "raw": ""
       }
      ],
      "sources": [
       "deighton-ms",
-      "shand-1894"
+      "shand-1894",
+      "tapu-1862"
      ],
      "see_also": [
       "907:1"
