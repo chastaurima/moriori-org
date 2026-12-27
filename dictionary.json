@@ -2686,6 +2686,26 @@
       "1986:1",
       "2549:1"
      ]
+    },
+    {
+     "id": 2,
+     "type": "adjective",
+     "meaning": "wrong, lie, mistaken, incorrect, false, fabricated",
+     "short": "wrong",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "Ka aota rawa",
+       "english": "",
+       "maori": "Ka he rawa atu",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "tapu-1862"
+     ],
+     "see_also": []
     }
    ],
    "cognate": "",
