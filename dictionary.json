@@ -14028,7 +14028,7 @@
   },
   {
    "id": 2681,
-   "headword": "hiki tamariki",
+   "headword": "hiki timiriki",
    "senses": [
     {
      "id": 1,
@@ -14036,7 +14036,15 @@
      "meaning": "to lift up, raise, carry in the arms, nurse (a baby/child)",
      "short": "nurse a child",
      "notes": "\"...the letter \"t\" being pronounced \"tch,\" as tamaiti (Māori), timiti tchimitchi (Moriori).”​\nSamuel Deighton (1887) ​\n\n\nDeighton does not use tchimirik’, however, this is inferred from his pronunciation explanation published elsewhere.",
-     "examples": [],
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "hiki timiriki",
+       "english": "",
+       "maori": "hiki tamariki",
+       "raw": ""
+      }
+     ],
      "sources": [
       "deighton-1889"
      ],
