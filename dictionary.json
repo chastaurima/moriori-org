@@ -131822,10 +131822,44 @@
      "sources": [
       "tapu-1862"
      ],
-     "see_also": []
+     "see_also": [
+      "3381:1"
+     ]
     }
    ],
    "cognate": "Maori: kake",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
+  },
+  {
+   "id": 3381,
+   "headword": "kare",
+   "senses": [
+    {
+     "id": 1,
+     "type": "verb",
+     "meaning": "sex, grind, hump, ride",
+     "short": "sex",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "e kare",
+       "english": "",
+       "maori": "aiai",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "tapu-1862"
+     ],
+     "see_also": [
+      "3380:1"
+     ]
+    }
+   ],
+   "cognate": "",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
