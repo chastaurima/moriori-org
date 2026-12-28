@@ -73251,9 +73251,29 @@
       "1990:1",
       "2503:1"
      ]
+    },
+    {
+     "id": 2,
+     "type": "noun",
+     "meaning": "wing",
+     "short": "wing",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "he peke",
+       "english": "",
+       "maori": "parirau",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "tapu-1862"
+     ],
+     "see_also": []
     }
    ],
-   "cognate": "Tūpeke / Peke",
+   "cognate": "",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
