@@ -131799,6 +131799,36 @@
    "tags": [],
    "unassigned_sources": [],
    "check_sources": false
+  },
+  {
+   "id": 3380,
+   "headword": "kaku",
+   "senses": [
+    {
+     "id": 1,
+     "type": "verb",
+     "meaning": "sex, mount, straddle, ride",
+     "short": "sex",
+     "notes": "",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "e kaku",
+       "english": "",
+       "maori": "aiai",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "tapu-1862"
+     ],
+     "see_also": []
+    }
+   ],
+   "cognate": "Maori: kake",
+   "tags": [],
+   "unassigned_sources": [],
+   "check_sources": false
   }
  ]
 }
