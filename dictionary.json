@@ -26972,9 +26972,18 @@
        "english": "“Then he went into his house and wept”",
        "maori": "",
        "raw": ""
+      },
+      {
+       "intro": "Tapu Petition 1862",
+       "moriori": "ka tu takaipuke kahure ka hui karangata kato o Waikeri i Kaingaroa",
+       "english": "",
+       "maori": "ka tu te kaipuke heoti ka hui nga tangata katoa o Waikeri ki Kaingaroa",
+       "raw": ""
       }
      ],
-     "sources": [],
+     "sources": [
+      "tapu-1862"
+     ],
      "see_also": [
       "483:2",
       "997:2",
