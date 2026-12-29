@@ -105110,9 +105110,18 @@
      "meaning": "book, paper, letter, document, pamphlet, sheet (paper), manuscript, stationery, volume, petition, roll, memorandum.",
      "short": "book",
      "notes": "",
-     "examples": [],
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "tena eneti tupukapuka o ka korero o karapuna o Aote",
+       "english": "",
+       "maori": "tena ano te pukapuka o nga tipuna o tawiti",
+       "raw": ""
+      }
+     ],
      "sources": [
-      "modern-loan"
+      "modern-loan",
+      "tapu-1862"
      ],
      "see_also": [
       "2068:1"
