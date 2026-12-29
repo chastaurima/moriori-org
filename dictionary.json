@@ -2722,13 +2722,20 @@
      "type": "place name",
      "meaning": "distant place.",
      "short": "distant place",
-     "notes": "the Tapu Petition 1862 gives the Maori version as \"tawiti\" (tawhiti). ",
+     "notes": "The Tapu Petition 1862 gives the Maori version as \"tawiti\" (tawhiti). \nThe second example refers to the first encounter with Europeans by Moriori. It tells of everyone of Waikeri gathering at Kaingaroa to see these new people that stood out strangely, saying that they were:\nRe Moriori - \"tahiti no Aote, e hari i tangata\"\nReo Maori - \"tahiti no tawiti ehara i te tangata\"\n\nor a modern English interpretation being \"foreigners from a distant place, not people (like themselves)\". ",
      "examples": [
       {
        "intro": "",
        "moriori": "ta mai karapuna o Aote i tenei hokopaparanga",
        "english": "",
        "maori": "ka tae mai nga tipuna o tawiti i tenei wakapaparanga.",
+       "raw": ""
+      },
+      {
+       "intro": "",
+       "moriori": "ka me ratau tahiti no Aote e hari i tangata ko tuhuinga o karangata kotahi mano ranei ko ka rangata nui etu ranei",
+       "english": "",
+       "maori": "ka mea ratou e tahiti no tawiti e hara i te tangata te huinga o nga tangata kotahi mano ranei nga tangata nui atu ranei.",
        "raw": ""
       }
      ],
