@@ -2720,20 +2720,25 @@
     {
      "id": 1,
      "type": "place name",
-     "meaning": "possibly a reference to Aotearoa.",
-     "short": "Aotearoa",
-     "notes": "",
-     "examples": [],
-     "sources": [
-      "ajhr-1880",
-      "mist-2020"
+     "meaning": "distant place.",
+     "short": "distant place",
+     "notes": "the Tapu Petition 1862 gives the Maori version as \"tawiti\" (tawhiti). ",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "ta mai karapuna o Aote i tenei hokopaparanga",
+       "english": "",
+       "maori": "ka tae mai nga tipuna o tawiti i tenei wakapaparanga.",
+       "raw": ""
+      }
      ],
-     "see_also": [
-      "2601:1"
-     ]
+     "sources": [
+      "tapu-1862"
+     ],
+     "see_also": []
     }
    ],
-   "cognate": "Aotearoa",
+   "cognate": "",
    "tags": [],
    "unassigned_sources": [],
    "check_sources": true
@@ -2753,9 +2758,7 @@
       "ajhr-1880",
       "mist-2020"
      ],
-     "see_also": [
-      "50:1"
-     ]
+     "see_also": []
     }
    ],
    "cognate": "Aotearoa",
