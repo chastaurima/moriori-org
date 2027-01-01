@@ -66141,9 +66141,19 @@
      "type": "verb",
      "meaning": "to agree, give assent.",
      "short": "agree",
-     "notes": "",
-     "examples": [],
-     "sources": [],
+     "notes": "pronunciation of this could possibly be \"ō\" twice said. For example \"ōʻō\" or possibly \"oʻo\", with short vowels.\n",
+     "examples": [
+      {
+       "intro": "",
+       "moriori": "o-o matau enei eneti",
+       "english": "",
+       "maori": "Aana matou katoa.",
+       "raw": ""
+      }
+     ],
+     "sources": [
+      "tapu-1862"
+     ],
      "see_also": [
       "11:1",
       "48:1",
